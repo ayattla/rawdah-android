@@ -7,8 +7,8 @@ import 'package:rawdah/core/content/content.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/grow/grow_hub.dart';
-import 'package:rawdah/features/grow/review.dart';
-import 'package:rawdah/features/grow/tracks.dart';
+import 'package:rawdah/features/grow/review.dart' show dueReview;
+import 'package:rawdah/features/grow/tracks.dart' as grow show kHabits;
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/features/competition/presentation/competition_screen.dart';
 import 'package:rawdah/features/quizzes/presentation/family_quiz_screen.dart';
@@ -1390,7 +1390,7 @@ class _QuickTools extends StatelessWidget {
     final due = dueReview(c, DateTime.now()).length;
     final items = [
       (Icons.timer_rounded, 'تركيز', '${st.todayCount('focus')} د', const Color(0xFF0EA5E9), () => const FocusScreen()),
-      (Icons.checklist_rounded, 'عاداتي', '${[for (final h in kHabits) if (st.counter(HabitsScreen.hk(DateTime.now(), h.$1)) > 0) h].length}/${kHabits.length}', const Color(0xFF10B981), () => const HabitsScreen()),
+      (Icons.checklist_rounded, 'عاداتي', '${[for (final h in grow.kHabits) if (st.counter(HabitsScreen.hk(DateTime.now(), h.$1)) > 0) h].length}/${grow.kHabits.length}', const Color(0xFF10B981), () => const HabitsScreen()),
       (Icons.history_edu_rounded, 'مراجعة', due == 0 ? 'تمت' : '$due', const Color(0xFF8B5CF6), () => const GrowHubScreen()),
     ];
     return Padding(
