@@ -390,7 +390,7 @@ class _RingPainter extends CustomPainter {
 class HabitsScreen extends StatelessWidget {
   const HabitsScreen({super.key});
 
-  static String key(DateTime d, String id) => 'dq_${todayKey(d)}_hb_$id';
+  static String hk(DateTime d, String id) => 'dq_${todayKey(d)}_hb_$id';
 
   @override
   Widget build(BuildContext context) {
@@ -398,7 +398,7 @@ class HabitsScreen extends StatelessWidget {
     final now = DateTime.now();
     final days = [for (var i = 6; i >= 0; i--) now.subtract(Duration(days: i))];
     const dayNames = ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'];
-    final doneToday = [for (final h in kHabits) if (st.counter(key(now, h.$1)) > 0) h].length;
+    final doneToday = [for (final h in kHabits) if (st.counter(hk(now, h.$1)) > 0) h].length;
     return ChildShell(
       theme: SceneTheme.garden,
       child: Column(children: [
@@ -420,12 +420,12 @@ class HabitsScreen extends StatelessWidget {
                 ),
                 child: Row(children: [
                   Chunky(
-                    color: st.counter(key(now, h.$1)) > 0 ? const Color(0xFF10B981) : const Color(0xFF334155),
+                    color: st.counter(hk(now, h.$1)) > 0 ? const Color(0xFF10B981) : const Color(0xFF334155),
                     radius: 16,
                     depth: 4,
                     semanticLabel: h.$2,
                     onTap: () {
-                      final k = key(now, h.$1);
+                      final k = hk(now, h.$1);
                       final on = st.counter(k) == 0;
                       st.setCounter(k, on ? 1 : 0);
                       if (on) {
@@ -436,7 +436,7 @@ class HabitsScreen extends StatelessWidget {
                     child: SizedBox(
                       width: 52,
                       height: 52,
-                      child: Icon(st.counter(key(now, h.$1)) > 0 ? Icons.check_rounded : h.$3, color: Colors.white, size: 30),
+                      child: Icon(st.counter(hk(now, h.$1)) > 0 ? Icons.check_rounded : h.$3, color: Colors.white, size: 30),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -453,7 +453,7 @@ class HabitsScreen extends StatelessWidget {
                               height: 22,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: st.counter(key(d, h.$1)) > 0 ? const Color(0xFF10B981) : Colors.white12,
+                                color: st.counter(hk(d, h.$1)) > 0 ? const Color(0xFF10B981) : Colors.white12,
                                 borderRadius: BorderRadius.circular(7),
                               ),
                               child: Text(dayNames[d.weekday - 1], style: const TextStyle(fontSize: 11, color: Colors.white)),
