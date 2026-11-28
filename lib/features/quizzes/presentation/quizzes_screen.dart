@@ -40,7 +40,7 @@ class QuizHubScreen extends ConsumerWidget {
               icon: Icons.today_rounded,
               color: RC.coral,
               done: c.completed.contains(dailyId),
-              onTap: () => open('تحدي اليوم', repo.dailyChallenge(c.ageBand, todayKey()), completionId: dailyId),
+              onTap: () => open('تحدي اليوم', repo.dailyChallenge(c.kb, todayKey()), completionId: dailyId),
             ),
             const SizedBox(height: 12),
             BigTile(
@@ -48,7 +48,7 @@ class QuizHubScreen extends ConsumerWidget {
               subtitle: '5 أسئلة من مستواك',
               icon: Icons.bolt_rounded,
               color: RC.gold,
-              onTap: () => open('مسابقة سريعة', smartPick([...kQuestions, ...kGeneratedQuestions].where((q) => q.band <= c.ageBand).toList(), c.mastery, dayNumber(DateTime.now()), count: 5)),
+              onTap: () => open('مسابقة سريعة', smartPick([...kQuestions, ...kGeneratedQuestions].where((q) => q.band <= c.kb).toList(), c.mastery, dayNumber(DateTime.now()), count: 5)),
             ),
             const SizedBox(height: 12),
             BigTile(
@@ -56,15 +56,15 @@ class QuizHubScreen extends ConsumerWidget {
               subtitle: 'الفضاء والماء والنبات وجسمي',
               icon: Icons.science_rounded,
               color: RC.night,
-              onTap: () => open('مسابقة العلوم', (scienceQuestionsFor(c.ageBand)..shuffle()).take(6).toList()),
+              onTap: () => open('مسابقة العلوم', (scienceQuestionsFor(c.kb)..shuffle()).take(6).toList()),
             ),
             const SizedBox(height: 12),
             BigTile(
               title: 'تحدي الحساب',
-              subtitle: c.ageBand == 0 ? 'جمع وطرح حتى ١٠' : (c.ageBand == 1 ? 'جمع وطرح وجدول الضرب' : 'ضرب وقسمة'),
+              subtitle: c.kb == 0 ? 'جمع وطرح حتى ١٠' : (c.kb == 1 ? 'جمع وطرح وجدول الضرب' : 'ضرب وقسمة'),
               icon: Icons.calculate_rounded,
               color: RC.sea,
-              onTap: () => open('تحدي الحساب', mathQuestions(c.ageBand)),
+              onTap: () => open('تحدي الحساب', mathQuestions(c.kb)),
             ),
             const SizedBox(height: 12),
             BigTile(
@@ -276,7 +276,7 @@ class _RaceScreenState extends State<RaceScreen> {
   void initState() {
     super.initState();
     final c = AppScope.read(context).current;
-    _qs = questionsFor(c?.ageBand ?? 0)..shuffle();
+    _qs = questionsFor(c?.kb ?? 0)..shuffle();
   }
 
   @override

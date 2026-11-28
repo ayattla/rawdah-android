@@ -43,7 +43,7 @@ class _LadderScreenState extends State<LadderScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _qs ??= ladderQuestions(AppScope.read(context).current!.ageBand, _r);
+    _qs ??= ladderQuestions(AppScope.read(context).current!.kb, _r);
   }
 
   Question get _q => _qs![_qi];
@@ -90,7 +90,7 @@ class _LadderScreenState extends State<LadderScreen> {
   void _skip() {
     final st = AppScope.read(context);
     if (_usedSkip) useHelper(st, 'inv_skip');
-    final pool = ladderQuestions(st.current!.ageBand, _r).where((q) => !_qs!.contains(q)).toList();
+    final pool = ladderQuestions(st.current!.kb, _r).where((q) => !_qs!.contains(q)).toList();
     setState(() {
       _usedSkip = true;
       if (pool.isNotEmpty) _qs![_qi] = pool.first;

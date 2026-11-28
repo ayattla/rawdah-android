@@ -30,7 +30,7 @@ class _ChallengeScreenState extends State<ChallengeScreen> {
   Future<void> _create() async {
     final st = AppScope.read(context);
     final c = st.current!;
-    final qs = questionsFor(c.ageBand)..shuffle();
+    final qs = questionsFor(c.kb)..shuffle();
     final picked = qs.take(5).toList();
     await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => QuizRunner(

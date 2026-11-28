@@ -18,7 +18,7 @@ class ReadingListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = AppScope.of(context).current;
     if (c == null) return const SizedBox.shrink();
-    final list = passagesForBand(c.ageBand);
+    final list = passagesForBand(c.kb);
     return ChildShell(
       theme: SceneTheme.learn,
       child: Column(children: [

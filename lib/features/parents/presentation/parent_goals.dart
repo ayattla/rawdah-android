@@ -19,7 +19,7 @@ class WeeklyReportCard extends StatelessWidget {
     final week = weekActivity(child, DateTime.now());
     final totals = week.fold<(int, int, int)>((0, 0, 0), (a, d) => (a.$1 + d.$2, a.$2 + d.$3, a.$3 + d.$4));
     final maxV = max(1, week.map((d) => d.$2 + d.$3 + d.$4).fold<int>(0, max));
-    final pool = [...kQuestions.where((q) => q.band <= child.ageBand), ...scienceQuestionsFor(child.ageBand)];
+    final pool = [...kQuestions.where((q) => q.band <= child.kb), ...scienceQuestionsFor(child.kb)];
     final mastered = (masteryRatio(pool, child.mastery) * 100).round();
     const days = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'];
     return Container(

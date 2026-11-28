@@ -31,12 +31,13 @@ class ChildPickerScreen extends StatelessWidget {
                   ]),
                 ),
                 RoundIcon(
-                  icon: Icons.lock_rounded,
+                  icon: Icons.settings_rounded,
                   color: RC.ink,
                   size: 48,
-                  tooltip: 'لوحة الوالدين',
+                  tooltip: 'الإعدادات',
                   onTap: () async {
-                    if (await passParentGate(context) && context.mounted) {
+                    // الإعدادات مفتوحة، إلا إذا فعل ولي الأمر رمزه السري
+                    if ((st.pin == null || await passParentGate(context)) && context.mounted) {
                       Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ParentDashboard()));
                     }
                   },

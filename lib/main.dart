@@ -116,7 +116,7 @@ class _Root extends StatelessWidget {
     if (!st.loaded) {
       return const Scaffold(body: SceneBackground(child: Center(child: Lantern(size: 120, glow: 0.8))));
     }
-    if (!st.consentGiven || st.children.isEmpty) return const OnboardingScreen();
+    if (st.children.isEmpty) return const OnboardingScreen();
     return const ChildPickerScreen();
   }
 }

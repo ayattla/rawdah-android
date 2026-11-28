@@ -60,7 +60,7 @@ class _FridayScreenState extends State<FridayScreen> {
           Chunky(
             color: const Color(0xFF10B981),
             onTap: () => setState(() {
-              _qs = fridayQuestions(c.ageBand, now);
+              _qs = fridayQuestions(c.kb, now);
               _playing = true;
             }),
             child: Text('ابدأ البطولة', style: RT.display(21, color: Colors.white)),

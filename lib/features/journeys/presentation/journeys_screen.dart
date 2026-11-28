@@ -43,7 +43,7 @@ class JourneysScreen extends StatelessWidget {
             separatorBuilder: (_, __) => const SizedBox(height: 12),
             itemBuilder: (context, i) {
               final j = kJourneys[i];
-              final st = stationsFor(j, c.ageBand);
+              final st = stationsFor(j, c.kb);
               final done = st.where((s) => c.completed.contains(s.doneId(j.id))).length;
               final ratio = st.isEmpty ? 0.0 : done / st.length;
               return Chunky(
@@ -129,7 +129,7 @@ class JourneyMap extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = AppScope.of(context).current;
     if (c == null) return const SizedBox.shrink();
-    final st = stationsFor(journey, c.ageBand);
+    final st = stationsFor(journey, c.kb);
     final doneFlags = st.map((s) => c.completed.contains(s.doneId(journey.id))).toList();
     final firstOpen = doneFlags.indexOf(false); // -1 = الرحلة مكتملة
     final allDone = firstOpen == -1;
@@ -182,7 +182,7 @@ class JourneyMap extends StatelessWidget {
                     Voice.instance.say('أكمل المحطة السابقة أولًا');
                     return;
                   }
-                  final screen = _screenFor(s, c.ageBand);
+                  final screen = _screenFor(s, c.kb);
                   if (screen != null) {
                     Navigator.of(context).push(WarpRoute<void>(builder: (_) => screen, title: s.title, color: journey.color, icon: _iconFor(s.type)));
                   }

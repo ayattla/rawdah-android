@@ -47,7 +47,7 @@ class ScienceHubScreen extends StatelessWidget {
               icon: Icons.science_rounded,
               color: RC.night,
               onTap: () {
-                final qs = scienceQuestionsFor(c.ageBand)..shuffle(Random());
+                final qs = scienceQuestionsFor(c.kb)..shuffle(Random());
                 Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => QuizRunner(title: 'مسابقة العلوم الكبرى', questions: qs.take(8).toList())));
               },
@@ -87,7 +87,7 @@ class _ScienceTopicScreenState extends State<ScienceTopicScreen> {
     final t = widget.topic;
     final c = AppScope.of(context).current;
     final total = t.cards.length + 1;
-    final qs = t.questions.where((q) => q.band <= (c?.ageBand ?? 2)).toList();
+    final qs = t.questions.where((q) => q.band <= (c?.kb ?? 2)).toList();
     return ChildShell(
       theme: SceneTheme.science,
       child: Column(children: [

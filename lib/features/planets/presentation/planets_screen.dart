@@ -491,11 +491,11 @@ class SportsScreen extends StatelessWidget {
           child: ListView(padding: const EdgeInsets.all(16), children: [
             BigTile(
               title: 'تمارين اليوم',
-              subtitle: '${exercisesFor(c.ageBand).length} تمارين قصيرة مع عداد',
+              subtitle: '${exercisesFor(c.kb).length} تمارين قصيرة مع عداد',
               icon: Icons.timer_rounded,
               color: const Color(0xFFEA580C),
               done: c.completed.contains('exercise_${todayKey()}'),
-              onTap: () => open(ExerciseScreen(exercises: exercisesFor(c.ageBand))),
+              onTap: () => open(ExerciseScreen(exercises: exercisesFor(c.kb))),
             ),
             const SizedBox(height: 12),
             for (final t in kRiyadaTopics) ...[

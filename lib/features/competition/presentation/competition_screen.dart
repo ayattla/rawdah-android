@@ -39,7 +39,7 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
                   Text('نافس أطفالًا من كل مكان!',
                       style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: RC.onDark)),
                   SizedBox(height: 8),
-                  Text('اطلب من والديك تفعيل المنافسة من لوحة الوالدين، ثم اجمع النقاط واصعد في الهرم.',
+                  Text('اطلب من والديك تفعيل المنافسة من الإعدادات، ثم اجمع النقاط واصعد في الهرم.',
                       textAlign: TextAlign.center, style: TextStyle(fontSize: 19, color: RC.onDark)),
                 ]),
               ),
@@ -89,7 +89,7 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
           ),
           Expanded(
             child: _tab == 0
-                ? RankBoard(key: const ValueKey('week'), loader: () => competitionRepo(context).weekBoard(c.ageBand), meId: _meId(c))
+                ? RankBoard(key: const ValueKey('week'), loader: () => competitionRepo(context).weekBoard(c.kb), meId: _meId(c))
                 : _tab == 1
                     ? _Pyramid(child: c)
                     : _tab == 3 && c.circleCode.isNotEmpty

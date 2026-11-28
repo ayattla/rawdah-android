@@ -49,7 +49,7 @@ class _CirclesScreenState extends State<CirclesScreen> {
       body: ListView(padding: const EdgeInsets.all(16), children: [
         const Text(
           'للمعلم أو المحفّظ أو الوالد: أنشئ حلقة وأعطِ رمزها لأولياء أمور الطلاب. '
-          'ينضم الطفل من لوحة الوالدين، فيظهر لقبه ونقاطه في ترتيب الحلقة فقط، بلا أي تواصل.',
+          'ينضم الطفل من الإعدادات، فيظهر لقبه ونقاطه في ترتيب الحلقة فقط، بلا أي تواصل.',
           style: TextStyle(fontSize: 15, color: Colors.black87),
         ),
         const SizedBox(height: 12),

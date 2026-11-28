@@ -6,6 +6,7 @@ import 'package:rawdah/core/design_system/quran_text.dart';
 import 'package:rawdah/core/content/content.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/grow/grow_hub.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/features/competition/presentation/competition_screen.dart';
 import 'package:rawdah/features/quizzes/presentation/family_quiz_screen.dart';
@@ -61,11 +62,20 @@ class _Place {
 class HomeMapScreen extends StatelessWidget {
   const HomeMapScreen({super.key});
 
+  static final _grow =
+      _Place('منصة الإنجاز', 'ركز وأنجز وتعلم بمراحل تناسب عمرك', Icons.bolt_rounded, const Color(0xFF14B8A6), (_) => const GrowHubScreen(), SceneTheme.workshop);
+
   static final _journeys =
       _Place('رحلاتي', 'محطات تصل بك إلى الشهادة', Icons.route_rounded, RC.ink, (_) => const JourneysScreen(), SceneTheme.journey);
 
   /// الأقسام مجمعة حسب ما يريده الطفل: أول بلاطة في كل جناح عريضة، والباقي صغيرة.
-  static List<_Place> get _allPlaces => [for (final w in _wings) ...w.$2];
+  static List<_Place> get _everyPlace => [for (final w in _wings) ...w.$2];
+
+  /// عناوين كل الأقسام، لقائمة القفل في الإعدادات.
+  static List<String> get placeTitles => [for (final p in _everyPlace) p.title];
+
+  /// الأقسام الظاهرة بعد استبعاد ما أقفله ولي الأمر.
+  static List<_Place> _allPlacesFor(AppState st) => [for (final p in _everyPlace) if (!st.lockedPlaces.contains(p.title)) p];
 
   static final List<(String, List<_Place>)> _wings = [
     ('قرآني وديني', [
@@ -74,6 +84,7 @@ class HomeMapScreen extends StatelessWidget {
       _Place('بيت القصص', 'قصص نتعلم منها', Icons.auto_stories_rounded, RC.coral, (_) => const StoriesScreen(), SceneTheme.stories),
     ]),
     ('أتعلم وأكتشف', [
+      _Place('منصة الإنجاز', 'تركيز وعادات ومسارات تعلم', Icons.bolt_rounded, const Color(0xFF14B8A6), (_) => const GrowHubScreen(), SceneTheme.workshop),
       _Place('حلقة اليوم', 'حلقة جديدة كل يوم', Icons.live_tv_rounded, const Color(0xFFFF5D8F), (_) => const EpisodesScreen(), SceneTheme.quiz),
       _Place('ورشة المخترع', 'كهرباء وآلات وأفكار', Icons.construction_rounded, const Color(0xFF0F766E), (_) => const WorkshopScreen(), SceneTheme.workshop),
       _Place('حروفي وأرقامي', 'حروف وكلمات وعد وقراءة', Icons.abc_rounded, const Color(0xFF1F2A44), (_) => const LearnHubScreen(), SceneTheme.learn),
@@ -122,6 +133,7 @@ class HomeMapScreen extends StatelessWidget {
     if (c == null) return const Scaffold(body: SizedBox());
     ScenePainter.nightSky = equippedSky(st);
     if (!LiveScene.inTest) CloudAccount.instance.autoBackup(st);
+    final allPlaces = _allPlacesFor(st);
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, _) {
@@ -135,11 +147,16 @@ class HomeMapScreen extends StatelessWidget {
         child: CustomScrollView(slivers: [
           SliverToBoxAdapter(child: _TopBar(child: c)),
           SliverToBoxAdapter(child: _ArchHeader(child: c)),
-          SliverToBoxAdapter(child: _TodayWindow(child: c, onOpen: (p) => _open(context, p), places: _allPlaces)),
+          SliverToBoxAdapter(child: _TodayWindow(child: c, onOpen: (p) => _open(context, p), places: allPlaces)),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
             sliver: SliverToBoxAdapter(child: _HeroTile(place: _journeys, onTap: () => _open(context, _journeys))),
           ),
+          if (c.grown && !st.lockedPlaces.contains(_grow.title))
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              sliver: SliverToBoxAdapter(child: _HeroTile(place: _grow, onTap: () => _open(context, _grow))),
+            ),
           if (c.onlineEnabled && c.circleCode.isNotEmpty) SliverToBoxAdapter(child: _CircleChip(child: c)),
           const SliverToBoxAdapter(child: _MissionsCard()),
           if (st.hifzDue().isNotEmpty) SliverToBoxAdapter(child: _ReviewBanner(count: st.hifzDue().length)),
@@ -171,10 +188,10 @@ class HomeMapScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(0, 18, 0, 8),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
-                childCount: (_allPlaces.length + 1) ~/ 2,
+                childCount: (allPlaces.length + 1) ~/ 2,
                 (context, r) => _ShelfRow(
                   row: r,
-                  places: _allPlaces.skip(r * 2).take(2).toList(),
+                  places: allPlaces.skip(r * 2).take(2).toList(),
                   frames: [equippedFrames(st)[(r * 2) % 6], equippedFrames(st)[(r * 2 + 1) % 6]],
                   onOpen: (p) => _open(context, p),
                 ),
@@ -978,7 +995,7 @@ class _HomeWidgets extends StatelessWidget {
             title: 'تحدي اليوم',
             line: done ? 'أنجزته اليوم' : '٥ أسئلة تختار لك ما تحتاجه',
             onTap: () {
-              final pool = [...kQuestions, ...kGeneratedQuestions].where((q) => q.band <= child.ageBand).toList();
+              final pool = [...kQuestions, ...kGeneratedQuestions].where((q) => q.band <= child.kb).toList();
               final qs = smartPick(pool, child.mastery, dayNumber(DateTime.now()), count: 5);
               Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => QuizRunner(title: 'تحدي اليوم', questions: qs, completionId: 'daily_${todayKey()}'),

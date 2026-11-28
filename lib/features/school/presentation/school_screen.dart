@@ -19,7 +19,7 @@ class SchoolScreen extends StatelessWidget {
     final st = AppScope.of(context);
     final c = st.current;
     if (c == null) return const SizedBox.shrink();
-    final lessons = kLessons.where((l) => l.minBand <= c.ageBand).toList();
+    final lessons = kLessons.where((l) => l.minBand <= c.kb).toList();
     return ChildShell(
       theme: SceneTheme.school,
       child: Column(children: [

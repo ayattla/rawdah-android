@@ -16,6 +16,7 @@ import 'package:rawdah/features/profiles/presentation/add_child_screen.dart';
 import 'package:rawdah/features/circles/presentation/circles_screen.dart';
 import 'package:rawdah/features/garden/presentation/garden_screen.dart';
 import 'package:rawdah/features/account/cloud_account.dart';
+import 'package:rawdah/features/home/presentation/home_screen.dart';
 
 class ParentDashboard extends StatelessWidget {
   const ParentDashboard({super.key});
@@ -25,7 +26,7 @@ class ParentDashboard extends StatelessWidget {
     final st = AppScope.of(context);
     return Scaffold(
       backgroundColor: const Color(0xFFF4F6F8),
-      appBar: AppBar(title: const Text('لوحة الوالدين'), backgroundColor: RC.night, foregroundColor: Colors.white),
+      appBar: AppBar(title: const Text('الإعدادات'), backgroundColor: RC.night, foregroundColor: Colors.white),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         for (final c in st.children) _ChildCard(child: c),
         const SizedBox(height: 8),
@@ -52,7 +53,8 @@ class ParentDashboard extends StatelessWidget {
         const SizedBox(height: 18),
         const _CloudPanel(),
         const _ProtectionPanel(),
-        _Panel(title: 'الإعدادات', children: [
+        const _LocksPanel(),
+        _Panel(title: 'عام', children: [
           SwitchListTile(
             value: st.voiceOn,
             onChanged: st.setVoice,
@@ -663,12 +665,12 @@ class _ProtectionPanelState extends State<_ProtectionPanel> {
   @override
   Widget build(BuildContext context) {
     final st = AppScope.of(context);
-    return _Panel(title: 'الحماية', children: [
+    return _Panel(title: 'خاصية ولي الأمر', children: [
       SwitchListTile(
         value: st.pin != null,
         onChanged: _togglePin,
-        title: const Text('رمز الوالدين'),
-        subtitle: const Text('رمز من 4 أرقام لفتح هذه اللوحة وتمديد الوقت. يُحفظ مشفّرًا، '
+        title: const Text('رمز ولي الأمر'),
+        subtitle: const Text('اختياري. رمز من 4 أرقام لفتح الإعدادات وتمديد الوقت. يُحفظ مشفّرًا، '
             'وبعد 5 محاولات خاطئة يُقفل الإدخال مؤقتًا.'),
       ),
       if (st.pin != null)
@@ -791,5 +793,32 @@ class _CloudPanelState extends State<_CloudPanel> {
         ]),
       ),
     );
+  }
+}
+
+/// قفل الأقسام: يخفي ولي الأمر أي قسم من الواجهة. يكتمل مع رمز ولي الأمر.
+class _LocksPanel extends StatelessWidget {
+  const _LocksPanel();
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final n = st.lockedPlaces.length;
+    return _Panel(title: 'قفل الأقسام', children: [
+      ExpansionTile(
+        leading: const Icon(Icons.lock_outline_rounded),
+        title: Text(n == 0 ? 'كل الأقسام مفتوحة' : 'مقفل $n من الأقسام'),
+        subtitle: Text(st.pin == null ? 'فعل رمز ولي الأمر حتى لا يُفتح القفل بدونك' : 'القفل محمي برمز ولي الأمر'),
+        children: [
+          for (final t in HomeMapScreen.placeTitles)
+            SwitchListTile(
+              dense: true,
+              value: !st.lockedPlaces.contains(t),
+              onChanged: (_) => st.toggleLock(t),
+              title: Text(t),
+            ),
+        ],
+      ),
+    ]);
   }
 }

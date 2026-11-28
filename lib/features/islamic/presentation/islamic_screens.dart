@@ -93,7 +93,7 @@ class IslamicHubScreen extends StatelessWidget {
     final c = AppScope.of(context).current;
     if (c == null) return const SizedBox.shrink();
     void open(Widget w) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
-    final sets = kOrderSets.where((s) => s.minBand <= c.ageBand).toList();
+    final sets = kOrderSets.where((s) => s.minBand <= c.kb).toList();
     return ChildShell(
       theme: SceneTheme.islamic,
       child: Column(children: [
@@ -136,7 +136,7 @@ class IslamicHubScreen extends StatelessWidget {
                   subtitle: 'طابق الذكر بوقته',
                   icon: Icons.style_rounded,
                   color: _gold,
-                  onTap: () => open(MemoryGameScreen(band: c.ageBand)),
+                  onTap: () => open(MemoryGameScreen(band: c.kb)),
                 ),
               ],
             ),
@@ -388,7 +388,7 @@ class SeerahScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final band = AppScope.of(context).current?.ageBand ?? 2;
+    final band = AppScope.of(context).current?.kb ?? 2;
     return ChildShell(
       theme: SceneTheme.islamic,
       child: Column(children: [

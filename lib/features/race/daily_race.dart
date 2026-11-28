@@ -55,14 +55,14 @@ class _DailyRaceScreenState extends State<DailyRaceScreen> {
   }
 
   CollectionReference<Map<String, dynamic>> _entries(ChildProfile c) =>
-      FirebaseFirestore.instance.collection('races').doc(raceKey(DateTime.now(), c.ageBand)).collection('entries');
+      FirebaseFirestore.instance.collection('races').doc(raceKey(DateTime.now(), c.kb)).collection('entries');
 
   Future<void> _loadBoard() async {
     final c = AppScope.read(context).current!;
     if (!c.onlineEnabled || !c.nickReady) {
       setState(() {
         _loading = false;
-        _err = 'اطلب من والديك تفعيل المنافسة واختيار لقبك من لوحة الوالدين';
+        _err = 'اطلب من والديك تفعيل المنافسة واختيار لقبك من الإعدادات';
       });
       return;
     }
@@ -100,7 +100,7 @@ class _DailyRaceScreenState extends State<DailyRaceScreen> {
   void _start() {
     final c = AppScope.read(context).current!;
     setState(() {
-      _qs = raceQuestions(DateTime.now(), c.ageBand);
+      _qs = raceQuestions(DateTime.now(), c.kb);
       _i = 0;
       _score = 0;
       _picked = null;

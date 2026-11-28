@@ -124,7 +124,7 @@ class _FamilyQuizScreenState extends State<FamilyQuizScreen> {
         const Text('مستوى الأسئلة', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
         Wrap(spacing: 8, children: [
-          for (var b = 0; b < kAgeBandNames.length; b++)
+          for (var b = 0; b < kKidBands; b++)
             ChoiceChip(
               label: Text(kAgeBandNames[b], style: const TextStyle(fontSize: 16)),
               selected: _level == b,

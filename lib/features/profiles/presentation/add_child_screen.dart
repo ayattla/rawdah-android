@@ -26,7 +26,7 @@ class _AddChildFormState extends State<AddChildForm> {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-      const Text('اسم الطفل أو لقبه', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+      const Text('الاسم أو اللقب', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
       const SizedBox(height: 6),
       TextField(
         controller: _name,
@@ -39,9 +39,9 @@ class _AddChildFormState extends State<AddChildForm> {
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
         ),
       ),
-      const Text('يكفي لقب يحبه الطفل، ولا حاجة لاسمه الحقيقي.', style: TextStyle(fontSize: 14, color: Colors.black54)),
+      const Text('يكفي لقب تحبه، ولا حاجة للاسم الحقيقي.', style: TextStyle(fontSize: 14, color: Colors.black54)),
       const SizedBox(height: 14),
-      const Text('رمز الطفل', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+      const Text('رمزك', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
       const SizedBox(height: 8),
       Wrap(spacing: 10, runSpacing: 10, children: [
         for (final s in kSymbols)

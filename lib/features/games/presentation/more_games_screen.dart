@@ -37,7 +37,7 @@ class _MemoryGameState extends State<MemoryGame> {
   @override
   void initState() {
     super.initState();
-    final band = AppScope.read(context).current?.ageBand ?? 0;
+    final band = AppScope.read(context).current?.kb ?? 0;
     final pairs = band == 0 ? 4 : 6;
     _cards = [for (var i = 0; i < pairs; i++) ...[i, i]]..shuffle();
     Voice.instance.say('اقلب بطاقتين، وابحث عن الشكلين المتشابهين');
@@ -136,7 +136,7 @@ class _MosqueBuilderGameState extends State<MosqueBuilderGame> {
   @override
   void initState() {
     super.initState();
-    final band = AppScope.read(context).current?.ageBand ?? 0;
+    final band = AppScope.read(context).current?.kb ?? 0;
     _qs = questionsFor(band)..shuffle();
     WidgetsBinding.instance.addPostFrameCallback((_) => Voice.instance.say('كل إجابة صحيحة تبني جزءًا من المسجد. ${_qs.first.text}'));
   }

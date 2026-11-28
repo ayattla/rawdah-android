@@ -204,9 +204,9 @@ class MasteryScreen extends StatelessWidget {
     final st = AppScope.of(context);
     final c = st.current;
     if (c == null) return const SizedBox.shrink();
-    final general = kQuestions.where((q) => q.band <= c.ageBand).toList();
-    final science = scienceQuestionsFor(c.ageBand);
-    final gen = kGeneratedQuestions.where((q) => q.band <= c.ageBand).toList();
+    final general = kQuestions.where((q) => q.band <= c.kb).toList();
+    final science = scienceQuestionsFor(c.kb);
+    final gen = kGeneratedQuestions.where((q) => q.band <= c.kb).toList();
     final banks = [
       ('أسئلة الدين والثقافة', general, const Color(0xFF8B5CF6)),
       ('أسئلة العلوم', science, const Color(0xFF0EA5E9)),

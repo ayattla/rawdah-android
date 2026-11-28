@@ -68,7 +68,7 @@ class GamesHubScreen extends StatelessWidget {
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MatchGame())),
             ),
             for (final g in _orderGames)
-              if (c.ageBand >= g.$5) ...[
+              if (c.kb >= g.$5) ...[
                 const SizedBox(height: 12),
                 BigTile(
                   title: g.$2,
@@ -144,7 +144,7 @@ class _LetterGameScreenState extends State<LetterGameScreen> {
   }
 
   void _newRound() {
-    final band = AppScope.read(context).current?.ageBand ?? 0;
+    final band = AppScope.read(context).current?.kb ?? 0;
     _word = kLetterWords[Random().nextInt(kLetterWords.length)];
     _score = 0;
     _seconds = 45;

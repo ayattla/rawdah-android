@@ -121,7 +121,7 @@ class _SpeedPlayScreenState extends State<SpeedPlayScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_asked == 0 && _timer == null) {
-      _q = quickMath(AppScope.read(context).current!.ageBand, _r, table: widget.table);
+      _q = quickMath(AppScope.read(context).current!.kb, _r, table: widget.table);
       if (_timed) {
         _timer = Timer.periodic(const Duration(seconds: 1), (_) {
           if (!mounted) return;
@@ -175,7 +175,7 @@ class _SpeedPlayScreenState extends State<SpeedPlayScreen> {
     }
     setState(() {
       _flash = ok ? 1 : 0;
-      _q = quickMath(AppScope.read(context).current!.ageBand, _r, table: widget.table);
+      _q = quickMath(AppScope.read(context).current!.kb, _r, table: widget.table);
     });
   }
 

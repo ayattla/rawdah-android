@@ -16,7 +16,7 @@ class StoriesScreen extends StatelessWidget {
     final st = AppScope.of(context);
     final c = st.current;
     if (c == null) return const SizedBox.shrink();
-    final list = kStories.where((s) => s.minBand <= c.ageBand).toList();
+    final list = kStories.where((s) => s.minBand <= c.kb).toList();
     return ChildShell(
       theme: SceneTheme.stories,
       child: Column(children: [

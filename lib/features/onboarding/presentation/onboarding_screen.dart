@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/features/profiles/presentation/add_child_screen.dart';
 
@@ -14,18 +13,14 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   int _step = 0;
-  bool _agree = false;
 
   @override
   Widget build(BuildContext context) {
-    final st = AppScope.of(context);
-    if (st.consentGiven && _step < 2) _step = 2;
     return Scaffold(
       body: SceneBackground(
         child: ListView(padding: const EdgeInsets.all(22), children: [
           if (_step == 0) ..._welcome(),
-          if (_step == 1) ..._consent(st),
-          if (_step == 2) ..._addChild(),
+          if (_step == 1) ..._addChild(),
         ]),
       ),
     );
@@ -49,7 +44,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         const SizedBox(height: 14),
         Text('روضة', textAlign: TextAlign.center, style: RT.display(52, color: RC.onDark)),
-        Text('قصص ودروس وألعاب ومسابقات لأطفالنا',
+        Text('قصص ودروس وألعاب ومسابقات لكل العائلة من 4 إلى 40 سنة',
             textAlign: TextAlign.center, style: RT.display(20, weight: FontWeight.w500)),
         const SizedBox(height: 26),
         _card(const [
@@ -59,44 +54,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           _Point(Icons.verified_rounded, 'آيات من نص المصحف، وأحاديث صحيحة مع تخريجها'),
         ]),
         const SizedBox(height: 22),
-        PrimaryButton(label: 'ابدأ (للوالدين)', onTap: () => setState(() => _step = 1)),
-      ];
-
-  List<Widget> _consent(AppState st) => [
+        PrimaryButton(label: 'ابدأ', onTap: () => setState(() => _step = 1)),
         const SizedBox(height: 10),
-        Text('موافقة ولي الأمر', style: RT.display(32)),
-        const SizedBox(height: 12),
-        _card(const [
-          _Point(Icons.edit_note_rounded, 'نحفظ لكل طفل: لقبًا ورمزًا وفئة عمرية وتقدّمه فقط'),
-          _Point(Icons.phone_android_rounded, 'البيانات على هذا الجهاز، ولا يُرسل شيء إلا لقب الطفل ونقاطه إذا فعّلت له المنافسة'),
-          _Point(Icons.do_not_disturb_on_rounded, 'لا نطلب موقعًا ولا صورًا ولا جهات اتصال ولا ميكروفونًا'),
-          _Point(Icons.delete_outline_rounded, 'تستطيع حذف بيانات أي طفل في أي وقت من لوحة الوالدين'),
-        ]),
-        const SizedBox(height: 12),
-        CheckboxListTile(
-          value: _agree,
-          onChanged: (v) => setState(() => _agree = v ?? false),
-          title: const Text('أنا ولي أمر الطفل، وأوافق على استخدامه للتطبيق وفق ما سبق',
-              style: TextStyle(fontSize: 17)),
-          controlAffinity: ListTileControlAffinity.leading,
-          tileColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        ),
-        const SizedBox(height: 16),
-        PrimaryButton(
-          label: 'موافق ومتابعة',
-          onTap: _agree
-              ? () {
-                  st.giveConsent();
-                  setState(() => _step = 2);
-                }
-              : null,
-        ),
+        Text('تقدر تفعل خاصية ولي الأمر لاحقًا من الإعدادات', textAlign: TextAlign.center, style: RT.body(15, color: RC.onDarkSoft)),
       ];
 
   List<Widget> _addChild() => [
         const SizedBox(height: 10),
-        Text('أضف طفلك الأول', style: RT.display(32)),
+        Text('عرفنا عليك', style: RT.display(32, color: RC.onDark)),
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(16),

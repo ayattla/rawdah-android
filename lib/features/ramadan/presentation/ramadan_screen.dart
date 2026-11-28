@@ -93,7 +93,7 @@ class RamadanScreen extends StatelessWidget {
               icon: Icons.nightlight_round,
               color: RC.plum,
               onTap: () {
-                final qs = kQuestions.where((q) => q.id.startsWith('qr') && q.band <= c.ageBand).toList()..shuffle();
+                final qs = kQuestions.where((q) => q.id.startsWith('qr') && q.band <= c.kb).toList()..shuffle();
                 Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => QuizRunner(title: 'مسابقة رمضان', questions: qs.take(5).toList())));
               },
@@ -118,7 +118,7 @@ class RamadanScreen extends StatelessWidget {
                       const KidBar(title: 'كأس رمضان'),
                       Expanded(
                         child: RankBoard(
-                          loader: () => competitionRepo(context).cupBoard(c.ageBand),
+                          loader: () => competitionRepo(context).cupBoard(c.kb),
                           meId: Online.instance.uid == null ? '' : Online.instance.playerId(c),
                         ),
                       ),

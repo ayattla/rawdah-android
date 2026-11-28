@@ -12,8 +12,18 @@ import 'package:rawdah/core/storage/parental_store.dart';
 import 'package:rawdah/features/hifz/domain/hifz_schedule.dart';
 import 'package:rawdah/features/quizzes/domain/mastery.dart';
 
-/// الفئات العمرية: 0 = 4-6، 1 = 7-9، 2 = 10-12
-const List<String> kAgeBandNames = ['البراعم 4-6', 'المستكشفون 7-9', 'الفرسان 10-12'];
+/// الفئات العمرية: 0 = 4-6، 1 = 7-9، 2 = 10-12، 3 = 13-17، 4 = 18-25، 5 = 26-40
+const List<String> kAgeBandNames = [
+  'البراعم 4-6',
+  'المستكشفون 7-9',
+  'الفرسان 10-12',
+  'الشباب 13-17',
+  'الطموحون 18-25',
+  'الراشدون 26-40',
+];
+
+/// فئات الأطفال فقط (لمستوى أسئلة مجلس العائلة وغيره).
+const int kKidBands = 3;
 
 /// رموز الأطفال: كلها جمادات ونباتات وأجرام، بلا ذوات أرواح.
 const List<String> kSymbols = ['star', 'moon', 'sun', 'tree', 'book', 'gem'];
@@ -41,6 +51,12 @@ class ChildProfile {
   String name;
   String symbol;
   int ageBand;
+
+  /// مستوى أسئلة الأطفال: الكبار يأخذون أعلى مستوى منها.
+  int get kb => ageBand > 2 ? 2 : ageBand;
+
+  /// من 13 سنة وأكبر.
+  bool get grown => ageBand >= 3;
   int stars;
   int quizCorrect;
   int quizTotal;
@@ -305,6 +321,9 @@ class AppState extends ChangeNotifier {
   /// الحلقات التي أنشأها هذا الجهاز (المعلم أو الوالد): «الرمز|الاسم».
   List<String> ownedCircles = [];
 
+  /// أقسام أقفلها ولي الأمر من الإعدادات (بعنوان القسم).
+  Set<String> lockedPlaces = {};
+
   /// إعدادات الوصول (يختارها الوالدان).
   bool highContrast = false;
   bool reduceMotion = false;
@@ -420,6 +439,7 @@ class AppState extends ChangeNotifier {
         consentGiven = (j['consentGiven'] as bool?) ?? false;
         voiceOn = (j['voiceOn'] as bool?) ?? true;
         ownedCircles = ((j['ownedCircles'] as List?) ?? const []).map((e) => e.toString()).toList();
+        lockedPlaces = ((j['lockedPlaces'] as List?) ?? const []).map((e) => e.toString()).toSet();
         highContrast = (j['highContrast'] as bool?) ?? false;
         reduceMotion = (j['reduceMotion'] as bool?) ?? false;
         textScale = ((j['textScale'] as num?) ?? 1.0).toDouble();
@@ -487,6 +507,7 @@ class AppState extends ChangeNotifier {
         if (!secured) 'consentGiven': consentGiven,
         'voiceOn': voiceOn,
         'ownedCircles': ownedCircles,
+        'lockedPlaces': lockedPlaces.toList(),
         'highContrast': highContrast,
         'reduceMotion': reduceMotion,
         'textScale': textScale,
@@ -532,6 +553,11 @@ class AppState extends ChangeNotifier {
 
   void removeOwnedCircle(String code) {
     ownedCircles.removeWhere((e) => e.startsWith('$code|'));
+    _changed();
+  }
+
+  void toggleLock(String place) {
+    if (!lockedPlaces.remove(place)) lockedPlaces.add(place);
     _changed();
   }
 
