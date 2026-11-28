@@ -7,6 +7,8 @@ import 'package:rawdah/core/content/content.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/grow/grow_hub.dart';
+import 'package:rawdah/features/grow/review.dart';
+import 'package:rawdah/features/grow/tracks.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/features/competition/presentation/competition_screen.dart';
 import 'package:rawdah/features/quizzes/presentation/family_quiz_screen.dart';
@@ -75,7 +77,24 @@ class HomeMapScreen extends StatelessWidget {
   static List<String> get placeTitles => [for (final p in _everyPlace) p.title];
 
   /// الأقسام الظاهرة بعد استبعاد ما أقفله ولي الأمر.
-  static List<_Place> _allPlacesFor(AppState st) => [for (final p in _everyPlace) if (!st.lockedPlaces.contains(p.title)) p];
+  /// أقسام صممت للصغار فقط، تختفي عند الكبار (13 فأكبر).
+  static const _kidOnly = {'حروفي وأرقامي', 'ميدان الحساب', 'بيت القصص', 'المبرمج الصغير'};
+
+  /// ترتيب الكبار: أدوات الإنجاز والعلم الشرعي أولا.
+  static const _grownFirst = ['منصة الإنجاز', 'ركن المسلم', 'المدرسة', 'موسوعة روضة', 'سلم المعرفة', 'سباق اليوم أونلاين', 'المسابقات', 'أوسمتي'];
+
+  static List<_Place> _allPlacesFor(AppState st) {
+    final grown = st.current?.grown ?? false;
+    final list = [for (final p in _everyPlace) if (!st.lockedPlaces.contains(p.title) && !(grown && _kidOnly.contains(p.title))) p];
+    if (grown) {
+      int rank(_Place p) {
+        final i = _grownFirst.indexOf(p.title);
+        return i < 0 ? 100 : i;
+      }
+      list.sort((a, b) => rank(a).compareTo(rank(b)));
+    }
+    return list;
+  }
 
   static final List<(String, List<_Place>)> _wings = [
     ('قرآني وديني', [
@@ -157,6 +176,7 @@ class HomeMapScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               sliver: SliverToBoxAdapter(child: _HeroTile(place: _grow, onTap: () => _open(context, _grow))),
             ),
+          if (c.grown && !st.lockedPlaces.contains(_grow.title)) const SliverToBoxAdapter(child: _QuickTools()),
           if (c.onlineEnabled && c.circleCode.isNotEmpty) SliverToBoxAdapter(child: _CircleChip(child: c)),
           const SliverToBoxAdapter(child: _MissionsCard()),
           if (st.hifzDue().isNotEmpty) SliverToBoxAdapter(child: _ReviewBanner(count: st.hifzDue().length)),
@@ -1357,4 +1377,50 @@ class _SwayingLanternState extends State<_SwayingLantern> with SingleTickerProvi
           widget.child,
         ]),
       );
+}
+
+/// أدوات سريعة للكبار تحت بطاقة منصة الإنجاز.
+class _QuickTools extends StatelessWidget {
+  const _QuickTools();
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final c = st.current!;
+    final due = dueReview(c, DateTime.now()).length;
+    final items = [
+      (Icons.timer_rounded, 'تركيز', '${st.todayCount('focus')} د', const Color(0xFF0EA5E9), () => const FocusScreen()),
+      (Icons.checklist_rounded, 'عاداتي', '${[for (final h in kHabits) if (st.counter(HabitsScreen.hk(DateTime.now(), h.$1)) > 0) h].length}/${kHabits.length}', const Color(0xFF10B981), () => const HabitsScreen()),
+      (Icons.history_edu_rounded, 'مراجعة', due == 0 ? 'تمت' : '$due', const Color(0xFF8B5CF6), () => const GrowHubScreen()),
+    ];
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: Row(children: [
+        for (final it in items)
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Chunky(
+                color: it.$4,
+                radius: 20,
+                depth: 5,
+                semanticLabel: it.$2,
+                onTap: () {
+                  Voice.instance.say(it.$2);
+                  Navigator.of(context).push(ChannelRoute<void>(builder: (_) => it.$5()));
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Column(children: [
+                    Icon(it.$1, color: Colors.white, size: 28),
+                    Text(it.$2, style: RT.display(15, color: Colors.white)),
+                    Text(it.$3, style: RT.body(13, color: Colors.white70, weight: FontWeight.w600)),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
 }
