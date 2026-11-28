@@ -33,6 +33,10 @@ final kBadgeTracks = <BadgeTrack>[
   BadgeTrack('بطل الجمعة', 'بطولة جمعة', Icons.emoji_events_rounded, const Color(0xFFFFC23F), [1, 4, 12, 30], (c) => c.counters['fri_count'] ?? 0),
   BadgeTrack('متسابق عالمي', 'سباق أونلاين', Icons.public_rounded, const Color(0xFFEF4444), [1, 7, 30, 100], (c) => c.counters['race_count'] ?? 0),
   BadgeTrack('قارئ الموسوعة', 'معلومة', Icons.local_library_rounded, const Color(0xFFFF9F1C), [12, 36, 54, 72], (c) => [for (final e in c.counters.entries) if (e.key.startsWith('enc_')) e.value].fold(0, (a, b) => a + b)),
+  BadgeTrack('المركز', 'دقيقة تركيز', Icons.timer_rounded, const Color(0xFF0EA5E9), [60, 300, 1000, 3000], (c) => _t(c, 'focus')),
+  BadgeTrack('صاحب العادات', 'عادة منجزة', Icons.checklist_rounded, const Color(0xFF10B981), [20, 100, 300, 700], (c) => c.counters['total_hb'] ?? 0),
+  BadgeTrack('سالك المسارات', 'مرحلة مجتازة', Icons.flag_rounded, const Color(0xFF14B8A6), [3, 9, 18, 27], (c) => _t(c, 'grow')),
+  BadgeTrack('بطل التحدي الأسبوعي', 'تحدي أسبوع', Icons.emoji_events_rounded, const Color(0xFFF59E0B), [1, 4, 12, 26], (c) => c.counters['gweeks'] ?? 0),
   BadgeTrack('متسلق السلم', 'قمة سلم المعرفة', Icons.stairs_rounded, const Color(0xFF14B8A6), [1, 5, 20, 50], (c) => c.counters['ladder_top'] ?? 0),
 ];
 

@@ -1,7 +1,12 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:ui' as ui;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/services/voice.dart';
@@ -53,6 +58,7 @@ class GrowHubScreen extends StatelessWidget {
                 ]),
               ]),
             ),
+            const _WeekChallenge(),
             const SectionRibbon('أدواتي', color: Color(0xFF14B8A6)),
             BigTile(
               title: 'مؤقت التركيز',
@@ -68,6 +74,14 @@ class GrowHubScreen extends StatelessWidget {
               icon: Icons.checklist_rounded,
               color: const Color(0xFF10B981),
               onTap: () => open(const HabitsScreen()),
+            ),
+            const SizedBox(height: 12),
+            BigTile(
+              title: 'بطاقة إنجازي',
+              subtitle: 'صورة لإنجازك تشاركها مع أهلك',
+              icon: Icons.workspace_premium_rounded,
+              color: const Color(0xFFF59E0B),
+              onTap: () => open(const AchievementCardScreen()),
             ),
             const SectionRibbon('مسارات التعلم', color: Color(0xFFFF9F1C)),
             for (final t in kGrowTracks)
@@ -464,6 +478,160 @@ class HabitsScreen extends StatelessWidget {
                   ),
                 ]),
               ),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+/// أيام الأسبوع الحالي من السبت حتى اليوم.
+List<DateTime> weekDays([DateTime? now]) {
+  final d = now ?? DateTime.now();
+  final day = DateTime(d.year, d.month, d.day);
+  final start = day.subtract(Duration(days: (day.weekday + 1) % 7));
+  return [for (var x = start; !x.isAfter(day); x = x.add(const Duration(days: 1))) x];
+}
+
+/// أهداف تحدي الأسبوع حسب الفئة: (دقائق تركيز، عادات، مراحل).
+(int, int, int) weekTargets(int band) => switch (band) {
+      <= 2 => (60, 14, 1),
+      3 => (120, 20, 2),
+      4 => (240, 30, 3),
+      _ => (180, 35, 2),
+    };
+
+String weekStartKey([DateTime? now]) => todayKey(weekDays(now).first);
+
+class _WeekChallenge extends StatelessWidget {
+  const _WeekChallenge();
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final c = st.current!;
+    final days = weekDays();
+    int sum(String k) => days.fold(0, (n, d) => n + st.counter('dq_${todayKey(d)}_$k'));
+    final habits = days.fold(0, (n, d) => n + [for (final h in kHabits) if (st.counter('dq_${todayKey(d)}_hb_${h.$1}') > 0) h].length);
+    final t = weekTargets(c.ageBand);
+    final got = [sum('focus'), habits, sum('grow')];
+    final need = [t.$1, t.$2, t.$3];
+    final labels = ['دقيقة تركيز', 'عادة منجزة', 'مرحلة مجتازة'];
+    final all = [for (var i = 0; i < 3; i++) got[i] >= need[i]].every((e) => e);
+    final id = 'gweek_${weekStartKey()}';
+    final claimed = c.completed.contains(id);
+    return Container(
+      margin: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1E1B4B).withValues(alpha: 0.85),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFFFFC23F), width: 2.5),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text('تحدي الأسبوع: ${kAgeBandNames[c.ageBand]}', style: RT.display(18, color: const Color(0xFFFFE48A))),
+        const SizedBox(height: 8),
+        for (var i = 0; i < 3; i++) ...[
+          Text('${got[i] > need[i] ? need[i] : got[i]} من ${need[i]} ${labels[i]}', style: RT.body(14, color: Colors.white, weight: FontWeight.w600)),
+          const SizedBox(height: 4),
+          CandyProgress(value: (got[i] / need[i]).clamp(0, 1).toDouble(), color: const [Color(0xFF0EA5E9), Color(0xFF10B981), Color(0xFFFF9F1C)][i]),
+          const SizedBox(height: 8),
+        ],
+        PrimaryButton(
+          label: claimed ? 'استلمت جائزة الأسبوع' : 'استلم 15 نجمة',
+          icon: Icons.emoji_events_rounded,
+          color: const Color(0xFFF59E0B),
+          onTap: all && !claimed
+              ? () {
+                  if (st.complete(id, stars: 15)) {
+                    st.setCounter('gweeks', st.counter('gweeks') + 1);
+                    showReward(context, stars: 15, title: 'أنهيت تحدي الأسبوع');
+                  }
+                }
+              : null,
+        ),
+      ]),
+    );
+  }
+}
+
+/// بطاقة إنجاز تحفظ كصورة وتشارك خارج التطبيق. بلا صور لذوات الأرواح.
+class AchievementCardScreen extends StatefulWidget {
+  const AchievementCardScreen({super.key});
+  @override
+  State<AchievementCardScreen> createState() => _AchievementCardScreenState();
+}
+
+class _AchievementCardScreenState extends State<AchievementCardScreen> {
+  final _key = GlobalKey();
+  bool _busy = false;
+
+  Future<void> _share() async {
+    setState(() => _busy = true);
+    try {
+      final b = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      final img = await b.toImage(pixelRatio: 3);
+      final data = await img.toByteData(format: ui.ImageByteFormat.png);
+      final dir = await getTemporaryDirectory();
+      final f = File('${dir.path}/rawdah_card.png');
+      await f.writeAsBytes(data!.buffer.asUint8List());
+      await SharePlus.instance.share(ShareParams(files: [XFile(f.path)], text: 'إنجازي في تطبيق روضة'));
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تعذرت المشاركة، حاول مرة ثانية')));
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final c = st.current!;
+    final rows = [
+      (Icons.star_rounded, '${c.stars}', 'نجمة'),
+      (Icons.timer_rounded, '${st.counter('total_focus')}', 'دقيقة تركيز'),
+      (Icons.checklist_rounded, '${st.counter('total_hb')}', 'عادة منجزة'),
+      (Icons.flag_rounded, '${GrowHubScreen.doneStages(st)}', 'مرحلة مجتازة'),
+      (Icons.local_fire_department_rounded, '${c.streak}', 'يوم متتالي'),
+    ];
+    return ChildShell(
+      theme: SceneTheme.workshop,
+      child: Column(children: [
+        const KidBar(title: 'بطاقة إنجازي'),
+        Expanded(
+          child: ListView(padding: const EdgeInsets.all(16), children: [
+            RepaintBoundary(
+              key: _key,
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(color: const Color(0xFF0B1E3A), borderRadius: BorderRadius.circular(28)),
+                child: TvFrame(
+                  body: const Color(0xFFF59E0B),
+                  screen: const Color(0xFF1E1B4B),
+                  child: Column(children: [
+                    KhatamBadge(icon: symbolIcon(c.symbol), color: const Color(0xFFFFC23F), size: 70),
+                    const SizedBox(height: 8),
+                    Text(c.name, style: RT.display(26, color: Colors.white)),
+                    Text(kAgeBandNames[c.ageBand], style: RT.body(14, color: const Color(0xFFFFE48A), weight: FontWeight.w600)),
+                    const SizedBox(height: 10),
+                    for (final r in rows)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Row(children: [
+                          Icon(r.$1, color: const Color(0xFFFFC23F), size: 22),
+                          const SizedBox(width: 8),
+                          Text(r.$2, style: RT.display(18, color: Colors.white)),
+                          const SizedBox(width: 6),
+                          Expanded(child: Text(r.$3, style: RT.body(15, color: RC.onDarkSoft, weight: FontWeight.w600))),
+                        ]),
+                      ),
+                    const SizedBox(height: 6),
+                    Text('روضة: تعلم وأنجز', style: RT.display(14, color: const Color(0xFF9DFFB8))),
+                  ]),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            PrimaryButton(label: _busy ? 'لحظة...' : 'شارك البطاقة', icon: Icons.ios_share_rounded, color: const Color(0xFFF59E0B), onTap: _busy ? null : _share),
           ]),
         ),
       ]),
