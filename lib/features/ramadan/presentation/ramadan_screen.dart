@@ -118,7 +118,7 @@ class RamadanScreen extends StatelessWidget {
                       const KidBar(title: 'كأس رمضان'),
                       Expanded(
                         child: RankBoard(
-                          loader: () => competitionRepo(context).cupBoard(c.kb),
+                          loader: () => competitionRepo(context).cupBoard(c.ageBand),
                           meId: Online.instance.uid == null ? '' : Online.instance.playerId(c),
                         ),
                       ),

@@ -89,7 +89,7 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
           ),
           Expanded(
             child: _tab == 0
-                ? RankBoard(key: const ValueKey('week'), loader: () => competitionRepo(context).weekBoard(c.kb), meId: _meId(c))
+                ? RankBoard(key: const ValueKey('week'), loader: () => competitionRepo(context).weekBoard(c.ageBand), meId: _meId(c))
                 : _tab == 1
                     ? _Pyramid(child: c)
                     : _tab == 3 && c.circleCode.isNotEmpty

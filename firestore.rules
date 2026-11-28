@@ -60,25 +60,25 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if owns(pid)
         && data().keys().hasOnly(['nick', 'na', 'nb', 'symbol', 'band', 'total', 'updatedAt'])
-        && okIdentity() && data().band in [0, 1, 2] && stamped('updatedAt')
+        && okIdentity() && data().band in [0, 1, 2, 3, 4, 5] && stamped('updatedAt')
         && pointsCreate(pid, 'total');
       allow update: if owns(pid)
         && data().keys().hasOnly(['nick', 'na', 'nb', 'symbol', 'band', 'total', 'updatedAt'])
-        && okIdentity() && data().band in [0, 1, 2] && stamped('updatedAt')
+        && okIdentity() && data().band in [0, 1, 2, 3, 4, 5] && stamped('updatedAt')
         && pointsUpdate(pid, 'total');
       allow delete: if owns(pid);
     }
 
     match /leagues/{week}/entries/{pid} {
       allow read: if signedIn();
-      allow create: if owns(pid) && week.matches('w[0-9]{1,5}_b[0-2]') && entryShape() && pointsCreate(pid, 'points');
+      allow create: if owns(pid) && week.matches('w[0-9]{1,5}_b[0-5]') && entryShape() && pointsCreate(pid, 'points');
       allow update: if owns(pid) && entryShape() && pointsUpdate(pid, 'points');
       allow delete: if owns(pid);
     }
 
     match /cups/{cup}/entries/{pid} {
       allow read: if signedIn();
-      allow create: if owns(pid) && cup.matches('r[0-9]{4}_b[0-2]') && entryShape() && pointsCreate(pid, 'points');
+      allow create: if owns(pid) && cup.matches('r[0-9]{4}_b[0-5]') && entryShape() && pointsCreate(pid, 'points');
       allow update: if owns(pid) && entryShape() && pointsUpdate(pid, 'points');
       allow delete: if owns(pid);
     }
@@ -87,7 +87,7 @@ service cloud.firestore {
     // محاولة واحدة لكل طفل في اليوم: إنشاء فقط بلا تعديل، والدرجة من 0 إلى 10.
     match /races/{day}/entries/{pid} {
       allow read: if signedIn();
-      allow create: if owns(pid) && day.matches('d[0-9]{8}_b[0-2]')
+      allow create: if owns(pid) && day.matches('d[0-9]{8}_b[0-5]')
         && data().keys().hasOnly(['nick', 'na', 'nb', 'symbol', 'score', 'ms', 'updatedAt'])
         && okIdentity() && stamped('updatedAt')
         && data().score is int && data().score >= 0 && data().score <= 10

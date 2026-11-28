@@ -55,7 +55,7 @@ class _DailyRaceScreenState extends State<DailyRaceScreen> {
   }
 
   CollectionReference<Map<String, dynamic>> _entries(ChildProfile c) =>
-      FirebaseFirestore.instance.collection('races').doc(raceKey(DateTime.now(), c.kb)).collection('entries');
+      FirebaseFirestore.instance.collection('races').doc(raceKey(DateTime.now(), c.ageBand)).collection('entries');
 
   Future<void> _loadBoard() async {
     final c = AppScope.read(context).current!;

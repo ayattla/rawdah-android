@@ -125,7 +125,7 @@ class Online {
           'na': c.nickA,
           'nb': c.nickB,
           'symbol': c.symbol,
-          'band': c.kb,
+          'band': c.ageBand,
           'total': c.onlineTotal,
           'updatedAt': FieldValue.serverTimestamp(),
         }).catchError((_) {});
@@ -135,7 +135,7 @@ class Online {
           'na': c.nickA,
           'nb': c.nickB,
           'symbol': c.symbol,
-          'band': c.kb,
+          'band': c.ageBand,
           'total': 0,
           'updatedAt': FieldValue.serverTimestamp(),
         });
@@ -151,7 +151,7 @@ class Online {
   }
 
   Future<void> _syncWeek(ChildProfile c) async {
-    final key = weekKey(c.kb);
+    final key = weekKey(c.ageBand);
     if (c.weekKey == key) return;
     final snap = await _db.collection('leagues').doc(key).collection('entries').doc(playerId(c)).get();
     c.weekKey = key;
@@ -225,7 +225,7 @@ class Online {
           'na': c.nickA,
           'nb': c.nickB,
           'symbol': c.symbol,
-          'band': c.kb,
+          'band': c.ageBand,
           'total': c.onlineTotal + chunk,
           'updatedAt': FieldValue.serverTimestamp(),
         });
@@ -237,7 +237,7 @@ class Online {
           'points': c.weekPoints + chunk,
           'updatedAt': FieldValue.serverTimestamp(),
         });
-        final cup = ramadanActive ? cupKeyFor(c.kb) : null;
+        final cup = ramadanActive ? cupKeyFor(c.ageBand) : null;
         if (cup != null) {
           if (c.cupKey != cup) {
             final cs = await _db.collection('cups').doc(cup).collection('entries').doc(pid).get();
@@ -297,7 +297,7 @@ class Online {
     if (!await ensure()) return;
     try {
       await _db.collection('players').doc(playerId(c)).delete();
-      await _db.collection('leagues').doc(weekKey(c.kb)).collection('entries').doc(playerId(c)).delete();
+      await _db.collection('leagues').doc(weekKey(c.ageBand)).collection('entries').doc(playerId(c)).delete();
       if (c.circleCode.isNotEmpty) {
         await _db.collection('circles').doc(c.circleCode).collection('members').doc(playerId(c)).delete();
       }
@@ -342,7 +342,7 @@ class Online {
     try {
       final agg = await _db
           .collection('leagues')
-          .doc(weekKey(c.kb))
+          .doc(weekKey(c.ageBand))
           .collection('entries')
           .where('points', isGreaterThan: c.weekPoints)
           .count()
