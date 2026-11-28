@@ -192,7 +192,7 @@ class _DailyRaceScreenState extends State<DailyRaceScreen> {
         body: const Color(0xFFFFB020),
         child: Column(children: [
           const Icon(Icons.public_rounded, color: Color(0xFFFFE48A), size: 48),
-          Text('سباق مع أطفال من كل مكان', textAlign: TextAlign.center, style: RT.display(21, color: Colors.white)),
+          Text('سباق مع أبناء فئتك من كل مكان', textAlign: TextAlign.center, style: RT.display(21, color: Colors.white)),
           const SizedBox(height: 4),
           Text('10 أسئلة نفسها للجميع اليوم، محاولة وحدة، والفائز الأعلى درجة ثم الأسرع. كل إجابة صح نجمتان.',
               textAlign: TextAlign.center, style: RT.body(14.5, color: RC.onDarkSoft)),

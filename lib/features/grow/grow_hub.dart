@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/grow/review.dart';
 import 'package:rawdah/features/grow/tracks.dart';
 import 'package:rawdah/features/quizzes/presentation/quizzes_screen.dart';
 
@@ -58,6 +59,8 @@ class GrowHubScreen extends StatelessWidget {
                 ]),
               ]),
             ),
+            const SizedBox(height: 10),
+            _FactOfDay(card: factOfDay(DateTime.now())),
             const _WeekChallenge(),
             const SectionRibbon('أدواتي', color: Color(0xFF14B8A6)),
             BigTile(
@@ -75,6 +78,27 @@ class GrowHubScreen extends StatelessWidget {
               color: const Color(0xFF10B981),
               onTap: () => open(const HabitsScreen()),
             ),
+            const SizedBox(height: 12),
+            Builder(builder: (context) {
+              final due = dueReview(c, DateTime.now());
+              final pool = reviewPool(c).length;
+              return BigTile(
+                title: 'مراجعتي الذكية',
+                subtitle: pool == 0
+                    ? 'اجتز أول مرحلة وتبدأ مراجعتك هنا'
+                    : (due.isEmpty ? 'ما عندك مراجعة اليوم، رجع بكرة' : '${due.length} بطاقات حان موعد مراجعتها'),
+                icon: Icons.history_edu_rounded,
+                color: const Color(0xFF8B5CF6),
+                badge: due.isEmpty ? null : '${due.length}',
+                onTap: () {
+                  if (due.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('ما فيه بطاقات مستحقة الحين')));
+                    return;
+                  }
+                  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => QuizRunner(title: 'مراجعتي الذكية', questions: due)));
+                },
+              );
+            }),
             const SizedBox(height: 12),
             BigTile(
               title: 'بطاقة إنجازي',
@@ -637,4 +661,31 @@ class _AchievementCardScreenState extends State<AchievementCardScreen> {
       ]),
     );
   }
+}
+
+/// معلومة اليوم من المسارات، تتغير كل يوم.
+class _FactOfDay extends StatelessWidget {
+  final GrowCard card;
+  const _FactOfDay({required this.card});
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        decoration: BoxDecoration(
+          color: const Color(0xFF0B3B3A).withValues(alpha: 0.9),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: const Color(0xFF5EEAD4), width: 2),
+        ),
+        child: Row(children: [
+          const Icon(Icons.tips_and_updates_rounded, color: Color(0xFFFFE48A), size: 30),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('معلومة اليوم', style: RT.display(15, color: const Color(0xFFFFE48A))),
+              const SizedBox(height: 2),
+              Text(card.fact, style: RT.body(15, color: Colors.white, weight: FontWeight.w600)),
+            ]),
+          ),
+          IconButton(onPressed: () => Voice.instance.say(card.fact), icon: const Icon(Icons.volume_up_rounded, color: Colors.white70)),
+        ]),
+      );
 }

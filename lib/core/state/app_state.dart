@@ -11,6 +11,7 @@ import 'package:rawdah/core/storage/local_store.dart';
 import 'package:rawdah/core/storage/parental_store.dart';
 import 'package:rawdah/features/hifz/domain/hifz_schedule.dart';
 import 'package:rawdah/features/quizzes/domain/mastery.dart';
+import 'package:rawdah/features/grow/review.dart';
 
 /// الفئات العمرية: 0 = 4-6، 1 = 7-9، 2 = 10-12، 3 = 13-17، 4 = 18-25، 5 = 26-40
 const List<String> kAgeBandNames = [
@@ -721,6 +722,7 @@ class AppState extends ChangeNotifier {
     }
     final today = dayNumber(DateTime.now());
     c.mastery[questionId] = masteryAfter(c.mastery[questionId], correct, today);
+    if (questionId.startsWith('g_')) recordReview(c, questionId, correct, DateTime.now());
     _changed();
   }
 

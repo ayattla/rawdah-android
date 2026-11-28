@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/grow/grow_hub.dart';
+import 'package:rawdah/features/grow/review.dart';
 import 'package:rawdah/features/grow/tracks.dart';
 
 void main() {
@@ -43,5 +44,20 @@ void main() {
     expect(weekDays(DateTime(2026, 11, 28)).length, 1);
     expect(weekTargets(0).$1, 60);
     expect(weekTargets(4).$3, 3);
+  });
+
+  test('المراجعة المتباعدة: الصحيح يتباعد والخطأ يرجع لبكرة', () {
+    final c = ChildProfile(id: '1', name: 'س', symbol: 'star', ageBand: 4);
+    final now = DateTime(2026, 11, 29);
+    expect(dueReview(c, now), isEmpty);
+    c.completed.add(stageId(kGrowTracks.first, 0));
+    expect(dueReview(c, now).length, 4);
+    final id = dueReview(c, now).first.id;
+    recordReview(c, id, true, now);
+    expect(dueReview(c, now).length, 3);
+    expect(dueReview(c, now.add(const Duration(days: 3))).length, 4);
+    recordReview(c, id, false, now);
+    expect(dueReview(c, now.add(const Duration(days: 1))).any((q) => q.id == id), true);
+    expect(factOfDay(now).fact, isNotEmpty);
   });
 }
