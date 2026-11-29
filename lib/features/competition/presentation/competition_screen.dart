@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
-import 'package:rawdah/features/competition/data/online_service.dart';
-import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/di/providers.dart';
-import 'package:rawdah/features/competition/data/cached_competition_repository.dart';
-import 'package:rawdah/features/competition/presentation/challenge_screen.dart';
+import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/circles/presentation/live_quiz_screen.dart';
+import 'package:rawdah/features/competition/data/cached_competition_repository.dart';
+import 'package:rawdah/features/competition/data/online_service.dart';
+import 'package:rawdah/features/competition/presentation/challenge_screen.dart';
+import 'package:rawdah/features/competition/presentation/join_online.dart';
 
 /// ميدان المنافسة أون لاين: ترتيب بالألقاب فقط، بلا أي تواصل بين الأطفال.
 class CompetitionScreen extends StatefulWidget {
@@ -33,14 +34,16 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
             child: Center(
               child: Padding(
                 padding: const EdgeInsets.all(28),
-                child: Column(mainAxisSize: MainAxisSize.min, children: const [
-                  Icon(Icons.emoji_events_rounded, size: 90, color: RC.gold),
-                  SizedBox(height: 14),
-                  Text('نافس أطفالًا من كل مكان!',
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.emoji_events_rounded, size: 90, color: RC.gold),
+                  const SizedBox(height: 14),
+                  const Text('نافس أبناء فئتك من كل مكان!',
                       style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: RC.onDark)),
-                  SizedBox(height: 8),
-                  Text('اطلب من والديك تفعيل المنافسة من الإعدادات، ثم اجمع النقاط واصعد في الهرم.',
+                  const SizedBox(height: 8),
+                  const Text('فعل المنافسة واختر لقبك، ثم اجمع النقاط واصعد في الهرم.',
                       textAlign: TextAlign.center, style: TextStyle(fontSize: 19, color: RC.onDark)),
+                  const SizedBox(height: 14),
+                  JoinOnlineButton(onJoined: () => setState(() {})),
                 ]),
               ),
             ),

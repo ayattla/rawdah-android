@@ -620,7 +620,7 @@ class Online {
   Future<(String?, int, int)> joinRoom(ChildProfile c, String rawCode) async {
     final code = rawCode.trim().toUpperCase();
     if (!RegExp(r'^[A-Z0-9]{6}$').hasMatch(code)) return ('الرمز من 6 خانات', 0, -1);
-    if (!c.onlineEnabled || !c.nickReady) return ('اطلب من والديك تفعيل المنافسة واختيار لقبك', 0, -1);
+    if (!c.onlineEnabled || !c.nickReady) return ('فعل المنافسة واختر لقبك من قسم المسابقات', 0, -1);
     if (!await ensure()) return ('تعذّر الاتصال بالإنترنت', 0, -1);
     try {
       final room = await _db.collection('rooms').doc(code).get();

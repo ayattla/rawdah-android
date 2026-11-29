@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:rawdah/core/content/content.dart';
-import 'package:rawdah/features/competition/data/online_service.dart';
+import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
-import 'package:rawdah/core/design_system/design_system.dart';
+import 'package:rawdah/features/competition/data/online_service.dart';
+import 'package:rawdah/features/competition/presentation/join_online.dart';
 import 'package:rawdah/features/quizzes/presentation/quizzes_screen.dart';
 
 /// تحدي صديق: الطفلان يجيبان عن نفس الأسئلة الخمسة كلٌّ في وقته.
@@ -40,8 +41,8 @@ class _ChallengeScreenState extends State<ChallengeScreen> {
           final code = await Online.instance.createChallenge(c, picked.map((q) => q.id).toList(), right);
           if (code != null) {
             st.addChallenge(code);
-            if (mounted) setState(() => _msg = 'رمز تحديك: $code\nأعطه لوالديك ليرسلوه لوالدي صديقك.');
-            Voice.instance.say('أجبت $right من خمسة. أعط الرمز لوالديك');
+            if (mounted) setState(() => _msg = 'رمز تحديك: $code\nأرسله لصديقك ليجرب نفس الأسئلة.');
+            Voice.instance.say('أجبت $right من خمسة. أرسل الرمز لصديقك');
           } else if (mounted) {
             setState(() => _msg = 'تعذّر إنشاء التحدي، تأكد من الإنترنت');
           }
@@ -106,10 +107,9 @@ class _ChallengeScreenState extends State<ChallengeScreen> {
         Expanded(
           child: ListView(padding: const EdgeInsets.all(16), children: [
             if (!c.onlineEnabled)
-              const Padding(
-                padding: EdgeInsets.all(20),
-                child: Text('اطلب من والديك تفعيل المنافسة أولًا.',
-                    textAlign: TextAlign.center, style: TextStyle(fontSize: 20)),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: JoinOnlineButton(onJoined: () => setState(() {})),
               )
             else ...[
               BigTile(

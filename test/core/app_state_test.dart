@@ -111,16 +111,14 @@ void main() {
       expect(st.buy('dome', 50), isFalse);
     });
 
-    test('العادة تنتظر اعتماد الوالدين', () {
+    test('العادة تسجل مباشرة مرة واحدة في اليوم بلا موافقة', () {
       st.markHabit('h1');
       st.markHabit('h1');
-      expect(c.pendingHabits, hasLength(1));
+      expect(c.pendingHabits, isEmpty);
       expect(st.habitPendingToday('h1'), isTrue);
-      st.approveHabit(c, c.pendingHabits.first, true);
       expect((c.approvedHabits, c.stars), (1, 3));
       st.markHabit('h2');
-      st.approveHabit(c, c.pendingHabits.first, false);
-      expect(c.approvedHabits, 1);
+      expect(c.approvedHabits, 2);
     });
 
     test('سجل التحديات بلا تكرار وبحد 20', () {

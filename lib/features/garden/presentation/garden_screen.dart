@@ -153,7 +153,7 @@ class GardenScreen extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(child: Text(h.title, style: const TextStyle(fontSize: 19, color: RC.ink))),
                     st.habitPendingToday(h.id)
-                        ? const Text('بانتظار والديك', style: TextStyle(fontSize: 14, color: RC.plum))
+                        ? const Text('أنجزتها اليوم', style: TextStyle(fontSize: 14, color: RC.green, fontWeight: FontWeight.w700))
                         : FilledButton(
                             style: FilledButton.styleFrom(backgroundColor: RC.green, minimumSize: const Size(90, 48)),
                             onPressed: () {

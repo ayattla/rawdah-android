@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:rawdah/core/content/content.dart';
-import 'package:rawdah/features/competition/data/online_service.dart';
-import 'package:rawdah/core/services/voice.dart';
-import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/di/providers.dart';
+import 'package:rawdah/core/services/voice.dart';
+import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/competition/data/online_service.dart';
 import 'package:rawdah/features/competition/presentation/competition_screen.dart';
+import 'package:rawdah/features/competition/presentation/join_online.dart';
 import 'package:rawdah/features/quizzes/presentation/quizzes_screen.dart';
 
 /// رحلة رمضان: فانوس لكل يوم يضيء بعمل صالح، ومسابقة رمضان، وكأس رمضان أون لاين.
@@ -102,13 +103,17 @@ class RamadanScreen extends StatelessWidget {
             BigTile(
               title: 'كأس رمضان',
               subtitle: active
-                  ? (c.onlineEnabled ? 'ترتيب الكأس في فئتك' : 'اطلب من والديك تفعيل المنافسة')
+                  ? (c.onlineEnabled ? 'ترتيب الكأس في فئتك' : 'فعل المنافسة واختر لقبك')
                   : 'تبدأ الكأس مع أول يوم من رمضان',
               icon: Icons.emoji_events_rounded,
               color: RC.gold,
               onTap: () {
-                if (!active || !c.onlineEnabled) {
-                  Voice.instance.say(active ? 'اطلب من والديك تفعيل المنافسة' : 'تبدأ الكأس مع رمضان');
+                if (active && !c.onlineEnabled) {
+                  openJoinOnline(context);
+                  return;
+                }
+                if (!active) {
+                  Voice.instance.say('تبدأ الكأس مع رمضان');
                   return;
                 }
                 Navigator.of(context).push(MaterialPageRoute(

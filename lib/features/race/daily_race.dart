@@ -7,6 +7,7 @@ import 'package:rawdah/core/content/content.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/competition/data/online_service.dart';
+import 'package:rawdah/features/competition/presentation/join_online.dart';
 import 'package:rawdah/features/grow/tracks.dart' show kGrowTracks, stageQuiz;
 import 'package:rawdah/features/quizzes/data/generated_questions.dart';
 
@@ -48,6 +49,7 @@ class _DailyRaceScreenState extends State<DailyRaceScreen> {
   List<RaceEntry>? _board;
   bool _played = false;
   String? _err;
+  bool _needJoin = false;
   bool _loading = true;
   // اللعب
   List<Question>? _qs;
@@ -69,7 +71,8 @@ class _DailyRaceScreenState extends State<DailyRaceScreen> {
     if (!c.onlineEnabled || !c.nickReady) {
       setState(() {
         _loading = false;
-        _err = 'اطلب من والديك تفعيل المنافسة واختيار لقبك من الإعدادات';
+        _err = 'فعل المنافسة واختر لقبك أولا';
+        _needJoin = true;
       });
       return;
     }
@@ -208,6 +211,14 @@ class _DailyRaceScreenState extends State<DailyRaceScreen> {
       const SizedBox(height: 12),
       if (_loading) const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
       if (_err != null) Text(_err!, textAlign: TextAlign.center, style: RT.display(17, color: const Color(0xFFFFE48A))),
+      if (_needJoin)
+        JoinOnlineButton(
+          onJoined: () => setState(() {
+            _needJoin = false;
+            _err = null;
+            _loading = true;
+          }),
+        ),
       if (!_loading && _err == null && !_played) PrimaryButton(label: 'ابدأ السباق', icon: Icons.flag_rounded, color: const Color(0xFFEF4444), onTap: _start),
       if (!_loading && _err == null && _played)
         Text('سابقت اليوم، شوف ترتيبك وتعال بكرة', textAlign: TextAlign.center, style: RT.display(17, color: const Color(0xFF9DFFB8))),

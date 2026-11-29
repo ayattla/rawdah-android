@@ -850,13 +850,16 @@ class AppState extends ChangeNotifier {
   bool habitPendingToday(String habitId) {
     final c = current;
     if (c == null) return false;
-    return c.pendingHabits.any((p) => p.habitId == habitId && p.day == todayKey());
+    return c.pendingHabits.any((p) => p.habitId == habitId && p.day == todayKey()) || (c.counters['dq_${todayKey()}_gh_$habitId'] ?? 0) > 0;
   }
 
+  /// تسجيل عادة الحديقة مباشرة بدون انتظار موافقة الوالدين.
   void markHabit(String habitId) {
     final c = current;
     if (c == null || habitPendingToday(habitId)) return;
-    c.pendingHabits.add(PendingHabit(habitId, todayKey()));
+    c.counters['dq_${todayKey()}_gh_$habitId'] = 1;
+    c.approvedHabits++;
+    c.stars += 3;
     _changed();
   }
 
