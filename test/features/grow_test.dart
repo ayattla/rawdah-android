@@ -17,7 +17,10 @@ void main() {
   });
 
   test('مسارات الإنجاز: ثلاث مراحل كاملة وإجابات صحيحة', () {
-    expect(kGrowTracks.length, 9);
+    expect(kGrowTracks.length, 12);
+    expect(tracksFor(3).length, 10);
+    expect(tracksFor(5).any((t) => t.id == 'usra'), true);
+    expect(tracksFor(1).any((t) => t.id == 'usra'), false);
     final ids = <String>{};
     for (final t in kGrowTracks) {
       expect(ids.add(t.id), true);

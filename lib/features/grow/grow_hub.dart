@@ -24,7 +24,7 @@ class GrowHubScreen extends StatelessWidget {
     final c = st.current;
     if (c == null) return 0;
     var n = 0;
-    for (final t in kGrowTracks) {
+    for (final t in tracksFor(c.ageBand)) {
       for (var s = 0; s < t.stages.length; s++) {
         if (c.completed.contains(stageId(t, s))) n++;
       }
@@ -38,7 +38,7 @@ class GrowHubScreen extends StatelessWidget {
     final c = st.current!;
     final focusToday = st.todayCount('focus');
     final habitsToday = [for (final h in kHabits) if (st.counter('dq_${todayKey()}_hb_${h.$1}') > 0) h].length;
-    final total = kGrowTracks.length * 3;
+    final total = tracksFor(c.ageBand).length * 3;
     final done = doneStages(st);
     void open(Widget w) => Navigator.of(context).push(ChannelRoute<void>(builder: (_) => w));
     return ChildShell(
@@ -125,7 +125,7 @@ class GrowHubScreen extends StatelessWidget {
               onTap: () => open(const AchievementCardScreen()),
             ),
             const SectionRibbon('مسارات التعلم', color: Color(0xFFFF9F1C)),
-            for (final t in kGrowTracks)
+            for (final t in tracksFor(c.ageBand))
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: BigTile(

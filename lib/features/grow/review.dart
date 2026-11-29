@@ -36,6 +36,6 @@ void recordReview(ChildProfile c, String id, bool right, DateTime now) {
 
 /// معلومة اليوم: بطاقة ثابتة لكل يوم من كل المسارات.
 GrowCard factOfDay(DateTime now) {
-  final all = [for (final t in kGrowTracks) for (final s in t.stages) ...s];
+  final all = [for (final t in kGrowTracks) if (t.bands.isEmpty) for (final s in t.stages) ...s];
   return all[dayNumber(now) % all.length];
 }

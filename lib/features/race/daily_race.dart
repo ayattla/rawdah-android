@@ -18,7 +18,7 @@ List<Question> raceQuestions(DateTime d, int band) {
   final r = Random(d.year * 10000 + d.month * 100 + d.day + band * 7);
   if (band >= 3) {
     // الكبار: 6 أسئلة من مسارات منصة الإنجاز و4 من أصعب أسئلة الأطفال
-    final grow = [for (final t in kGrowTracks) for (var s = 0; s < t.stages.length; s++) ...stageQuiz(t, s)]..shuffle(r);
+    final grow = [for (final t in kGrowTracks) if (t.bands.isEmpty) for (var s = 0; s < t.stages.length; s++) ...stageQuiz(t, s)]..shuffle(r);
     final hard = [...kQuestions, ...kGeneratedQuestions].where((q) => q.band == 2).toList()..shuffle(r);
     return [...grow.take(6), ...hard.take(4)]..shuffle(r);
   }
