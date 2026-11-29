@@ -81,6 +81,14 @@ class GrowHubScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             BigTile(
+              title: 'المسبحة',
+              subtitle: 'أذكار بعد الصلاة وتسبيح حر، سبحت اليوم ${st.todayCount('tasbeeh')}',
+              icon: Icons.touch_app_rounded,
+              color: const Color(0xFF7C3AED),
+              onTap: () => open(const TasbeehScreen()),
+            ),
+            const SizedBox(height: 12),
+            BigTile(
               title: 'ختمتي',
               subtitle: st.counter('kh_days') == 0 ? 'خطة ختم القرآن في 30 أو 60 أو 90 يوما' : 'وصلت صفحة ${st.counter('kh_page')} من 604',
               icon: Icons.auto_stories_rounded,
@@ -880,6 +888,126 @@ class WeeklyReportScreen extends StatelessWidget {
                     ]),
                   ),
                 ]),
+              ),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+/// ذكر في المسبحة: النص والعدد المستهدف.
+typedef Dhikr = (String, int);
+
+/// أذكار دبر الصلاة كما في صحيح مسلم: 33 تسبيحة و33 تحميدة و33 تكبيرة، وتمام المئة التهليل.
+const kAfterPrayer = <Dhikr>[
+  ('سبحان الله', 33),
+  ('الحمد لله', 33),
+  ('الله أكبر', 33),
+  ('لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير', 1),
+];
+
+const kFreeDhikr = <Dhikr>[
+  ('أستغفر الله', 100),
+  ('سبحان الله وبحمده', 100),
+  ('لا إله إلا الله', 100),
+  ('اللهم صل وسلم على نبينا محمد', 100),
+  ('لا حول ولا قوة إلا بالله', 100),
+];
+
+class TasbeehScreen extends StatefulWidget {
+  const TasbeehScreen({super.key});
+  @override
+  State<TasbeehScreen> createState() => _TasbeehScreenState();
+}
+
+class _TasbeehScreenState extends State<TasbeehScreen> {
+  List<Dhikr> _set = kAfterPrayer;
+  int _i = 0;
+  int _n = 0;
+  bool _done = false;
+
+  void _choose(List<Dhikr> set) => setState(() {
+        _set = set;
+        _i = 0;
+        _n = 0;
+        _done = false;
+      });
+
+  void _tap() {
+    if (_done) return;
+    final st = AppScope.read(context);
+    st.bump('tasbeeh');
+    Haptics.tap();
+    setState(() {
+      _n++;
+      if (_n >= _set[_i].$2) {
+        if (_i + 1 < _set.length) {
+          _i++;
+          _n = 0;
+          Haptics.success();
+        } else {
+          _done = true;
+          Haptics.celebrate();
+          if (st.complete('tasbeeh_${todayKey()}_${identityHashCode(_set)}', stars: 2)) {
+            showReward(context, stars: 2, title: 'تقبل الله ذكرك');
+          }
+        }
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final d = _set[_i];
+    const violet = Color(0xFF7C3AED);
+    return ChildShell(
+      theme: SceneTheme.islamic,
+      child: Column(children: [
+        const KidBar(title: 'المسبحة'),
+        Expanded(
+          child: ListView(padding: const EdgeInsets.all(16), children: [
+            Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 6, children: [
+              ChoiceChip(label: const Text('بعد الصلاة'), selected: identical(_set, kAfterPrayer), onSelected: (_) => _choose(kAfterPrayer)),
+              for (final f in kFreeDhikr)
+                ChoiceChip(label: Text(f.$1), selected: _set.length == 1 && _set.first == f, onSelected: (_) => _choose([f])),
+            ]),
+            const SizedBox(height: 14),
+            Semantics(
+              button: true,
+              label: 'سبح',
+              child: GestureDetector(
+                onTap: _tap,
+                child: TvFrame(
+                  body: violet,
+                  screen: const Color(0xFF1E1038),
+                  child: SizedBox(
+                    height: 230,
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Text(_done ? 'أتممت الأذكار' : d.$1, textAlign: TextAlign.center, style: RT.display(d.$1.length > 30 ? 17 : 24, color: Colors.white)),
+                      const SizedBox(height: 12),
+                      Text(_done ? '✓' : '$_n / ${d.$2}', textDirection: TextDirection.ltr, style: RT.display(44, color: const Color(0xFFFFE48A))),
+                      const SizedBox(height: 6),
+                      if (!_done) Text('اضغط في أي مكان على الشاشة', style: RT.body(13, color: RC.onDarkSoft)),
+                    ]),
+                  ),
+                ),
+              ),
+            ),
+            if (_set.length > 1) ...[
+              const SizedBox(height: 8),
+              CandyProgress(value: _done ? 1 : (_i + _n / d.$2) / _set.length, color: violet),
+            ],
+            const SizedBox(height: 10),
+            PrimaryButton(label: 'من جديد', icon: Icons.replay_rounded, color: const Color(0xFF6366F1), onTap: () => _choose(_set)),
+            const SizedBox(height: 12),
+            Text('ذكرت اليوم ${st.todayCount('tasbeeh')} مرة، ومجموعك ${st.counter('total_tasbeeh')}',
+                textAlign: TextAlign.center, style: RT.body(15, color: RC.onDark, weight: FontWeight.w600)),
+            if (identical(_set, kAfterPrayer))
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text('أذكار دبر الصلاة كما في صحيح مسلم', textAlign: TextAlign.center, style: RT.body(13, color: RC.onDarkSoft)),
               ),
           ]),
         ),
