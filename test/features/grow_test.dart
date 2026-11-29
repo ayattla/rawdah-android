@@ -60,4 +60,10 @@ void main() {
     expect(dueReview(c, now.add(const Duration(days: 1))).any((q) => q.id == id), true);
     expect(factOfDay(now).fact, isNotEmpty);
   });
+
+  test('ورد الختمة يتوزع على الأيام', () {
+    expect(khatmaTarget(days: 30, start: 100, today: 100), 21);
+    expect(khatmaTarget(days: 30, start: 100, today: 129), 604);
+    expect(khatmaTarget(days: 30, start: 100, today: 200), 604);
+  });
 }

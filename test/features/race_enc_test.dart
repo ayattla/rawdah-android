@@ -6,6 +6,10 @@ import 'package:rawdah/features/race/daily_race.dart';
 void main() {
   test('سباق اليوم: نفس الأسئلة للجميع والترتيب صحيح', () {
     final d = DateTime(2026, 11, 28);
+    final g = raceQuestions(d, 5);
+    expect(g.length, 10);
+    expect(g.where((q) => q.id.startsWith('g_')).length, 6);
+    expect(g.map((q) => q.id).toSet().length, 10);
     final a = raceQuestions(d, 1), b = raceQuestions(d, 1);
     expect(a.length, 10);
     expect(a.map((q) => q.id).toList(), b.map((q) => q.id).toList());

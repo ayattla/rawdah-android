@@ -7,6 +7,7 @@ import 'package:rawdah/core/content/content.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/competition/data/online_service.dart';
+import 'package:rawdah/features/grow/tracks.dart' show kGrowTracks, stageQuiz;
 import 'package:rawdah/features/quizzes/data/generated_questions.dart';
 
 /// سباق اليوم أونلاين: نفس الأسئلة العشر لكل أطفال الفئة في هذا اليوم،
@@ -15,6 +16,12 @@ String raceKey(DateTime d, int band) => 'd${d.year}${d.month.toString().padLeft(
 
 List<Question> raceQuestions(DateTime d, int band) {
   final r = Random(d.year * 10000 + d.month * 100 + d.day + band * 7);
+  if (band >= 3) {
+    // الكبار: 6 أسئلة من مسارات منصة الإنجاز و4 من أصعب أسئلة الأطفال
+    final grow = [for (final t in kGrowTracks) for (var s = 0; s < t.stages.length; s++) ...stageQuiz(t, s)]..shuffle(r);
+    final hard = [...kQuestions, ...kGeneratedQuestions].where((q) => q.band == 2).toList()..shuffle(r);
+    return [...grow.take(6), ...hard.take(4)]..shuffle(r);
+  }
   final pool = [...kQuestions, ...kGeneratedQuestions].where((q) => q.band <= band).toList()..shuffle(r);
   return pool.take(10).toList();
 }
@@ -100,7 +107,7 @@ class _DailyRaceScreenState extends State<DailyRaceScreen> {
   void _start() {
     final c = AppScope.read(context).current!;
     setState(() {
-      _qs = raceQuestions(DateTime.now(), c.kb);
+      _qs = raceQuestions(DateTime.now(), c.ageBand);
       _i = 0;
       _score = 0;
       _picked = null;

@@ -13,6 +13,7 @@ import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/grow/review.dart';
 import 'package:rawdah/features/grow/tracks.dart';
+import 'package:rawdah/features/hifz/domain/hifz_schedule.dart' show dayNumber;
 import 'package:rawdah/features/quizzes/presentation/quizzes_screen.dart';
 
 /// منصة الإنجاز: تركيز وعادات ومسارات تعلم، مصممة للشباب والكبار وتصلح للجميع.
@@ -77,6 +78,14 @@ class GrowHubScreen extends StatelessWidget {
               icon: Icons.checklist_rounded,
               color: const Color(0xFF10B981),
               onTap: () => open(const HabitsScreen()),
+            ),
+            const SizedBox(height: 12),
+            BigTile(
+              title: 'ختمتي',
+              subtitle: st.counter('kh_days') == 0 ? 'خطة ختم القرآن في 30 أو 60 أو 90 يوما' : 'وصلت صفحة ${st.counter('kh_page')} من 604',
+              icon: Icons.auto_stories_rounded,
+              color: const Color(0xFF059669),
+              onTap: () => open(const KhatmaScreen()),
             ),
             const SizedBox(height: 12),
             Builder(builder: (context) {
@@ -688,4 +697,109 @@ class _FactOfDay extends StatelessWidget {
           IconButton(onPressed: () => Voice.instance.say(card.fact), icon: const Icon(Icons.volume_up_rounded, color: Colors.white70)),
         ]),
       );
+}
+
+/// حساب ورد الختمة: الصفحة المطلوب الوصول لها نهاية اليوم.
+int khatmaTarget({required int days, required int start, required int today}) {
+  final elapsed = (today - start + 1).clamp(1, days);
+  return ((604 * elapsed) / days).ceil().clamp(1, 604);
+}
+
+/// ختمتي: خطة ختم بعدد أيام، وورد يومي يتحسب تلقائيا.
+class KhatmaScreen extends StatelessWidget {
+  const KhatmaScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final days = st.counter('kh_days');
+    final page = st.counter('kh_page');
+    final today = dayNumber(DateTime.now());
+    const green = Color(0xFF059669);
+
+    void setPage(int p) {
+      final v = p.clamp(0, 604);
+      st.setCounter('kh_page', v);
+      if (days > 0 && v >= khatmaTarget(days: days, start: st.counter('kh_start'), today: today)) {
+        if (st.complete('kh_${todayKey()}', stars: 3)) Haptics.success();
+      }
+      if (v >= 604) {
+        st.setCounter('khatmat', st.counter('khatmat') + 1);
+        st.setCounter('kh_days', 0);
+        st.setCounter('kh_page', 0);
+        st.addStars(50);
+        showReward(context, stars: 50, title: 'ختمت القرآن، تقبل الله منك');
+      }
+    }
+
+    return ChildShell(
+      theme: SceneTheme.quran,
+      child: Column(children: [
+        const KidBar(title: 'ختمتي'),
+        Expanded(
+          child: ListView(padding: const EdgeInsets.all(18), children: [
+            if (days == 0) ...[
+              Text('اختر مدة الختمة', textAlign: TextAlign.center, style: RT.display(22, color: Colors.white)),
+              const SizedBox(height: 6),
+              Text('القراءة من مصحفك، والتطبيق يحسب لك ورد كل يوم', textAlign: TextAlign.center, style: RT.body(15, color: RC.onDarkSoft)),
+              const SizedBox(height: 14),
+              for (final d in const [30, 60, 90, 120])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: PrimaryButton(
+                    label: '$d يوما، تقريبا ${(604 / d).ceil()} صفحة يوميا',
+                    color: green,
+                    onTap: () {
+                      st.setCounter('kh_days', d);
+                      st.setCounter('kh_start', today);
+                      st.setCounter('kh_page', 0);
+                    },
+                  ),
+                ),
+              if (st.counter('khatmat') > 0)
+                Text('ختماتك: ${st.counter('khatmat')}', textAlign: TextAlign.center, style: RT.display(17, color: const Color(0xFFFFE48A))),
+            ] else ...[
+              Builder(builder: (_) {
+                final target = khatmaTarget(days: days, start: st.counter('kh_start'), today: today);
+                final left = (target - page).clamp(0, 604);
+                return TvFrame(
+                  body: green,
+                  screen: const Color(0xFF062E24),
+                  child: Column(children: [
+                    Text('ختمة $days يوما', style: RT.display(16, color: const Color(0xFFFFE48A))),
+                    const SizedBox(height: 6),
+                    Text('$page', style: RT.display(48, color: Colors.white)),
+                    Text('صفحة من 604', style: RT.body(15, color: RC.onDarkSoft, weight: FontWeight.w600)),
+                    const SizedBox(height: 10),
+                    CandyProgress(value: page / 604, color: const Color(0xFF34D399)),
+                    const SizedBox(height: 10),
+                    Text(left == 0 ? 'أنهيت ورد اليوم، بارك الله فيك' : 'باقي لك اليوم $left صفحة حتى صفحة $target',
+                        textAlign: TextAlign.center, style: RT.display(17, color: Colors.white, weight: FontWeight.w700)),
+                  ]),
+                );
+              }),
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(child: PrimaryButton(label: 'صفحة', icon: Icons.add_rounded, color: green, onTap: () => setPage(page + 1))),
+                const SizedBox(width: 8),
+                Expanded(child: PrimaryButton(label: 'وجه', icon: Icons.add_rounded, color: const Color(0xFF0EA5E9), onTap: () => setPage(page + 2))),
+                const SizedBox(width: 8),
+                Expanded(child: PrimaryButton(label: 'حزب', icon: Icons.add_rounded, color: const Color(0xFF8B5CF6), onTap: () => setPage(page + 10))),
+              ]),
+              const SizedBox(height: 10),
+              PrimaryButton(
+                label: 'قرأت ورد اليوم كاملا',
+                icon: Icons.check_circle_rounded,
+                color: const Color(0xFFF59E0B),
+                onTap: () => setPage(khatmaTarget(days: days, start: st.counter('kh_start'), today: today)),
+              ),
+              const SizedBox(height: 8),
+              TextButton(onPressed: () => setPage(page - 1), child: const Text('تراجع صفحة')),
+              TextButton(onPressed: () => st.setCounter('kh_days', 0), child: const Text('ابدأ خطة جديدة')),
+            ],
+          ]),
+        ),
+      ]),
+    );
+  }
 }
