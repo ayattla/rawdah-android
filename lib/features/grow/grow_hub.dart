@@ -81,6 +81,14 @@ class GrowHubScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             BigTile(
+              title: 'صلاتي',
+              subtitle: 'تابع صلواتك الخمس والسنن الرواتب، صليت اليوم ${PrayerScreen.doneToday(st)} من 5',
+              icon: Icons.mosque_rounded,
+              color: const Color(0xFF0D9488),
+              onTap: () => open(const PrayerScreen()),
+            ),
+            const SizedBox(height: 12),
+            BigTile(
               title: 'المسبحة',
               subtitle: 'أذكار بعد الصلاة وتسبيح حر، سبحت اليوم ${st.todayCount('tasbeeh')}',
               icon: Icons.touch_app_rounded,
@@ -1009,6 +1017,98 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
                 padding: const EdgeInsets.only(top: 6),
                 child: Text('أذكار دبر الصلاة كما في صحيح مسلم', textAlign: TextAlign.center, style: RT.body(13, color: RC.onDarkSoft)),
               ),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+/// متابعة الصلوات الخمس: صليت، أو في أول وقتها، مع السنن الرواتب.
+class PrayerScreen extends StatelessWidget {
+  const PrayerScreen({super.key});
+
+  static const names = ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
+  static String pk(DateTime d, int i) => 'dq_${todayKey(d)}_pr_$i';
+
+  static int doneToday(AppState st) => [for (var i = 0; i < 5; i++) if (st.counter(pk(DateTime.now(), i)) > 0) i].length;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final now = DateTime.now();
+    final days = [for (var i = 6; i >= 0; i--) now.subtract(Duration(days: i))];
+    const dayNames = ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'];
+    const teal = Color(0xFF0D9488);
+    void mark(int i, int v) {
+      final k = pk(now, i);
+      final old = st.counter(k);
+      st.setCounter(k, old == v ? 0 : v);
+      if (old == 0 && v > 0) {
+        st.addStars(1);
+        st.setCounter('total_prayer', st.counter('total_prayer') + 1);
+        Haptics.tap();
+      }
+    }
+
+    final rw = 'dq_${todayKey(now)}_rw';
+    return ChildShell(
+      theme: SceneTheme.islamic,
+      child: Column(children: [
+        const KidBar(title: 'صلاتي'),
+        Expanded(
+          child: ListView(padding: const EdgeInsets.all(16), children: [
+            Text('صليت اليوم ${doneToday(st)} من 5', textAlign: TextAlign.center, style: RT.display(20, color: const Color(0xFFFFE48A))),
+            const SizedBox(height: 8),
+            CandyProgress(value: doneToday(st) / 5, color: teal),
+            const SizedBox(height: 12),
+            for (var i = 0; i < 5; i++)
+              Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: st.counter(pk(now, i)) > 0 ? teal : Colors.white24, width: 2),
+                ),
+                child: Row(children: [
+                  Expanded(child: Text(names[i], style: RT.display(19, color: Colors.white))),
+                  ChoiceChip(label: const Text('صليت'), selected: st.counter(pk(now, i)) == 1, onSelected: (_) => mark(i, 1)),
+                  const SizedBox(width: 6),
+                  ChoiceChip(label: const Text('أول الوقت'), selected: st.counter(pk(now, i)) == 2, onSelected: (_) => mark(i, 2)),
+                ]),
+              ),
+            SwitchListTile(
+              value: st.counter(rw) > 0,
+              onChanged: (v) => st.setCounter(rw, v ? 1 : 0),
+              title: Text('صليت السنن الرواتب اليوم', style: RT.display(17, color: Colors.white)),
+              subtitle: Text('ثنتا عشرة ركعة: أربع قبل الظهر وركعتان بعدها، وركعتان بعد المغرب، وركعتان بعد العشاء، وركعتان قبل الفجر',
+                  style: RT.body(13, color: RC.onDarkSoft)),
+            ),
+            const SizedBox(height: 10),
+            Text('آخر 7 أيام', style: RT.display(16, color: Colors.white)),
+            const SizedBox(height: 6),
+            Row(children: [
+              for (final d in days)
+                Expanded(
+                  child: Column(children: [
+                    for (var i = 0; i < 5; i++)
+                      Container(
+                        margin: const EdgeInsets.all(2),
+                        height: 16,
+                        decoration: BoxDecoration(
+                          color: switch (st.counter(pk(d, i))) { 2 => const Color(0xFF34D399), 1 => teal, _ => Colors.white12 },
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                    const SizedBox(height: 4),
+                    Text(dayNames[d.weekday - 1], style: const TextStyle(fontSize: 12, color: Colors.white)),
+                  ]),
+                ),
+            ]),
+            const SizedBox(height: 10),
+            Text('قال النبي ﷺ: «من صلى اثنتي عشرة ركعة في يوم وليلة بني له بهن بيت في الجنة». رواه مسلم.',
+                textAlign: TextAlign.center, style: RT.body(14, color: RC.onDarkSoft, weight: FontWeight.w600)),
           ]),
         ),
       ]),

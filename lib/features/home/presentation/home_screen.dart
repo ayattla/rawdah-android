@@ -1392,6 +1392,7 @@ class _QuickTools extends StatelessWidget {
       (Icons.timer_rounded, 'تركيز', '${st.todayCount('focus')} د', const Color(0xFF0EA5E9), () => const FocusScreen()),
       (Icons.checklist_rounded, 'عاداتي', '${[for (final h in grow.kHabits) if (st.counter(HabitsScreen.hk(DateTime.now(), h.$1)) > 0) h].length}/${grow.kHabits.length}', const Color(0xFF10B981), () => const HabitsScreen()),
       (Icons.history_edu_rounded, 'مراجعة', due == 0 ? 'تمت' : '$due', const Color(0xFF8B5CF6), () => const GrowHubScreen()),
+      (Icons.mosque_rounded, 'صلاتي', '${PrayerScreen.doneToday(st)}/5', const Color(0xFF0D9488), () => const PrayerScreen()),
     ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
