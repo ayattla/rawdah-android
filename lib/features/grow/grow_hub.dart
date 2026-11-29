@@ -110,6 +110,14 @@ class GrowHubScreen extends StatelessWidget {
             }),
             const SizedBox(height: 12),
             BigTile(
+              title: 'تقريري الأسبوعي',
+              subtitle: 'تركيزك وعاداتك وقراءتك في آخر 7 أيام',
+              icon: Icons.bar_chart_rounded,
+              color: const Color(0xFF6366F1),
+              onTap: () => open(const WeeklyReportScreen()),
+            ),
+            const SizedBox(height: 12),
+            BigTile(
               title: 'بطاقة إنجازي',
               subtitle: 'صورة لإنجازك تشاركها مع أهلك',
               icon: Icons.workspace_premium_rounded,
@@ -719,6 +727,7 @@ class KhatmaScreen extends StatelessWidget {
 
     void setPage(int p) {
       final v = p.clamp(0, 604);
+      if (v > page) st.bump('khp', v - page);
       st.setCounter('kh_page', v);
       if (days > 0 && v >= khatmaTarget(days: days, start: st.counter('kh_start'), today: today)) {
         if (st.complete('kh_${todayKey()}', stars: 3)) Haptics.success();
@@ -797,6 +806,81 @@ class KhatmaScreen extends StatelessWidget {
               TextButton(onPressed: () => setPage(page - 1), child: const Text('تراجع صفحة')),
               TextButton(onPressed: () => st.setCounter('kh_days', 0), child: const Text('ابدأ خطة جديدة')),
             ],
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+/// تقرير آخر 7 أيام: أعمدة لكل مقياس وأفضل يوم.
+class WeeklyReportScreen extends StatelessWidget {
+  const WeeklyReportScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final now = DateTime.now();
+    final days = [for (var i = 6; i >= 0; i--) now.subtract(Duration(days: i))];
+    const names = ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'];
+    int at(DateTime d, String k) => st.counter('dq_${todayKey(d)}_$k');
+    int habitsAt(DateTime d) => [for (final h in kHabits) if (st.counter(HabitsScreen.hk(d, h.$1)) > 0) h].length;
+    final metrics = <(String, String, Color, List<int>)>[
+      ('دقائق التركيز', 'د', const Color(0xFF0EA5E9), [for (final d in days) at(d, 'focus')]),
+      ('العادات المنجزة', '', const Color(0xFF10B981), [for (final d in days) habitsAt(d)]),
+      ('صفحات الختمة', 'ص', const Color(0xFF059669), [for (final d in days) at(d, 'khp')]),
+      ('مراحل ومراجعات', '', const Color(0xFFFF9F1C), [for (final d in days) at(d, 'grow') + at(d, 'correct')]),
+    ];
+    final focus = metrics[0].$4;
+    var best = 0;
+    for (var i = 1; i < 7; i++) {
+      if (focus[i] > focus[best]) best = i;
+    }
+    return ChildShell(
+      theme: SceneTheme.workshop,
+      child: Column(children: [
+        const KidBar(title: 'تقريري الأسبوعي'),
+        Expanded(
+          child: ListView(padding: const EdgeInsets.all(16), children: [
+            if (focus[best] > 0)
+              Text('أقوى يوم تركيز: ${focus[best]} دقيقة', textAlign: TextAlign.center, style: RT.display(18, color: const Color(0xFFFFE48A))),
+            const SizedBox(height: 8),
+            for (final m in metrics)
+              Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.07),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: m.$3.withValues(alpha: 0.6), width: 2),
+                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Row(children: [
+                    Expanded(child: Text(m.$1, style: RT.display(16, color: Colors.white))),
+                    Text('المجموع ${m.$4.fold(0, (a, b) => a + b)}', style: RT.body(14, color: RC.onDarkSoft, weight: FontWeight.w600)),
+                  ]),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    height: 130,
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                      for (var i = 0; i < 7; i++)
+                        Expanded(
+                          child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+                            Text(m.$4[i] == 0 ? '' : '${m.$4[i]}', style: const TextStyle(fontSize: 11, color: Colors.white70)),
+                            const SizedBox(height: 2),
+                            Container(
+                              width: 18,
+                              height: 4 + 70 * (m.$4[i] / (m.$4.reduce((a, b) => a > b ? a : b).clamp(1, 1 << 30))),
+                              decoration: BoxDecoration(color: m.$4[i] == 0 ? Colors.white12 : m.$3, borderRadius: BorderRadius.circular(6)),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(names[days[i].weekday - 1], style: const TextStyle(fontSize: 12, color: Colors.white)),
+                          ]),
+                        ),
+                    ]),
+                  ),
+                ]),
+              ),
           ]),
         ),
       ]),
