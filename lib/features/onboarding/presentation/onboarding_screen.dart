@@ -38,7 +38,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Semantics(
               image: true,
               label: 'شعار فانوس',
-              child: SvgPicture.asset('assets/brand/fanoos_mark.svg', width: 150, height: 250),
+              child: SvgPicture.asset('assets/brand/fanoos_mark.svg', width: 140, height: 258),
             ),
           ),
         ),
