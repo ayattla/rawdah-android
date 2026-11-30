@@ -114,7 +114,7 @@ class EncyclopediaScreen extends StatelessWidget {
     return ChildShell(
       theme: SceneTheme.stories,
       child: Column(children: [
-        const KidBar(title: 'موسوعة فانوس'),
+        const KidBar(title: 'موسوعة فانوسي'),
         Expanded(
           child: ListView(padding: const EdgeInsets.all(16), children: [
             Text('قرأت $seen من $total معلومة', textAlign: TextAlign.center, style: RT.display(18, color: const Color(0xFFFFE48A))),

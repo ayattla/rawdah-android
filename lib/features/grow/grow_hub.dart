@@ -632,7 +632,7 @@ class _AchievementCardScreenState extends State<AchievementCardScreen> {
       final dir = await getTemporaryDirectory();
       final f = File('${dir.path}/rawdah_card.png');
       await f.writeAsBytes(data!.buffer.asUint8List());
-      await SharePlus.instance.share(ShareParams(files: [XFile(f.path)], text: 'إنجازي في تطبيق فانوس'));
+      await SharePlus.instance.share(ShareParams(files: [XFile(f.path)], text: 'إنجازي في تطبيق فانوسي'));
     } catch (_) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تعذرت المشاركة، حاول مرة ثانية')));
     }
@@ -682,7 +682,7 @@ class _AchievementCardScreenState extends State<AchievementCardScreen> {
                         ]),
                       ),
                     const SizedBox(height: 6),
-                    Text('فانوس: تعلم وأنجز', style: RT.display(14, color: const Color(0xFF9DFFB8))),
+                    Text('فانوسي: تعلم وأنجز', style: RT.display(14, color: const Color(0xFF9DFFB8))),
                   ]),
                 ),
               ),

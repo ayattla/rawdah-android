@@ -22,11 +22,11 @@ class ChildPickerScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                SvgPicture.asset('assets/brand/fanoos_mark.svg', width: 56, height: 104, excludeFromSemantics: true),
+                SvgPicture.asset('assets/brand/fanoos_mark.svg', width: 92, height: 92, excludeFromSemantics: true),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('فانوس', style: RT.display(36, color: Color(0xFF9DFFB8))),
+                    Text('فانوسي', style: RT.display(36, color: Color(0xFF9DFFB8))),
                     Text('من سيتعلم اليوم؟', style: RT.display(22, weight: FontWeight.w700)),
                   ]),
                 ),

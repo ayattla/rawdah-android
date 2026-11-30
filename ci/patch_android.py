@@ -43,7 +43,7 @@ for name in ("build.gradle.kts", "build.gradle"):
 # 2) الاسم الظاهر وصلاحية محرك النطق، دون إنترنت
 manifest = app / "src" / "main" / "AndroidManifest.xml"
 m = manifest.read_text(encoding="utf-8")
-m = re.sub(r'android:label="[^"]*"', 'android:label="فانوس"', m, count=1)
+m = re.sub(r'android:label="[^"]*"', 'android:label="فانوسي"', m, count=1)
 if "TTS_SERVICE" not in m:
     q = ('    <queries>\n        <intent>\n            <action android:name="android.intent.action.TTS_SERVICE" />\n'
          '        </intent>\n    </queries>\n')

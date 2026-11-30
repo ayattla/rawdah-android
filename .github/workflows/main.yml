@@ -1,4 +1,4 @@
-name: فانوس — الفحص والبناء والتوزيع
+name: فانوسي — الفحص والبناء والتوزيع
 
 on:
   push:
@@ -132,7 +132,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ env.BUILD_NO }}
-          name: فانوس — نسخة تجريبية ${{ env.BUILD_NO }}
+          name: فانوسي — نسخة تجريبية ${{ env.BUILD_NO }}
           prerelease: true
           files: |
             out/app/outputs/flutter-apk/app-release.apk
@@ -167,4 +167,4 @@ jobs:
           serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           groups: testers
           file: out/app/outputs/flutter-apk/app-release.apk
-          releaseNotes: "فانوس — نسخة ${{ github.run_number }}"
+          releaseNotes: "فانوسي — نسخة ${{ github.run_number }}"
