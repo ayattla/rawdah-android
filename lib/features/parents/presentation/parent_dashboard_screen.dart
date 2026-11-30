@@ -422,7 +422,7 @@ class _VoiceStatus extends StatelessWidget {
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.volume_up_rounded),
                 label: const Text('تجربة الصوت'),
-                onPressed: () => Voice.instance.say('السلام عليكم، أهلًا بك في روضة'),
+                onPressed: () => Voice.instance.say('السلام عليكم، أهلًا بك في فانوس'),
               ),
             ),
         ]);

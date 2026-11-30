@@ -81,7 +81,7 @@ class HomeMapScreen extends StatelessWidget {
   static const _kidOnly = {'حروفي وأرقامي', 'ميدان الحساب', 'بيت القصص', 'المبرمج الصغير'};
 
   /// ترتيب الكبار: أدوات الإنجاز والعلم الشرعي أولا.
-  static const _grownFirst = ['منصة الإنجاز', 'ركن المسلم', 'المدرسة', 'موسوعة روضة', 'سلم المعرفة', 'سباق اليوم أونلاين', 'المسابقات', 'أوسمتي'];
+  static const _grownFirst = ['منصة الإنجاز', 'ركن المسلم', 'المدرسة', 'موسوعة فانوس', 'سلم المعرفة', 'سباق اليوم أونلاين', 'المسابقات', 'أوسمتي'];
 
   static List<_Place> _allPlacesFor(AppState st) {
     final grown = st.current?.grown ?? false;
@@ -119,13 +119,13 @@ class HomeMapScreen extends StatelessWidget {
       _Place('وش تسوي لو؟', 'مواقف وقرارات', Icons.alt_route_rounded, const Color(0xFFEF4444), (_) => const ChoicesScreen(), SceneTheme.journey),
       _Place('صحتي', 'الماء والطبق الصحي', Icons.favorite_rounded, const Color(0xFF10B981), (_) => const HealthScreen(), SceneTheme.garden),
       _Place('سباق اليوم أونلاين', 'تسابق مع أبناء فئتك من كل مكان', Icons.public_rounded, const Color(0xFFEF4444), (_) => const DailyRaceScreen(), SceneTheme.quiz),
-      _Place('موسوعة روضة', '72 معلومة دينية وثقافية', Icons.local_library_rounded, const Color(0xFFFF9F1C), (_) => const EncyclopediaScreen(), SceneTheme.stories),
+      _Place('موسوعة فانوس', '72 معلومة دينية وثقافية', Icons.local_library_rounded, const Color(0xFFFF9F1C), (_) => const EncyclopediaScreen(), SceneTheme.stories),
       _Place('بطولة الجمعة', 'كل جمعة جوائز كبيرة', Icons.emoji_events_rounded, const Color(0xFFFFC23F), (_) => const FridayScreen(), SceneTheme.quiz),
       _Place('المبرمج الصغير', 'أوامر توصل الصاروخ', Icons.code_rounded, const Color(0xFF0EA5E9), (_) => const CodingScreen(), SceneTheme.workshop),
       _Place('ألبوم المعرفة', '٤٠ بطاقة تجمعها', Icons.collections_bookmark_rounded, const Color(0xFF6366F1), (_) => const AlbumScreen(), SceneTheme.stories),
       _Place('مدينتي', 'ابن مدينتك بنجومك', Icons.location_city_rounded, const Color(0xFF10B981), (_) => const CityScreen(), SceneTheme.garden),
       _Place('كنز النجوم', 'مكافآت يومية وتحديات الأسبوع', Icons.diamond_rounded, const Color(0xFF8B5CF6), (_) => const TreasureScreen(), SceneTheme.play),
-      _Place('متجر الروضة', 'ألوان وألقاب بنجومك', Icons.storefront_rounded, const Color(0xFFF59E0B), (_) => const ShopScreen(), SceneTheme.play),
+      _Place('متجر فانوس', 'ألوان وألقاب بنجومك', Icons.storefront_rounded, const Color(0xFFF59E0B), (_) => const ShopScreen(), SceneTheme.play),
       _Place('إتقاني', 'أتقن كل الأسئلة', Icons.psychology_rounded, const Color(0xFF10B981), (_) => const MasteryScreen(), SceneTheme.journey),
       _Place('المسابقات', 'أجب واجمع النجوم', Icons.emoji_events_rounded, RC.goldDark, (_) => const QuizHubScreen(), SceneTheme.quiz),
       _Place('ساحة الألعاب', 'نلعب ونتعلم', Icons.extension_rounded, RC.plum, (_) => const GamesHubScreen(), SceneTheme.play),
@@ -562,7 +562,7 @@ class _ChannelIdentState extends State<_ChannelIdent> with SingleTickerProviderS
                         painter: CandyTvPainter(variant: 2, body: const Color(0xFFFF5DB1), screen: const Color(0xFF2B1B7A), rim: const Color(0xFFFFD43B)),
                         child: Padding(
                           padding: const EdgeInsets.only(bottom: 14),
-                          child: Center(child: Text('روضة', style: RT.display(54, color: Colors.white).copyWith(shadows: const [Shadow(color: Color(0xFFFF5DB1), blurRadius: 14)]))),
+                          child: Center(child: Text('فانوس', style: RT.display(54, color: Colors.white).copyWith(shadows: const [Shadow(color: Color(0xFFFF5DB1), blurRadius: 14)]))),
                         ),
                       ),
                     ),

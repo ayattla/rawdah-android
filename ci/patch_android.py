@@ -43,7 +43,7 @@ for name in ("build.gradle.kts", "build.gradle"):
 # 2) الاسم الظاهر وصلاحية محرك النطق، دون إنترنت
 manifest = app / "src" / "main" / "AndroidManifest.xml"
 m = manifest.read_text(encoding="utf-8")
-m = re.sub(r'android:label="[^"]*"', 'android:label="روضة"', m, count=1)
+m = re.sub(r'android:label="[^"]*"', 'android:label="فانوس"', m, count=1)
 if "TTS_SERVICE" not in m:
     q = ('    <queries>\n        <intent>\n            <action android:name="android.intent.action.TTS_SERVICE" />\n'
          '        </intent>\n    </queries>\n')
@@ -70,9 +70,9 @@ for d in src.iterdir():
     dst = app / "src" / "main" / "res" / d.name
     dst.mkdir(parents=True, exist_ok=True)
     # الأيقونة بصيغة WebP (أصغر حجمًا)، ونحذف نسخة PNG الافتراضية حتى لا يتكرر المورد
-    for old in dst.glob("ic_launcher.*"):
+    for old in dst.glob("ic_launcher*"):
         old.unlink()
-    for f in d.glob("ic_launcher.*"):
+    for f in d.glob("ic_launcher*"):
         shutil.copy(f, dst / f.name)
 print("icons copied")
 

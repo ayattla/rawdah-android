@@ -40,7 +40,7 @@ const kTitles = <KidTitle>[
   KidTitle('t_master', 'بطل الإتقان', 120, Icons.psychology_rounded),
   KidTitle('t_inventor', 'مخترع المستقبل', 150, Icons.lightbulb_rounded),
   KidTitle('t_hafiz', 'محب القرآن', 200, Icons.auto_stories_rounded),
-  KidTitle('t_star', 'فخر الروضة', 300, Icons.workspace_premium_rounded),
+  KidTitle('t_star', 'نجم فانوس', 300, Icons.workspace_premium_rounded),
 ];
 
 /// ألوان الإطارات المختارة للطفل الحالي.
@@ -86,7 +86,7 @@ class ShopScreen extends StatelessWidget {
     return ChildShell(
       theme: SceneTheme.play,
       child: Column(children: [
-        const KidBar(title: 'متجر الروضة'),
+        const KidBar(title: 'متجر فانوس'),
         Expanded(
           child: ListView(padding: const EdgeInsets.all(16), children: [
             Container(

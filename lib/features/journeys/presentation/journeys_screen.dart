@@ -270,7 +270,7 @@ class CertificateScreen extends StatelessWidget {
                   Icon(journey.icon, color: journey.color, size: 48),
                   Text('${now.day}/${now.month}/${now.year}',
                       style: const TextStyle(fontSize: 16, color: Colors.black54)),
-                  const Text('تطبيق روضة', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: RC.green)),
+                  const Text('تطبيق فانوس', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: RC.green)),
                 ]),
               ),
             ),

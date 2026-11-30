@@ -25,8 +25,8 @@ class LockScreen extends StatelessWidget {
     final (title, body) = switch (reason) {
       LockReason.dailyLimit => ('انتهى وقت اليوم', 'أحسنت اليوم يا ${c?.name ?? ''}. نرتاح الآن ونلتقي غدًا بإذن الله.'),
       LockReason.outsideHours => (
-          'الروضة مغلقة الآن',
-          'وقت الروضة من ${_hour(c?.allowedFrom ?? 0)} إلى ${_hour(c?.allowedTo ?? 0)}. نلتقي في الموعد بإذن الله.'
+          'فانوس مغلق الآن',
+          'وقت فانوس من ${_hour(c?.allowedFrom ?? 0)} إلى ${_hour(c?.allowedTo ?? 0)}. نلتقي في الموعد بإذن الله.'
         ),
       LockReason.clockChanged => ('تغيّر وقت الجهاز', 'اطلب من والديك تأكيد الوقت لنكمل.'),
       LockReason.none => ('', ''),

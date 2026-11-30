@@ -64,7 +64,7 @@ class _RawdahAppState extends State<RawdahApp> with WidgetsBindingObserver {
     return AppScope(
       state: widget.state,
       child: MaterialApp(
-        title: 'روضة',
+        title: 'فانوس',
         debugShowCheckedModeBanner: false,
         locale: const Locale('ar'),
         supportedLocales: const [Locale('ar')],
