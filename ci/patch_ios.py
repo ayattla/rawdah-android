@@ -10,6 +10,8 @@ s = pbx.read_text()
 s = re.sub(r"PRODUCT_BUNDLE_IDENTIFIER = com\.rawdah\.rawdah;", f"PRODUCT_BUNDLE_IDENTIFIER = {BUNDLE};", s)
 s = re.sub(r"PRODUCT_BUNDLE_IDENTIFIER = com\.rawdah\.rawdah\.RunnerTests;", f"PRODUCT_BUNDLE_IDENTIFIER = {BUNDLE}.RunnerTests;", s)
 s = re.sub(r"IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;", "IPHONEOS_DEPLOYMENT_TARGET = 15.0;", s)
+# iPhone only for the first release (runs on iPad in iPhone mode).
+s = re.sub(r'TARGETED_DEVICE_FAMILY = "1,2";', "TARGETED_DEVICE_FAMILY = 1;", s)
 pbx.write_text(s)
 assert BUNDLE in s
 
@@ -26,7 +28,7 @@ d.update({
     "CFBundleName": "فانوسي",
     "CFBundleDevelopmentRegion": "ar",
     "ITSAppUsesNonExemptEncryption": False,
-    "UIRequiresFullScreen": False,
+    "UIRequiresFullScreen": True,
 })
 info.write_bytes(plistlib.dumps(d))
 
