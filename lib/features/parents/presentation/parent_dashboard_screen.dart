@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'package:rawdah/core/content/content.dart';
 import 'package:rawdah/core/design_system/quran_text.dart';
@@ -54,6 +55,7 @@ class ParentDashboard extends StatelessWidget {
         const _CloudPanel(),
         const _ProtectionPanel(),
         const _LocksPanel(),
+        const _AboutPanel(),
         _Panel(title: 'عام', children: [
           SwitchListTile(
             value: st.voiceOn,
@@ -821,4 +823,28 @@ class _LocksPanel extends StatelessWidget {
       ),
     ]);
   }
+}
+
+/// عن فانوسي ومشاركته.
+class _AboutPanel extends StatelessWidget {
+  const _AboutPanel();
+
+  static const link = 'https://github.com/ayattla/rawdah-android/releases/latest';
+
+  @override
+  Widget build(BuildContext context) => _Panel(title: 'عن فانوسي', children: [
+        const ListTile(
+          leading: Icon(Icons.verified_rounded),
+          title: Text('مبادئنا'),
+          subtitle: Text('بلا إعلانات، بلا موسيقى، بلا صور لذوات الأرواح، ولا محادثات بين المستخدمين. الآيات من نص المصحف، والأحاديث صحيحة مع تخريجها، والمحتوى الديني بانتظار اعتماد اللجنة الشرعية.'),
+        ),
+        ListTile(
+          leading: const Icon(Icons.ios_share_rounded),
+          title: const Text('شارك فانوسي'),
+          subtitle: const Text('أرسل رابط التطبيق لأهلك وأصحابك'),
+          onTap: () => SharePlus.instance.share(ShareParams(
+            text: 'جرب تطبيق فانوسي: قصص ودروس ومسابقات وأدوات إنجاز لكل العائلة من 4 إلى 40 سنة\n$link',
+          )),
+        ),
+      ]);
 }
