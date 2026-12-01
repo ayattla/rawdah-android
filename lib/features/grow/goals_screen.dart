@@ -108,8 +108,8 @@ class _GoalsScreenState extends State<GoalsScreen> {
                 const Spacer(),
                 DropdownButton<String>(
                   value: unit,
-                  items: const [
-                    for (final u in ['مرة', 'يوم', 'صفحة', 'ساعة', 'دقيقة', 'درس'])
+                  items: [
+                    for (final u in const ['مرة', 'يوم', 'صفحة', 'ساعة', 'دقيقة', 'درس'])
                       DropdownMenuItem(value: u, child: Text(u)),
                   ],
                   onChanged: (v) => set(() => unit = v ?? unit),
