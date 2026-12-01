@@ -16,7 +16,7 @@ class ChildPickerScreen extends StatelessWidget {
     final st = AppScope.of(context);
     const colors = [RC.green, RC.plum, RC.sea, RC.coral, RC.goldDark, RC.ink];
     return Scaffold(
-      body: SceneBackground(
+      body: BrandBackdrop(
         child: CustomScrollView(slivers: [
           SliverToBoxAdapter(
             child: Padding(
@@ -26,8 +26,8 @@ class ChildPickerScreen extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('فانوسي', style: RT.display(36, color: Color(0xFF9DFFB8))),
-                    Text('من سيتعلم اليوم؟', style: RT.display(22, weight: FontWeight.w700)),
+                    Text('فانوسي', style: RT.display(36, color: Colors.white)),
+                    Text('من سيتعلم اليوم؟', style: RT.display(22, color: Brand.mint, weight: FontWeight.w700)),
                   ]),
                 ),
                 RoundIcon(

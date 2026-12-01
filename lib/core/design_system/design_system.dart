@@ -21,3 +21,4 @@ export 'theme/rawdah_theme.dart';
 export 'tokens/colors.dart';
 export 'tokens/spacing.dart';
 export 'tokens/typography.dart';
+export 'components/brand_backdrop.dart';
