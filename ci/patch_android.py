@@ -148,3 +148,30 @@ if kts.exists():
         kts.write_text(s, encoding="utf-8")
         print("release signing wired (key.properties optional)")
 
+
+# 7) التنبيهات اليومية: desugaring تحتاجه مكتبة flutter_local_notifications، ومستقبلات الجدولة في المانيفست
+if kts.exists():
+    s = kts.read_text(encoding="utf-8")
+    if "isCoreLibraryDesugaringEnabled" not in s:
+        s = s.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true", 1)
+        if "\ndependencies {" in s:
+            s = s.replace("\ndependencies {", '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")', 1)
+        else:
+            s += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
+        kts.write_text(s, encoding="utf-8")
+        print("desugaring enabled")
+m = manifest.read_text(encoding="utf-8")
+if "POST_NOTIFICATIONS" not in m:
+    perms = ('<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n'
+             '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <application')
+    m = m.replace("<application", perms, 1)
+    recv = ('    <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />\n'
+            '        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">\n'
+            '            <intent-filter>\n'
+            '                <action android:name="android.intent.action.BOOT_COMPLETED"/>\n'
+            '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>\n'
+            '            </intent-filter>\n'
+            '        </receiver>\n    </application>')
+    m = m.replace("</application>", recv, 1)
+    manifest.write_text(m, encoding="utf-8")
+    print("notification manifest patched")

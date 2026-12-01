@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/grow/reminders_screen.dart';
 import 'package:rawdah/features/grow/review.dart';
 import 'package:rawdah/features/grow/tracks.dart';
 import 'package:rawdah/features/hifz/domain/hifz_schedule.dart' show dayNumber;
@@ -78,6 +79,14 @@ class GrowHubScreen extends StatelessWidget {
               icon: Icons.checklist_rounded,
               color: const Color(0xFF10B981),
               onTap: () => open(const HabitsScreen()),
+            ),
+            const SizedBox(height: 12),
+            BigTile(
+              title: 'تنبيهاتي',
+              subtitle: 'تذكير يومي بالأذكار والتركيز والختمة في الوقت اللي تختاره',
+              icon: Icons.notifications_active_rounded,
+              color: const Color(0xFFEA580C),
+              onTap: () => open(const RemindersScreen()),
             ),
             const SizedBox(height: 12),
             BigTile(

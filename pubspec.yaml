@@ -1,7 +1,7 @@
 name: rawdah
 description: "روضة — تطبيق ثقافي وتعليمي وألعاب ومسابقات دينية للأطفال، خالٍ من ذوات الأرواح والموسيقى والإعلانات."
 publish_to: 'none'
-version: 1.72.0+84
+version: 1.73.0+85
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -27,6 +27,8 @@ dependencies:
   just_audio: ">=0.9.40 <0.11.0"
   path_provider: ">=2.1.0 <3.0.0"
   share_plus: ">=11.0.0 <13.0.0"
+  flutter_local_notifications: 18.0.1
+  timezone: ^0.10.0
 
 dev_dependencies:
   flutter_test:
