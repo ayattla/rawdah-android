@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/grow/goals_screen.dart';
 import 'package:rawdah/features/grow/reminders_screen.dart';
 import 'package:rawdah/features/grow/review.dart';
 import 'package:rawdah/features/grow/tracks.dart';
@@ -79,6 +80,14 @@ class GrowHubScreen extends StatelessWidget {
               icon: Icons.checklist_rounded,
               color: const Color(0xFF10B981),
               onTap: () => open(const HabitsScreen()),
+            ),
+            const SizedBox(height: 12),
+            BigTile(
+              title: 'أهدافي',
+              subtitle: 'حط هدفك وسجل تقدمك حتى تحققه',
+              icon: Icons.flag_circle_rounded,
+              color: const Color(0xFF14B8A6),
+              onTap: () => open(const GoalsScreen()),
             ),
             const SizedBox(height: 12),
             BigTile(
