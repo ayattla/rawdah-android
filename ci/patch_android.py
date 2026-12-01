@@ -76,6 +76,32 @@ for d in src.iterdir():
         shutil.copy(f, dst / f.name)
 print("icons copied")
 
+# 4) شاشة الإقلاع بهوية فانوسي: خلفية خضراء وحرف الفاء في الوسط
+res = app / "src" / "main" / "res"
+splash = """<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="#0F6B4F"/></shape></item>
+    <item android:width="160dp" android:height="160dp" android:gravity="center" android:drawable="@mipmap/ic_launcher_foreground"/>
+</layer-list>
+"""
+for dn in ("drawable", "drawable-v21"):
+    (res / dn).mkdir(parents=True, exist_ok=True)
+    (res / dn / "launch_background.xml").write_text(splash, encoding="utf-8")
+(res / "values-v31").mkdir(parents=True, exist_ok=True)
+(res / "values-v31" / "styles.xml").write_text("""<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">#0F6B4F</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>
+""", encoding="utf-8")
+print("splash patched")
+
 # 5) قناة تثبيت الشاشة: نستبدل MainActivity بالنسخة التي تحمل القناة، بالحزمة نفسها
 import re as _re
 for f in (app / "src" / "main").rglob("MainActivity.kt"):
