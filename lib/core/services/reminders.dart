@@ -28,14 +28,17 @@ class Reminders {
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
 
-  static bool get _supported => !Platform.environment.containsKey('FLUTTER_TEST') && Platform.isAndroid;
+  static bool get _supported => !Platform.environment.containsKey('FLUTTER_TEST') && (Platform.isAndroid || Platform.isIOS);
 
   Future<bool> _init() async {
     if (_ready) return true;
     if (!_supported) return false;
     try {
       tzdata.initializeTimeZones();
-      await _plugin.initialize(const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')));
+      await _plugin.initialize(const InitializationSettings(
+        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        iOS: DarwinInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false),
+      ));
       _ready = true;
     } catch (_) {}
     return _ready;
@@ -52,7 +55,10 @@ class Reminders {
     if (!await _init()) return false;
     try {
       final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
-      final ok = await android?.requestNotificationsPermission() ?? true;
+      final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+      final ok = Platform.isIOS
+          ? (await ios?.requestPermissions(alert: true, sound: true) ?? false)
+          : (await android?.requestNotificationsPermission() ?? true);
       if (!ok) return false;
       final now = DateTime.now();
       var at = DateTime(now.year, now.month, now.day, minutes ~/ 60, minutes % 60);
@@ -64,6 +70,7 @@ class Reminders {
         tz.TZDateTime.from(at.toUtc(), tz.UTC),
         const NotificationDetails(
           android: AndroidNotificationDetails('daily', 'التنبيهات اليومية', channelDescription: 'تذكير يومي بأدوات الإنجاز', importance: Importance.defaultImportance),
+          iOS: DarwinNotificationDetails(),
         ),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
