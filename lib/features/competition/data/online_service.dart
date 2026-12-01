@@ -1,3 +1,4 @@
+import 'dart:io' show Platform;
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -81,6 +82,8 @@ class Online {
 
   Future<bool> ensure() async {
     if (_ready && uid != null) return true;
+    // على آيفون: المنافسة أون لاين تعمل بعد تسجيل تطبيق iOS في Firebase.
+    if (Platform.isIOS) return false;
     try {
       if (Firebase.apps.isEmpty) {
         await Firebase.initializeApp(options: _options);
