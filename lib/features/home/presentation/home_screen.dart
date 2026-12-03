@@ -97,43 +97,70 @@ class HomeMapScreen extends StatelessWidget {
   }
 
   static final List<(String, List<_Place>)> _wings = [
-    ('قرآني وديني', [
+    ('الإيمان', [
       _Place('المدرسة', 'قرآن وأذكار ودروس', Icons.school_rounded, RC.sea, (_) => const SchoolScreen(), SceneTheme.school),
       _Place('ركن المسلم', 'السيرة والأذكار ورتب', Icons.mosque_rounded, const Color(0xFF1F5E4A), (_) => const IslamicHubScreen(), SceneTheme.islamic),
       _Place('بيت القصص', 'قصص نتعلم منها', Icons.auto_stories_rounded, RC.coral, (_) => const StoriesScreen(), SceneTheme.stories),
-    ]),
-    ('أتعلم وأكتشف', [
-      _Place('منصة الإنجاز', 'تركيز وعادات ومسارات تعلم', Icons.bolt_rounded, const Color(0xFF14B8A6), (_) => const GrowHubScreen(), SceneTheme.workshop),
-      _Place('حلقة اليوم', 'حلقة جديدة كل يوم', Icons.live_tv_rounded, const Color(0xFFFF5D8F), (_) => const EpisodesScreen(), SceneTheme.quiz),
-      _Place('ورشة المخترع', 'كهرباء وآلات وأفكار', Icons.construction_rounded, const Color(0xFF0F766E), (_) => const WorkshopScreen(), SceneTheme.workshop),
-      _Place('حروفي وأرقامي', 'حروف وكلمات وعد وقراءة', Icons.abc_rounded, const Color(0xFF1F2A44), (_) => const LearnHubScreen(), SceneTheme.learn),
-      _Place('عالم العلوم', 'الفضاء والماء وبلادي', Icons.science_rounded, RC.night, (_) => const ScienceHubScreen(), SceneTheme.science),
-      _Place('حديقتي', 'نخلتي وعادات الخير', Icons.park_rounded, RC.garden, (_) => const GardenScreen(), SceneTheme.garden),
-    ]),
-    ('ألعب وأنافس', [
-      _Place('برج الألغاز', 'ألغاز لا تنتهي', Icons.extension_rounded, const Color(0xFF8B5CF6), (_) => const TowerScreen(), SceneTheme.play),
-      _Place('دوري العائلة', 'بطولة البيت الشهرية', Icons.emoji_events_rounded, const Color(0xFFFF5D8F), (_) => const FamilyLeagueScreen(), SceneTheme.quiz),
-      _Place('ميدان الحساب', 'تحدي الدقيقة وجدول الضرب', Icons.calculate_rounded, const Color(0xFFEF4444), (_) => const SpeedHubScreen(), SceneTheme.school),
-      _Place('سلم المعرفة', '١٠ درجات ونجوم أكثر', Icons.stairs_rounded, const Color(0xFF14B8A6), (_) => const LadderScreen(), SceneTheme.quiz),
-      _Place('أوسمتي', 'برونزي وفضي وذهبي وماسي', Icons.military_tech_rounded, const Color(0xFFFFC23F), (_) => const BadgesScreen(), SceneTheme.quiz),
-      _Place('وش تسوي لو؟', 'مواقف وقرارات', Icons.alt_route_rounded, const Color(0xFFEF4444), (_) => const ChoicesScreen(), SceneTheme.journey),
-      _Place('صحتي', 'الماء والطبق الصحي', Icons.favorite_rounded, const Color(0xFF10B981), (_) => const HealthScreen(), SceneTheme.garden),
-      _Place('سباق اليوم أونلاين', 'تسابق مع أبناء فئتك من كل مكان', Icons.public_rounded, const Color(0xFFEF4444), (_) => const DailyRaceScreen(), SceneTheme.quiz),
       _Place('موسوعة فانوسي', '72 معلومة دينية وثقافية', Icons.local_library_rounded, const Color(0xFFFF9F1C), (_) => const EncyclopediaScreen(), SceneTheme.stories),
-      _Place('بطولة الجمعة', 'كل جمعة جوائز كبيرة', Icons.emoji_events_rounded, const Color(0xFFFFC23F), (_) => const FridayScreen(), SceneTheme.quiz),
-      _Place('المبرمج الصغير', 'أوامر توصل الصاروخ', Icons.code_rounded, const Color(0xFF0EA5E9), (_) => const CodingScreen(), SceneTheme.workshop),
-      _Place('ألبوم المعرفة', '٤٠ بطاقة تجمعها', Icons.collections_bookmark_rounded, const Color(0xFF6366F1), (_) => const AlbumScreen(), SceneTheme.stories),
-      _Place('مدينتي', 'ابن مدينتك بنجومك', Icons.location_city_rounded, const Color(0xFF10B981), (_) => const CityScreen(), SceneTheme.garden),
-      _Place('كنز النجوم', 'مكافآت يومية وتحديات الأسبوع', Icons.diamond_rounded, const Color(0xFF8B5CF6), (_) => const TreasureScreen(), SceneTheme.play),
-      _Place('متجر فانوسي', 'ألوان وألقاب بنجومك', Icons.storefront_rounded, const Color(0xFFF59E0B), (_) => const ShopScreen(), SceneTheme.play),
-      _Place('إتقاني', 'أتقن كل الأسئلة', Icons.psychology_rounded, const Color(0xFF10B981), (_) => const MasteryScreen(), SceneTheme.journey),
-      _Place('المسابقات', 'أجب واجمع النجوم', Icons.emoji_events_rounded, RC.goldDark, (_) => const QuizHubScreen(), SceneTheme.quiz),
-      _Place('ساحة الألعاب', 'نلعب ونتعلم', Icons.extension_rounded, RC.plum, (_) => const GamesHubScreen(), SceneTheme.play),
-      _Place('ميدان المنافسة', 'نافس واصعد', Icons.leaderboard_rounded, RC.green, (_) => const CompetitionScreen(), SceneTheme.quiz),
-      _Place('مجلس العائلة', 'مسابقة مع أهلي', Icons.chair_rounded, RC.rose, (_) => const FamilyQuizScreen(), SceneTheme.stories),
       _Place('رمضان', 'فانوس لكل يوم', Icons.nightlight_round, RC.night, (_) => const RamadanScreen(), SceneTheme.islamic),
     ]),
+    ('أتعلم', [
+      _Place('منصة الإنجاز', 'تركيز وعادات ومسارات تعلم', Icons.bolt_rounded, const Color(0xFF14B8A6), (_) => const GrowHubScreen(), SceneTheme.workshop),
+      _Place('حلقة اليوم', 'حلقة جديدة كل يوم', Icons.live_tv_rounded, const Color(0xFFFF5D8F), (_) => const EpisodesScreen(), SceneTheme.quiz),
+      _Place('عالم العلوم', 'الفضاء والماء وبلادي', Icons.science_rounded, RC.night, (_) => const ScienceHubScreen(), SceneTheme.science),
+      _Place('ورشة المخترع', 'كهرباء وآلات وأفكار', Icons.construction_rounded, const Color(0xFF0F766E), (_) => const WorkshopScreen(), SceneTheme.workshop),
+      _Place('حروفي وأرقامي', 'حروف وكلمات وعد وقراءة', Icons.abc_rounded, const Color(0xFF1F2A44), (_) => const LearnHubScreen(), SceneTheme.learn),
+      _Place('المبرمج الصغير', 'أوامر توصل الصاروخ', Icons.code_rounded, const Color(0xFF0EA5E9), (_) => const CodingScreen(), SceneTheme.workshop),
+      _Place('صحتي', 'الماء والطبق الصحي', Icons.favorite_rounded, const Color(0xFF10B981), (_) => const HealthScreen(), SceneTheme.garden),
+      _Place('وش تسوي لو؟', 'مواقف وقرارات', Icons.alt_route_rounded, const Color(0xFFEF4444), (_) => const ChoicesScreen(), SceneTheme.journey),
+      _Place('إتقاني', 'أتقن كل الأسئلة', Icons.psychology_rounded, const Color(0xFF10B981), (_) => const MasteryScreen(), SceneTheme.journey),
+    ]),
+    ('ألعب', [
+      _Place('ساحة الألعاب', 'نلعب ونتعلم', Icons.extension_rounded, RC.plum, (_) => const GamesHubScreen(), SceneTheme.play),
+      _Place('برج الألغاز', 'ألغاز لا تنتهي', Icons.extension_rounded, const Color(0xFF8B5CF6), (_) => const TowerScreen(), SceneTheme.play),
+      _Place('المسابقات', 'أجب واجمع النجوم', Icons.emoji_events_rounded, RC.goldDark, (_) => const QuizHubScreen(), SceneTheme.quiz),
+      _Place('سلم المعرفة', '١٠ درجات ونجوم أكثر', Icons.stairs_rounded, const Color(0xFF14B8A6), (_) => const LadderScreen(), SceneTheme.quiz),
+      _Place('ميدان الحساب', 'تحدي الدقيقة وجدول الضرب', Icons.calculate_rounded, const Color(0xFFEF4444), (_) => const SpeedHubScreen(), SceneTheme.school),
+      _Place('ألبوم المعرفة', '٤٠ بطاقة تجمعها', Icons.collections_bookmark_rounded, const Color(0xFF6366F1), (_) => const AlbumScreen(), SceneTheme.stories),
+    ]),
+    ('أنافس', [
+      _Place('سباق اليوم أونلاين', 'تسابق مع أبناء فئتك من كل مكان', Icons.public_rounded, const Color(0xFFEF4444), (_) => const DailyRaceScreen(), SceneTheme.quiz),
+      _Place('ميدان المنافسة', 'نافس واصعد', Icons.leaderboard_rounded, RC.green, (_) => const CompetitionScreen(), SceneTheme.quiz),
+      _Place('بطولة الجمعة', 'كل جمعة جوائز كبيرة', Icons.emoji_events_rounded, const Color(0xFFFFC23F), (_) => const FridayScreen(), SceneTheme.quiz),
+      _Place('دوري العائلة', 'بطولة البيت الشهرية', Icons.emoji_events_rounded, const Color(0xFFFF5D8F), (_) => const FamilyLeagueScreen(), SceneTheme.quiz),
+      _Place('مجلس العائلة', 'مسابقة مع أهلي', Icons.chair_rounded, RC.rose, (_) => const FamilyQuizScreen(), SceneTheme.stories),
+    ]),
+    ('عالمي', [
+      _Place('حديقتي', 'نخلتي وعادات الخير', Icons.park_rounded, RC.garden, (_) => const GardenScreen(), SceneTheme.garden),
+      _Place('مدينتي', 'ابن مدينتك بنجومك', Icons.location_city_rounded, const Color(0xFF10B981), (_) => const CityScreen(), SceneTheme.garden),
+      _Place('أوسمتي', 'برونزي وفضي وذهبي وماسي', Icons.military_tech_rounded, const Color(0xFFFFC23F), (_) => const BadgesScreen(), SceneTheme.quiz),
+      _Place('كنز النجوم', 'مكافآت يومية وتحديات الأسبوع', Icons.diamond_rounded, const Color(0xFF8B5CF6), (_) => const TreasureScreen(), SceneTheme.play),
+      _Place('متجر فانوسي', 'ألوان وألقاب بنجومك', Icons.storefront_rounded, const Color(0xFFF59E0B), (_) => const ShopScreen(), SceneTheme.play),
+    ]),
   ];
+
+  /// شكل زر كل قناة في مبدل القنوات.
+  static const _wingLooks = <(IconData, Color)>[
+    (Icons.mosque_rounded, Color(0xFF10B981)),
+    (Icons.lightbulb_rounded, Color(0xFF0EA5E9)),
+    (Icons.sports_esports_rounded, Color(0xFF8B5CF6)),
+    (Icons.emoji_events_rounded, Color(0xFFEF4444)),
+    (Icons.home_rounded, Color(0xFFF59E0B)),
+  ];
+
+  /// القنوات بعد استبعاد المقفل وأقسام الصغار عند الكبار.
+  static List<(String, IconData, Color, List<_Place>)> _channelsFor(AppState st) {
+    final grown = st.current?.grown ?? false;
+    return [
+      for (var i = 0; i < _wings.length; i++)
+        (
+          _wings[i].$1,
+          _wingLooks[i].$1,
+          _wingLooks[i].$2,
+          [for (final p in _wings[i].$2) if (!st.lockedPlaces.contains(p.title) && !(grown && _kidOnly.contains(p.title))) p],
+        ),
+    ].where((w) => w.$4.isNotEmpty).toList();
+  }
 
 
   Future<void> _open(BuildContext context, _Place p) async {
@@ -166,9 +193,13 @@ class HomeMapScreen extends StatelessWidget {
         child: CustomScrollView(slivers: [
           SliverToBoxAdapter(child: _TopBar(child: c)),
           SliverToBoxAdapter(child: _ArchHeader(child: c)),
+          const SliverToBoxAdapter(child: _Heading('اليوم', Icons.wb_sunny_rounded, Color(0xFFFFC23F))),
           SliverToBoxAdapter(child: _TodayWindow(child: c, onOpen: (p) => _open(context, p), places: allPlaces)),
+          const SliverToBoxAdapter(child: _MissionsCard()),
+          if (st.hifzDue().isNotEmpty) SliverToBoxAdapter(child: _ReviewBanner(count: st.hifzDue().length)),
+          const SliverToBoxAdapter(child: _Heading('طريقي', Icons.route_rounded, Color(0xFF22D3EE))),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
             sliver: SliverToBoxAdapter(child: _HeroTile(place: _journeys, onTap: () => _open(context, _journeys))),
           ),
           if (c.grown && !st.lockedPlaces.contains(_grow.title))
@@ -177,47 +208,33 @@ class HomeMapScreen extends StatelessWidget {
               sliver: SliverToBoxAdapter(child: _HeroTile(place: _grow, onTap: () => _open(context, _grow))),
             ),
           if (c.grown && !st.lockedPlaces.contains(_grow.title)) const SliverToBoxAdapter(child: _QuickTools()),
-          if (c.onlineEnabled && c.circleCode.isNotEmpty) SliverToBoxAdapter(child: _CircleChip(child: c)),
-          const SliverToBoxAdapter(child: _MissionsCard()),
-          if (st.hifzDue().isNotEmpty) SliverToBoxAdapter(child: _ReviewBanner(count: st.hifzDue().length)),
           SliverToBoxAdapter(child: _HomeWidgets(child: c)),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 6),
-            sliver: SliverToBoxAdapter(
-              child: SizedBox(
+          if (c.onlineEnabled && c.circleCode.isNotEmpty) SliverToBoxAdapter(child: _CircleChip(child: c)),
+          const SliverToBoxAdapter(child: _Heading('القنوات', Icons.live_tv_rounded, Color(0xFFFF5DB1))),
+          SliverToBoxAdapter(
+            child: _Channels(
+              channels: _channelsFor(st),
+              frames: equippedFrames(st),
+              onOpen: (p) => _open(context, p),
+              planets: SizedBox(
                 height: 200 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.3),
-                child: PopIn(
-                  child: _TvCard(
-                    title: 'كواكب المعرفة',
-                    hint: 'أبجد وتاريخ ومغامرات ورياضة وزمردة',
-                    icon: Icons.public_rounded,
-                    screen: const Color(0xFF2B1B7A),
-                    frame: const Color(0xFFFFC23F),
-                    wide: true,
-                    art: const _MiniPlanetsArt(),
-                    onTap: () async {
-                      Voice.instance.say('كواكب المعرفة');
-                      await Navigator.of(context).push(WarpRoute<void>(builder: (_) => const PlanetsScreen(), title: 'كواكب المعرفة', color: const Color(0xFF6D4AFF), icon: Icons.public_rounded));
-                    },
-                  ),
+                child: _TvCard(
+                  title: 'كواكب المعرفة',
+                  hint: 'أبجد وتاريخ ومغامرات ورياضة وزمردة',
+                  icon: Icons.public_rounded,
+                  screen: const Color(0xFF2B1B7A),
+                  frame: const Color(0xFFFFC23F),
+                  wide: true,
+                  art: const _MiniPlanetsArt(),
+                  onTap: () async {
+                    Voice.instance.say('كواكب المعرفة');
+                    await Navigator.of(context).push(WarpRoute<void>(builder: (_) => const PlanetsScreen(), title: 'كواكب المعرفة', color: const Color(0xFF6D4AFF), icon: Icons.public_rounded));
+                  },
                 ),
               ),
             ),
           ),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(0, 18, 0, 8),
-            sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                childCount: (allPlaces.length + 1) ~/ 2,
-                (context, r) => _ShelfRow(
-                  row: r,
-                  places: allPlaces.skip(r * 2).take(2).toList(),
-                  frames: [equippedFrames(st)[(r * 2) % 6], equippedFrames(st)[(r * 2 + 1) % 6]],
-                  onOpen: (p) => _open(context, p),
-                ),
-              ),
-            ),
-          ),
+          const SliverToBoxAdapter(child: _Heading('فائدة اليوم', Icons.auto_awesome_rounded, Color(0xFF9DFF8A))),
           const SliverToBoxAdapter(child: _HadithCard()),
           const SliverToBoxAdapter(child: _FactCard()),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
@@ -1423,5 +1440,113 @@ class _QuickTools extends StatelessWidget {
           ),
       ]),
     );
+  }
+}
+
+/// عنوان قسم في الواجهة: أيقونة في قرص ملون ثم الاسم وخط يمتد، ليتضح ترتيب الصفحة.
+class _Heading extends StatelessWidget {
+  final String text;
+  final IconData icon;
+  final Color color;
+  const _Heading(this.text, this.icon, this.color);
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 22, 16, 10),
+        child: Semantics(
+          header: true,
+          child: Row(children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle, border: Border.all(color: _outline, width: 3)),
+              child: Icon(icon, size: 19, color: _outline),
+            ),
+            const SizedBox(width: 8),
+            Text(text, style: RT.display(22, color: Colors.white)),
+            const SizedBox(width: 10),
+            Expanded(child: Container(height: 4, decoration: BoxDecoration(color: color.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(2)))),
+          ]),
+        ),
+      );
+}
+
+/// مبدل القنوات: أزرار مثل أزرار الريموت، وكل قناة تعرض تلفزيوناتها فقط بدل قائمة طويلة.
+class _Channels extends StatefulWidget {
+  final List<(String, IconData, Color, List<_Place>)> channels;
+  final List<Color> frames;
+  final void Function(_Place) onOpen;
+  final Widget planets;
+  const _Channels({required this.channels, required this.frames, required this.onOpen, required this.planets});
+
+  /// القناة المختارة تبقى عند الرجوع للواجهة.
+  static int selected = 0;
+
+  @override
+  State<_Channels> createState() => _ChannelsState();
+}
+
+class _ChannelsState extends State<_Channels> {
+  @override
+  Widget build(BuildContext context) {
+    final chs = widget.channels;
+    if (chs.isEmpty) return const SizedBox();
+    final sel = _Channels.selected.clamp(0, chs.length - 1);
+    final ch = chs[sel];
+    final places = ch.$4;
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: Row(children: [
+          for (var i = 0; i < chs.length; i++)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: Semantics(
+                  selected: i == sel,
+                  child: Chunky(
+                    color: i == sel ? chs[i].$3 : const Color(0xFF2A2A5C),
+                    radius: 18,
+                    depth: i == sel ? 2 : 5,
+                    semanticLabel: 'قناة ${chs[i].$1}',
+                    border: Border.all(color: i == sel ? Colors.white : _outline, width: 2.5),
+                    onTap: () {
+                      Voice.instance.say(chs[i].$1);
+                      setState(() => _Channels.selected = i);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(chs[i].$2, color: i == sel ? Colors.white : chs[i].$3, size: 24),
+                        const SizedBox(height: 2),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(chs[i].$1, maxLines: 1, style: RT.display(14, color: Colors.white)),
+                        ),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ]),
+      ),
+      const SizedBox(height: 18),
+      AnimatedSwitcher(
+        duration: const Duration(milliseconds: 260),
+        switchInCurve: Curves.easeOutBack,
+        transitionBuilder: (child, a) => FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(a), child: child)),
+        child: Column(key: ValueKey(ch.$1), children: [
+          for (var r = 0; r < (places.length + 1) ~/ 2; r++)
+            _ShelfRow(
+              row: r,
+              places: places.skip(r * 2).take(2).toList(),
+              frames: [widget.frames[(r * 2) % 6], widget.frames[(r * 2 + 1) % 6]],
+              onOpen: widget.onOpen,
+            ),
+          if (ch.$1 == 'أتعلم') Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: widget.planets),
+        ]),
+      ),
+    ]);
   }
 }
