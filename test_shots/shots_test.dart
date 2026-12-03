@@ -51,6 +51,7 @@ import 'package:rawdah/features/quizzes/presentation/quizzes_screen.dart';
 import 'package:rawdah/features/school/presentation/school_screen.dart';
 import 'package:rawdah/features/stories/presentation/stories_screen.dart';
 import 'package:rawdah/core/services/voice.dart';
+import 'package:rawdah/features/home/presentation/home_light.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 
@@ -158,6 +159,11 @@ void main() {
   testWidgets('03 الرئيسية', (t) async {
     final st = await _state();
     await _shot(t, '03_home', st, const HomeMapScreen(), height: 1900);
+  });
+
+  testWidgets('03b واجهة النور', (t) async {
+    final st = await _state();
+    await _shot(t, '03b_home_light', st, const LightHome(), height: 1000);
   });
 
   testWidgets('04 مسابقة', (t) async {

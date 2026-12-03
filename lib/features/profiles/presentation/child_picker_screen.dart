@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:rawdah/features/home/presentation/home_light.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:rawdah/core/services/voice.dart';
@@ -67,7 +68,7 @@ class ChildPickerScreen extends StatelessWidget {
                     onTap: () {
                       st.enterChild(c.id);
                       Voice.instance.say('أهلًا ${c.name}');
-                      Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HomeMapScreen()));
+                      Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HomeEntry()));
                     },
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(28),

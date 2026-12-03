@@ -316,6 +316,9 @@ class AppState extends ChangeNotifier {
   bool loaded = false;
   bool consentGiven = false;
   bool voiceOn = true;
+
+  /// شكل الواجهة الرئيسية: 0 فضاء الأطفال، 1 واجهة النور.
+  int homeStyle = 0;
   List<ChildProfile> children = [];
   String? currentChildId;
 
@@ -439,6 +442,7 @@ class AppState extends ChangeNotifier {
         final j = jsonDecode(raw) as Map<String, dynamic>;
         consentGiven = (j['consentGiven'] as bool?) ?? false;
         voiceOn = (j['voiceOn'] as bool?) ?? true;
+        homeStyle = (j['homeStyle'] as num?)?.toInt() ?? 0;
         ownedCircles = ((j['ownedCircles'] as List?) ?? const []).map((e) => e.toString()).toList();
         lockedPlaces = ((j['lockedPlaces'] as List?) ?? const []).map((e) => e.toString()).toSet();
         highContrast = (j['highContrast'] as bool?) ?? false;
@@ -507,6 +511,7 @@ class AppState extends ChangeNotifier {
       jsonEncode({
         if (!secured) 'consentGiven': consentGiven,
         'voiceOn': voiceOn,
+        'homeStyle': homeStyle,
         'ownedCircles': ownedCircles,
         'lockedPlaces': lockedPlaces.toList(),
         'highContrast': highContrast,
@@ -564,6 +569,11 @@ class AppState extends ChangeNotifier {
 
   void giveConsent() {
     consentGiven = true;
+    _changed();
+  }
+
+  void setHomeStyle(int v) {
+    homeStyle = v;
     _changed();
   }
 

@@ -185,6 +185,24 @@ class HomeMapScreen extends StatelessWidget {
 
   static final _channelsKey = GlobalKey();
 
+  /// القنوات بصيغة عامة للواجهات الأخرى: (الاسم، الأيقونة، اللون، [(العنوان، الوصف، الأيقونة، اللون)]).
+  static List<(String, IconData, Color, List<(String, String, IconData, Color)>)> channelsOf(AppState st) => [
+        for (final c in _channelsFor(st)) (c.$1, c.$2, c.$3, [for (final p in c.$4) (p.title, p.hint, p.icon, p.color)]),
+      ];
+
+  /// آخر الأقسام المفتوحة بصيغة عامة.
+  static List<(String, String, IconData, Color)> recentOf(AppState st) =>
+      [for (final p in _recent(st, _allPlacesFor(st))) (p.title, p.hint, p.icon, p.color)];
+
+  static bool isOpen(AppState st, String title) => !st.lockedPlaces.contains(title);
+
+  /// يفتح قسما باسمه من أي واجهة.
+  static Future<void> openByTitle(BuildContext context, String title) async {
+    for (final p in [..._everyPlace, _journeys, _grow]) {
+      if (p.title == title) return const HomeMapScreen()._open(context, p);
+    }
+  }
+
   Future<void> _open(BuildContext context, _Place p) async {
     Voice.instance.say(p.title);
     _remember(AppScope.read(context), p);
@@ -278,6 +296,7 @@ class HomeMapScreen extends StatelessWidget {
             for (final t in const ['كنز النجوم', 'متجر فانوسي', 'أوسمتي'])
               for (final p in allPlaces.where((e) => e.title == t))
                 (p.icon, const {'كنز النجوم': 'مهامي', 'متجر فانوسي': 'المتجر', 'أوسمتي': 'أوسمتي'}[t]!, p.color, () => _open(context, p)),
+            (Icons.wb_sunny_rounded, 'واجهة النور', const Color(0xFF0F6B4F), () => st.setHomeStyle(1)),
           ],
         ),
       ),

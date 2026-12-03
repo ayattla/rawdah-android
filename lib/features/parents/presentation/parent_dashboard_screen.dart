@@ -56,6 +56,23 @@ class ParentDashboard extends StatelessWidget {
         const _ProtectionPanel(),
         const _LocksPanel(),
         const _AboutPanel(),
+        _Panel(title: 'شكل الواجهة الرئيسية', children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              SegmentedButton<int>(
+                segments: const [
+                  ButtonSegment(value: 0, icon: Icon(Icons.rocket_launch_rounded), label: Text('فضاء الأطفال')),
+                  ButtonSegment(value: 1, icon: Icon(Icons.wb_sunny_rounded), label: Text('واجهة النور')),
+                ],
+                selected: {st.homeStyle},
+                onSelectionChanged: (v) => st.setHomeStyle(v.first),
+              ),
+              const SizedBox(height: 6),
+              const Text('فضاء الأطفال: عالم كرتوني ليلي بتلفزيونات ملونة. واجهة النور: تصميم فاتح هادئ بشريط تنقل سفلي.'),
+            ]),
+          ),
+        ]),
         _Panel(title: 'عام', children: [
           SwitchListTile(
             value: st.voiceOn,
