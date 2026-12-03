@@ -1638,7 +1638,9 @@ class _Dock extends StatelessWidget {
   const _Dock({required this.items});
 
   @override
-  Widget build(BuildContext context) => SafeArea(
+  Widget build(BuildContext context) => Material(
+        type: MaterialType.transparency,
+        child: SafeArea(
         top: false,
         child: Container(
           margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
@@ -1678,6 +1680,7 @@ class _Dock extends StatelessWidget {
                 ),
               ),
           ]),
+        ),
         ),
       );
 }
