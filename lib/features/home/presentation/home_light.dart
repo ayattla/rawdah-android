@@ -25,13 +25,14 @@ TextStyle _t(double size, {Color color = _ink, FontWeight weight = FontWeight.w8
 
 /// واجهة النور: تصميم فاتح بهوية فانوسي، أربع صفحات وشريط تنقل سفلي.
 class LightHome extends StatefulWidget {
-  const LightHome({super.key});
+  final int initialTab;
+  const LightHome({super.key, this.initialTab = 0});
   @override
   State<LightHome> createState() => _LightHomeState();
 }
 
 class _LightHomeState extends State<LightHome> {
-  int _tab = 0;
+  late int _tab = widget.initialTab;
 
   @override
   Widget build(BuildContext context) {
@@ -235,6 +236,8 @@ class _HomeTab extends StatelessWidget {
           ]),
         ),
       ],
+      const _Title('مهام اليوم'),
+      const _Missions(),
       if (HomeMapScreen.isOpen(st, 'رحلاتي')) ...[
         const SizedBox(height: 12),
         _Card(
@@ -509,5 +512,59 @@ class _ProfileTab extends StatelessWidget {
         label: const Text('تبديل الشخص'),
       ),
     ]);
+  }
+}
+
+/// مهام اليوم الثلاث بحلقات تقدم، وجائزة 10 نجوم عند الإتمام.
+class _Missions extends StatelessWidget {
+  const _Missions();
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final c = st.current!;
+    c.rollDay();
+    final claimed = c.completed.contains('missions_${todayKey()}');
+    final items = [
+      (Icons.check_rounded, '5 إجابات', (c.correctToday / 5).clamp(0.0, 1.0).toDouble()),
+      (Icons.menu_book_rounded, 'درس أو قصة', c.learnToday >= 1 ? 1.0 : 0.0),
+      (Icons.extension_rounded, 'لعبة', c.gamesToday >= 1 ? 1.0 : 0.0),
+    ];
+    return _Card(
+      child: Column(children: [
+        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+          for (final it in items)
+            Column(children: [
+              SizedBox(
+                width: 62,
+                height: 62,
+                child: Stack(alignment: Alignment.center, children: [
+                  SizedBox(
+                    width: 62,
+                    height: 62,
+                    child: CircularProgressIndicator(value: it.$3, strokeWidth: 6, backgroundColor: _line, color: Brand.green, strokeCap: StrokeCap.round),
+                  ),
+                  Icon(it.$3 >= 1 ? Icons.check_rounded : it.$1, color: it.$3 >= 1 ? Brand.green : _soft, size: 28),
+                ]),
+              ),
+              const SizedBox(height: 6),
+              Text(it.$2, style: _t(13, weight: FontWeight.w600)),
+            ]),
+        ]),
+        const SizedBox(height: 10),
+        if (claimed)
+          Text('أنجزت مهام اليوم، بارك الله فيك', style: _t(15, color: Brand.green))
+        else if (st.missionsDone)
+          FilledButton.icon(
+            style: FilledButton.styleFrom(backgroundColor: Brand.gold, foregroundColor: _ink),
+            onPressed: () {
+              if (st.claimMissions()) showReward(context, stars: 10, title: 'أتممت مهام اليوم');
+            },
+            icon: const Icon(Icons.star_rounded),
+            label: const Text('استلم 10 نجوم'),
+          )
+        else
+          Text('أكمل الثلاث وخذ 10 نجوم', style: _t(14, color: _soft, weight: FontWeight.w500)),
+      ]),
+    );
   }
 }

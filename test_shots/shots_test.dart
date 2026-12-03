@@ -164,6 +164,9 @@ void main() {
   testWidgets('03b واجهة النور', (t) async {
     final st = await _state();
     await _shot(t, '03b_home_light', st, const LightHome(), height: 1000);
+    await _shot(t, '03c_light_sections', st, const LightHome(initialTab: 1), height: 1000);
+    await _shot(t, '03d_light_grow', st, const LightHome(initialTab: 2), height: 1000);
+    await _shot(t, '03e_light_profile', st, const LightHome(initialTab: 3), height: 1000);
   });
 
   testWidgets('04 مسابقة', (t) async {
