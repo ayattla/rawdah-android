@@ -163,8 +163,31 @@ class HomeMapScreen extends StatelessWidget {
   }
 
 
+  /// آخر ثلاثة أقسام فتحها المستخدم، لشريط «كمل من حيث وقفت».
+  static void _remember(AppState st, _Place p) {
+    final i = _everyPlace.indexWhere((e) => e.title == p.title) + 1;
+    if (i <= 0) return;
+    final old = [for (var k = 0; k < 3; k++) st.counter('recent_$k')]..remove(i);
+    final now = [i, ...old];
+    for (var k = 0; k < 3; k++) {
+      st.setCounter('recent_$k', k < now.length ? now[k] : 0);
+    }
+  }
+
+  static List<_Place> _recent(AppState st, List<_Place> allowed) {
+    final all = _everyPlace;
+    return [
+      for (var k = 0; k < 3; k++)
+        if (st.counter('recent_$k') > 0 && st.counter('recent_$k') <= all.length && allowed.any((a) => a.title == all[st.counter('recent_$k') - 1].title))
+          all[st.counter('recent_$k') - 1],
+    ];
+  }
+
+  static final _channelsKey = GlobalKey();
+
   Future<void> _open(BuildContext context, _Place p) async {
     Voice.instance.say(p.title);
+    _remember(AppScope.read(context), p);
     SceneTheme.active = p.theme;
     // تنوع الفواصل حسب العالم: ستارة للمسابقات، وتشغيل قناة لبقية الأقسام
     final route = p.theme == SceneTheme.quiz ? CurtainRoute<void>(builder: p.builder) : ChannelRoute<void>(builder: p.builder);
@@ -195,6 +218,8 @@ class HomeMapScreen extends StatelessWidget {
           SliverToBoxAdapter(child: _ArchHeader(child: c)),
           const SliverToBoxAdapter(child: _Heading('اليوم', Icons.wb_sunny_rounded, Color(0xFFFFC23F))),
           SliverToBoxAdapter(child: _TodayWindow(child: c, onOpen: (p) => _open(context, p), places: allPlaces)),
+          if (_recent(st, allPlaces).isNotEmpty)
+            SliverToBoxAdapter(child: _RecentStrip(places: _recent(st, allPlaces), onOpen: (p) => _open(context, p))),
           const SliverToBoxAdapter(child: _MissionsCard()),
           if (st.hifzDue().isNotEmpty) SliverToBoxAdapter(child: _ReviewBanner(count: st.hifzDue().length)),
           const SliverToBoxAdapter(child: _Heading('طريقي', Icons.route_rounded, Color(0xFF22D3EE))),
@@ -210,7 +235,7 @@ class HomeMapScreen extends StatelessWidget {
           if (c.grown && !st.lockedPlaces.contains(_grow.title)) const SliverToBoxAdapter(child: _QuickTools()),
           SliverToBoxAdapter(child: _HomeWidgets(child: c)),
           if (c.onlineEnabled && c.circleCode.isNotEmpty) SliverToBoxAdapter(child: _CircleChip(child: c)),
-          const SliverToBoxAdapter(child: _Heading('القنوات', Icons.live_tv_rounded, Color(0xFFFF5DB1))),
+          SliverToBoxAdapter(key: _channelsKey, child: const _Heading('القنوات', Icons.live_tv_rounded, Color(0xFFFF5DB1))),
           SliverToBoxAdapter(
             child: _Channels(
               channels: _channelsFor(st),
@@ -237,8 +262,24 @@ class HomeMapScreen extends StatelessWidget {
           const SliverToBoxAdapter(child: _Heading('فائدة اليوم', Icons.auto_awesome_rounded, Color(0xFF9DFF8A))),
           const SliverToBoxAdapter(child: _HadithCard()),
           const SliverToBoxAdapter(child: _FactCard()),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          const SliverToBoxAdapter(child: SizedBox(height: 112)),
         ]),
+      ),
+      Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        child: _Dock(
+          items: [
+            (Icons.live_tv_rounded, 'القنوات', const Color(0xFFFF5DB1), () {
+              final cx = _channelsKey.currentContext;
+              if (cx != null) Scrollable.ensureVisible(cx, duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic);
+            }),
+            for (final t in const ['كنز النجوم', 'متجر فانوسي', 'أوسمتي'])
+              for (final p in allPlaces.where((e) => e.title == t))
+                (p.icon, const {'كنز النجوم': 'مهامي', 'متجر فانوسي': 'المتجر', 'أوسمتي': 'أوسمتي'}[t]!, p.color, () => _open(context, p)),
+          ],
+        ),
       ),
       if (!_ChannelIdent.shown && !LiveScene.inTest && !A11y.reduceMotionOf(context)) const Positioned.fill(child: _ChannelIdent()),
       ]),
@@ -1549,4 +1590,94 @@ class _ChannelsState extends State<_Channels> {
       ),
     ]);
   }
+}
+
+/// كمل من حيث وقفت: آخر الأقسام التي فتحتها.
+class _RecentStrip extends StatelessWidget {
+  final List<_Place> places;
+  final void Function(_Place) onOpen;
+  const _RecentStrip({required this.places, required this.onOpen});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('كمل من حيث وقفت', style: RT.display(16, color: const Color(0xFFFFE48A))),
+          const SizedBox(height: 8),
+          Row(children: [
+            for (var i = 0; i < places.length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: Chunky(
+                  color: places[i].color,
+                  radius: 18,
+                  depth: 5,
+                  border: Border.all(color: _outline, width: 2.5),
+                  semanticLabel: places[i].title,
+                  onTap: () => onOpen(places[i]),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(places[i].icon, color: Colors.white, size: 26),
+                      const SizedBox(height: 2),
+                      FittedBox(fit: BoxFit.scaleDown, child: Text(places[i].title, maxLines: 1, style: RT.display(14, color: Colors.white))),
+                    ]),
+                  ),
+                ),
+              ),
+            ],
+            for (var i = places.length; i < 3; i++) const Expanded(child: SizedBox()),
+          ]),
+        ]),
+      );
+}
+
+/// الشريط السفلي الثابت: تنقل سريع بأيقونات ظاهرة دائما.
+class _Dock extends StatelessWidget {
+  final List<(IconData, String, Color, VoidCallback)> items;
+  const _Dock({required this.items});
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+        top: false,
+        child: Container(
+          margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+          decoration: BoxDecoration(
+            color: const Color(0xFF1B1447),
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(color: _outline, width: 3),
+            boxShadow: const [BoxShadow(color: Color(0x66000000), offset: Offset(0, 6), blurRadius: 0)],
+          ),
+          child: Row(children: [
+            for (final it in items)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  label: it.$2,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: () {
+                      Haptics.tap();
+                      it.$4();
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(color: it.$3, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 2)),
+                          child: Icon(it.$1, color: Colors.white, size: 22),
+                        ),
+                        const SizedBox(height: 2),
+                        ExcludeSemantics(child: Text(it.$2, maxLines: 1, style: RT.display(13, color: Colors.white))),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+          ]),
+        ),
+      );
 }
