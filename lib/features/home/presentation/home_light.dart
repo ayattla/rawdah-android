@@ -88,9 +88,10 @@ void _push(BuildContext context, Widget w) => Navigator.of(context).push(Materia
 class _Card extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
   final Color color;
   final EdgeInsetsGeometry padding;
-  const _Card({required this.child, this.onTap, this.color = Colors.white, this.padding = const EdgeInsets.all(14)});
+  const _Card({required this.child, this.onTap, this.onLongPress, this.color = Colors.white, this.padding = const EdgeInsets.all(14)});
   @override
   Widget build(BuildContext context) => Material(
         color: color,
@@ -98,6 +99,7 @@ class _Card extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(22),
           onTap: onTap,
+          onLongPress: onLongPress,
           child: Container(
             padding: padding,
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(22), border: Border.all(color: color == Colors.white ? _line : Colors.transparent, width: 1.5)),
@@ -125,16 +127,39 @@ class _PlaceCard extends StatelessWidget {
   final (String, String, IconData, Color) p;
   const _PlaceCard(this.p);
   @override
-  Widget build(BuildContext context) => _Card(
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final fav = isFav(st, p.$1);
+    return _Card(
         onTap: () => _go(context, p.$1),
+        onLongPress: () {
+          Haptics.tap();
+          st.setCounter('fav_${p.$1}', fav ? 0 : DateTime.now().millisecondsSinceEpoch ~/ 1000);
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(fav ? 'شلناه من المفضلة' : 'أضفناه للمفضلة'), duration: const Duration(seconds: 1)));
+        },
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          _IconDisc(p.$3, p.$4),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _IconDisc(p.$3, p.$4),
+            const Spacer(),
+            if (fav) const Icon(Icons.favorite_rounded, color: Color(0xFFE11D48), size: 20),
+          ]),
           const SizedBox(height: 10),
           Text(p.$1, maxLines: 1, overflow: TextOverflow.ellipsis, style: _t(17)),
           const SizedBox(height: 2),
           Text(p.$2, maxLines: 2, overflow: TextOverflow.ellipsis, style: _t(13, color: _soft, weight: FontWeight.w500)),
         ]),
       );
+  }
+
+  static bool isFav(AppState st, String title) => st.counter('fav_$title') > 0;
+}
+
+/// المفضلة: الأقسام المثبتة بضغطة مطولة، الأحدث أولا.
+List<(String, String, IconData, Color)> _favorites(AppState st) {
+  final all = [for (final ch in HomeMapScreen.channelsOf(st)) ...ch.$4];
+  final f = [for (final p in all) if (_PlaceCard.isFav(st, p.$1)) p];
+  f.sort((a, b) => st.counter('fav_${b.$1}').compareTo(st.counter('fav_${a.$1}')));
+  return f;
 }
 
 class _Grid extends StatelessWidget {
@@ -255,6 +280,10 @@ class _HomeTab extends StatelessWidget {
           ]),
         ),
       ],
+      if (_favorites(st).isNotEmpty) ...[
+        const _Title('مفضلتي'),
+        _Grid(_favorites(st).take(4).toList()),
+      ],
       if (recent.isNotEmpty) ...[
         const _Title('كمل من حيث وقفت'),
         _Grid(recent.take(2).toList()),
@@ -324,6 +353,8 @@ class _SectionsTab extends StatefulWidget {
 }
 
 class _SectionsTabState extends State<_SectionsTab> {
+  String _q = '';
+
   @override
   Widget build(BuildContext context) {
     final st = AppScope.of(context);
@@ -332,6 +363,35 @@ class _SectionsTabState extends State<_SectionsTab> {
     final sel = _SectionsTab.selected.clamp(0, chs.length - 1);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Padding(padding: const EdgeInsets.fromLTRB(18, 14, 18, 8), child: Text('الأقسام', style: _t(26))),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        child: TextField(
+          onChanged: (v) => setState(() => _q = v.trim()),
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: 'ابحث عن قسم: قرآن، ألغاز، علوم...',
+            prefixIcon: const Icon(Icons.search_rounded),
+            filled: true,
+            fillColor: Colors.white,
+            contentPadding: const EdgeInsets.symmetric(vertical: 12),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: const BorderSide(color: _line)),
+            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: const BorderSide(color: _line)),
+          ),
+        ),
+      ),
+      if (_q.isNotEmpty)
+        Expanded(
+          child: Builder(builder: (context) {
+            final hits = [
+              for (final ch in chs)
+                for (final p in ch.$4)
+                  if (p.$1.contains(_q) || p.$2.contains(_q) || ch.$1.contains(_q)) p,
+            ];
+            if (hits.isEmpty) return Center(child: Text('ما لقينا قسم بهذا الاسم', style: _t(16, color: _soft)));
+            return ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [_Grid(hits)]);
+          }),
+        )
+      else ...[
       SizedBox(
         height: 46,
         child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 14), children: [
@@ -354,6 +414,10 @@ class _SectionsTabState extends State<_SectionsTab> {
       Expanded(
         child: ListView(padding: const EdgeInsets.fromLTRB(16, 14, 16, 24), children: [
           _Grid(chs[sel].$4),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text('اضغط مطولا على أي قسم لتضيفه للمفضلة', textAlign: TextAlign.center, style: _t(12, color: _soft, weight: FontWeight.w500)),
+          ),
           if (chs[sel].$1 == 'أتعلم')
             _Card(
               onTap: () => _go(context, 'منصة الإنجاز'),
@@ -366,6 +430,7 @@ class _SectionsTabState extends State<_SectionsTab> {
             ),
         ]),
       ),
+      ],
     ]);
   }
 }
