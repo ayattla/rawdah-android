@@ -558,6 +558,7 @@ class _ProfileTab extends StatelessWidget {
       if (HomeMapScreen.isOpen(st, 'أوسمتي')) row(Icons.military_tech_rounded, const Color(0xFFF59E0B), 'أوسمتي', 'برونزي وفضي وذهبي وماسي', () => _go(context, 'أوسمتي')),
       if (HomeMapScreen.isOpen(st, 'متجر فانوسي')) row(Icons.storefront_rounded, const Color(0xFFEA580C), 'المتجر', 'ألوان وألقاب بنجومك', () => _go(context, 'متجر فانوسي')),
       if (HomeMapScreen.isOpen(st, 'كنز النجوم')) row(Icons.diamond_rounded, const Color(0xFF8B5CF6), 'مهامي ومكافآتي', 'مكافآت يومية وتحديات الأسبوع', () => _go(context, 'كنز النجوم')),
+      if (HomeMapScreen.isOpen(st, 'تقدمي')) row(Icons.insights_rounded, const Color(0xFF22C55E), 'تقدمي', 'نسبة إنجازك في كل مجال', () => _go(context, 'تقدمي')),
       row(Icons.workspace_premium_rounded, const Color(0xFF0EA5E9), 'بطاقة إنجازي', 'صورة تشاركها مع أهلك', () => _push(context, const AchievementCardScreen())),
       const _Title('شكل الواجهة'),
       _Card(
