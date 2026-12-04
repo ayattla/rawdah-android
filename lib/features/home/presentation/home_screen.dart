@@ -239,12 +239,15 @@ class HomeMapScreen extends StatelessWidget {
           SliverToBoxAdapter(child: _TopBar(child: c)),
           SliverToBoxAdapter(child: _ArchHeader(child: c)),
           const SliverToBoxAdapter(child: _Heading('اليوم', Icons.wb_sunny_rounded, Color(0xFFFFC23F))),
-          SliverToBoxAdapter(child: _TodayWindow(child: c, onOpen: (p) => _open(context, p), places: allPlaces)),
           if (_recent(st, allPlaces).isNotEmpty)
             SliverToBoxAdapter(child: _RecentStrip(places: _recent(st, allPlaces), onOpen: (p) => _open(context, p))),
-          const SliverToBoxAdapter(child: _MissionsCard()),
-          if (!st.lockedPlaces.contains('تحدي العائلة'))
-            const SliverPadding(padding: EdgeInsets.fromLTRB(16, 0, 16, 6), sliver: SliverToBoxAdapter(child: FamilyDayCard())),
+          SliverToBoxAdapter(
+            child: _TodayDeck(pages: [
+              const _MissionsCard(),
+              if (!st.lockedPlaces.contains('تحدي العائلة')) const Padding(padding: EdgeInsets.fromLTRB(16, 14, 16, 12), child: FamilyDayCard()),
+              _TodayWindow(child: c, onOpen: (p) => _open(context, p), places: allPlaces),
+            ]),
+          ),
           if (st.hifzDue().isNotEmpty) SliverToBoxAdapter(child: _ReviewBanner(count: st.hifzDue().length)),
           const SliverToBoxAdapter(child: _Heading('طريقي', Icons.route_rounded, Color(0xFF22D3EE))),
           SliverPadding(
@@ -1708,4 +1711,54 @@ class _Dock extends StatelessWidget {
         ),
         ),
       );
+}
+
+/// بطاقات اليوم تتقلب يمين ويسار بدل تكديسها، مع نقاط تبين مكانك.
+class _TodayDeck extends StatefulWidget {
+  final List<Widget> pages;
+  const _TodayDeck({required this.pages});
+  @override
+  State<_TodayDeck> createState() => _TodayDeckState();
+}
+
+class _TodayDeckState extends State<_TodayDeck> {
+  final _ctl = PageController(viewportFraction: 0.97);
+  int _i = 0;
+
+  @override
+  void dispose() {
+    _ctl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4);
+    return Column(children: [
+      SizedBox(
+        height: 268 * scale,
+        child: PageView(
+          controller: _ctl,
+          onPageChanged: (i) {
+            Haptics.tap();
+            setState(() => _i = i);
+          },
+          children: [for (final p in widget.pages) Align(alignment: Alignment.center, child: SingleChildScrollView(physics: const NeverScrollableScrollPhysics(), child: p))],
+        ),
+      ),
+      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        for (var k = 0; k < widget.pages.length; k++)
+          GestureDetector(
+            onTap: () => _ctl.animateToPage(k, duration: const Duration(milliseconds: 350), curve: Curves.easeOutCubic),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              width: k == _i ? 26 : 10,
+              height: 10,
+              decoration: BoxDecoration(color: k == _i ? const Color(0xFFFFC23F) : Colors.white24, borderRadius: BorderRadius.circular(5)),
+            ),
+          ),
+      ]),
+    ]);
+  }
 }
