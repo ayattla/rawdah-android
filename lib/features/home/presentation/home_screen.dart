@@ -37,6 +37,8 @@ import 'package:rawdah/features/race/daily_race.dart';
 import 'package:rawdah/features/encyclopedia/encyclopedia.dart';
 import 'package:rawdah/features/account/cloud_account.dart';
 import 'package:rawdah/features/family/family_league.dart';
+import 'package:rawdah/features/family_day/family_day.dart';
+import 'package:rawdah/features/words/words.dart';
 import 'package:rawdah/features/health/health_screen.dart';
 import 'package:rawdah/features/choices/choices_screen.dart';
 import 'package:rawdah/features/ladder/ladder.dart';
@@ -100,6 +102,7 @@ class HomeMapScreen extends StatelessWidget {
     ('الإيمان', [
       _Place('المدرسة', 'قرآن وأذكار ودروس', Icons.school_rounded, RC.sea, (_) => const SchoolScreen(), SceneTheme.school),
       _Place('ركن المسلم', 'السيرة والأذكار ورتب', Icons.mosque_rounded, const Color(0xFF1F5E4A), (_) => const IslamicHubScreen(), SceneTheme.islamic),
+      _Place('كنوز الكلمات', 'معاني كلمات قصار السور', Icons.diamond_rounded, const Color(0xFF0D9488), (_) => const WordsScreen(), SceneTheme.quran),
       _Place('بيت القصص', 'قصص نتعلم منها', Icons.auto_stories_rounded, RC.coral, (_) => const StoriesScreen(), SceneTheme.stories),
       _Place('موسوعة فانوسي', '72 معلومة دينية وثقافية', Icons.local_library_rounded, const Color(0xFFFF9F1C), (_) => const EncyclopediaScreen(), SceneTheme.stories),
       _Place('رمضان', 'فانوس لكل يوم', Icons.nightlight_round, RC.night, (_) => const RamadanScreen(), SceneTheme.islamic),
@@ -127,6 +130,7 @@ class HomeMapScreen extends StatelessWidget {
       _Place('سباق اليوم أونلاين', 'تسابق مع أبناء فئتك من كل مكان', Icons.public_rounded, const Color(0xFFEF4444), (_) => const DailyRaceScreen(), SceneTheme.quiz),
       _Place('ميدان المنافسة', 'نافس واصعد', Icons.leaderboard_rounded, RC.green, (_) => const CompetitionScreen(), SceneTheme.quiz),
       _Place('بطولة الجمعة', 'كل جمعة جوائز كبيرة', Icons.emoji_events_rounded, const Color(0xFFFFC23F), (_) => const FridayScreen(), SceneTheme.quiz),
+      _Place('تحدي العائلة', 'نشاط يومي تسوونه مع بعض', Icons.cottage_rounded, const Color(0xFFDB2777), (_) => const FamilyDayScreen(), SceneTheme.garden),
       _Place('دوري العائلة', 'بطولة البيت الشهرية', Icons.emoji_events_rounded, const Color(0xFFFF5D8F), (_) => const FamilyLeagueScreen(), SceneTheme.quiz),
       _Place('مجلس العائلة', 'مسابقة مع أهلي', Icons.chair_rounded, RC.rose, (_) => const FamilyQuizScreen(), SceneTheme.stories),
     ]),
@@ -239,6 +243,8 @@ class HomeMapScreen extends StatelessWidget {
           if (_recent(st, allPlaces).isNotEmpty)
             SliverToBoxAdapter(child: _RecentStrip(places: _recent(st, allPlaces), onOpen: (p) => _open(context, p))),
           const SliverToBoxAdapter(child: _MissionsCard()),
+          if (!st.lockedPlaces.contains('تحدي العائلة'))
+            const SliverPadding(padding: EdgeInsets.fromLTRB(16, 0, 16, 6), sliver: SliverToBoxAdapter(child: FamilyDayCard())),
           if (st.hifzDue().isNotEmpty) SliverToBoxAdapter(child: _ReviewBanner(count: st.hifzDue().length)),
           const SliverToBoxAdapter(child: _Heading('طريقي', Icons.route_rounded, Color(0xFF22D3EE))),
           SliverPadding(

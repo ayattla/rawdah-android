@@ -1,0 +1,23 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:rawdah/features/family_day/family_day.dart';
+import 'package:rawdah/features/words/words.dart';
+
+void main() {
+  test('كنوز الكلمات: كل سؤال إجابته الصحيحة هي معنى الكلمة وخياراته مختلفة', () {
+    for (var l = 0; l < kWordLevels.length; l++) {
+      final qs = wordQuiz(l);
+      expect(qs.length, kWordLevels[l].$2.length);
+      for (var i = 0; i < qs.length; i++) {
+        expect(qs[i].options[qs[i].answer], kWordLevels[l].$2[i].$2);
+        expect(qs[i].options.toSet().length, 3);
+      }
+    }
+  });
+
+  test('تحدي العائلة يتغير كل يوم', () {
+    final a = familyActivityOf(DateTime(2026, 12, 4));
+    final b = familyActivityOf(DateTime(2026, 12, 5));
+    expect(a.$1 == b.$1, false);
+  });
+}

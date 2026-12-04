@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/family_day/family_day.dart';
 import 'package:rawdah/features/grow/goals_screen.dart';
 import 'package:rawdah/features/grow/grow_hub.dart';
 import 'package:rawdah/features/grow/reminders_screen.dart';
@@ -263,6 +264,7 @@ class _HomeTab extends StatelessWidget {
       ],
       const _Title('مهام اليوم'),
       const _Missions(),
+      if (HomeMapScreen.isOpen(st, 'تحدي العائلة')) ...[const SizedBox(height: 12), const FamilyDayCard()],
       if (HomeMapScreen.isOpen(st, 'رحلاتي')) ...[
         const SizedBox(height: 12),
         _Card(
