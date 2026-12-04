@@ -39,6 +39,7 @@ import 'package:rawdah/features/account/cloud_account.dart';
 import 'package:rawdah/features/family/family_league.dart';
 import 'package:rawdah/features/adhkar/adhkar.dart';
 import 'package:rawdah/features/atlas/atlas.dart';
+import 'package:rawdah/features/lab/home_lab.dart';
 import 'package:rawdah/features/timeline/timeline_game.dart';
 import 'package:rawdah/features/gratitude/gratitude.dart';
 import 'package:rawdah/features/progress/progress_screen.dart';
@@ -120,6 +121,7 @@ class HomeMapScreen extends StatelessWidget {
       _Place('حلقة اليوم', 'حلقة جديدة كل يوم', Icons.live_tv_rounded, const Color(0xFFFF5D8F), (_) => const EpisodesScreen(), SceneTheme.quiz),
       _Place('عالم العلوم', 'الفضاء والماء وبلادي', Icons.science_rounded, RC.night, (_) => const ScienceHubScreen(), SceneTheme.science),
       _Place('أطلس المعالم', 'الحرمان وبلادي وحضارة المسلمين', Icons.travel_explore_rounded, const Color(0xFF0284C7), (_) => const AtlasScreen(), SceneTheme.learn),
+      _Place('مختبر البيت', 'تجارب علمية آمنة تسويها في البيت', Icons.science_rounded, const Color(0xFF0891B2), (_) => const HomeLabScreen(), SceneTheme.science),
       _Place('ورشة المخترع', 'كهرباء وآلات وأفكار', Icons.construction_rounded, const Color(0xFF0F766E), (_) => const WorkshopScreen(), SceneTheme.workshop),
       _Place('حروفي وأرقامي', 'حروف وكلمات وعد وقراءة', Icons.abc_rounded, const Color(0xFF1F2A44), (_) => const LearnHubScreen(), SceneTheme.learn),
       _Place('المبرمج الصغير', 'أوامر توصل الصاروخ', Icons.code_rounded, const Color(0xFF0EA5E9), (_) => const CodingScreen(), SceneTheme.workshop),
