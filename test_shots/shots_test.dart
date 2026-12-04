@@ -55,6 +55,7 @@ import 'package:rawdah/features/home/presentation/home_light.dart';
 import 'package:rawdah/features/family_day/family_day.dart';
 import 'package:rawdah/features/words/words.dart';
 import 'package:rawdah/features/atlas/atlas.dart';
+import 'package:rawdah/features/adhkar/adhkar.dart';
 import 'package:rawdah/features/progress/progress_screen.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
@@ -173,6 +174,7 @@ void main() {
     await _shot(t, '03i_family_day', st, const FamilyDayScreen());
     await _shot(t, '03j_atlas', st, const AtlasCardsScreen(level: 0));
     await _shot(t, '03k_progress', st, const ProgressScreen());
+    await _shot(t, '03l_adhkar', st, const AdhkarScreen(initial: 0), height: 1100);
   });
 
   testWidgets('03b واجهة النور', (t) async {
