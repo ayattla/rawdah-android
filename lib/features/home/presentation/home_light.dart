@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/adhkar/adhkar.dart';
 import 'package:rawdah/features/family_day/family_day.dart';
+import 'package:rawdah/features/gratitude/gratitude.dart';
 import 'package:rawdah/features/grow/goals_screen.dart';
 import 'package:rawdah/features/grow/grow_hub.dart';
 import 'package:rawdah/features/grow/reminders_screen.dart';
@@ -452,6 +454,8 @@ class _GrowTab extends StatelessWidget {
       ('مؤقت التركيز', 'اليوم ${st.todayCount('focus')} دقيقة', Icons.timer_rounded, const Color(0xFF0EA5E9), const FocusScreen()),
       ('صلاتي', '${PrayerScreen.doneToday(st)} من 5 اليوم', Icons.mosque_rounded, const Color(0xFF0D9488), const PrayerScreen()),
       ('عاداتي', 'علم على ما أنجزته', Icons.checklist_rounded, const Color(0xFF10B981), const HabitsScreen()),
+      ('أذكاري', 'الصباح والمساء والنوم', Icons.wb_twilight_rounded, const Color(0xFFF59E0B), const DailyAdhkarScreen()),
+      ('نعمي اليوم', 'ثلاث نعم تشكر الله عليها', Icons.favorite_rounded, const Color(0xFF16A34A), const GratitudeScreen()),
       ('المسبحة', 'ذكرت اليوم ${st.todayCount('tasbeeh')}', Icons.touch_app_rounded, const Color(0xFF7C3AED), const TasbeehScreen()),
       ('ختمتي', st.counter('kh_days') == 0 ? 'ابدأ خطة ختم' : 'صفحة ${st.counter('kh_page')} من 604', Icons.auto_stories_rounded, const Color(0xFF059669), const KhatmaScreen()),
       ('أهدافي', 'حط هدفك وتابعه', Icons.flag_circle_rounded, const Color(0xFF14B8A6), const GoalsScreen()),

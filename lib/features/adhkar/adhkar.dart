@@ -128,7 +128,7 @@ class _DailyAdhkarScreenState extends State<DailyAdhkarScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                             decoration: BoxDecoration(color: ok ? const Color(0xFF10B981) : g.$3, borderRadius: BorderRadius.circular(14)),
-                            child: Text(ok ? 'تم' : '$v / ${d.$2}', textDirection: TextDirection.ltr, style: RT.display(16, color: Colors.white)),
+                            child: Text(ok ? 'تم' : '$v من ${d.$2}', style: RT.display(16, color: Colors.white)),
                           ),
                         ]),
                       ]),
