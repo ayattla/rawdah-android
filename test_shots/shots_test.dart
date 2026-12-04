@@ -52,6 +52,8 @@ import 'package:rawdah/features/school/presentation/school_screen.dart';
 import 'package:rawdah/features/stories/presentation/stories_screen.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/features/home/presentation/home_light.dart';
+import 'package:rawdah/features/family_day/family_day.dart';
+import 'package:rawdah/features/words/words.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
 
@@ -159,6 +161,14 @@ void main() {
   testWidgets('03 الرئيسية', (t) async {
     final st = await _state();
     await _shot(t, '03_home', st, const HomeMapScreen(), height: 1900);
+  });
+
+  testWidgets('03f كنوز الكلمات وتحدي العائلة', (t) async {
+    final st = await _state();
+    await _shot(t, '03f_words', st, const WordsScreen());
+    await _shot(t, '03g_word_cards', st, const WordCardsScreen(level: 0));
+    await _shot(t, '03h_word_match', st, const WordMatchScreen());
+    await _shot(t, '03i_family_day', st, const FamilyDayScreen());
   });
 
   testWidgets('03b واجهة النور', (t) async {

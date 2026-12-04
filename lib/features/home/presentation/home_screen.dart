@@ -1734,6 +1734,8 @@ class _TodayDeckState extends State<_TodayDeck> {
   @override
   Widget build(BuildContext context) {
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4);
+    // مع الخط الكبير ما تكفي مساحة البطاقة، فنعرضها فوق بعض بدل التقليب
+    if (scale > 1.12) return Column(children: widget.pages);
     return Column(children: [
       SizedBox(
         height: 256 * scale,
