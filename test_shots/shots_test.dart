@@ -174,7 +174,7 @@ void main() {
     await _shot(t, '03i_family_day', st, const FamilyDayScreen());
     await _shot(t, '03j_atlas', st, const AtlasCardsScreen(level: 0));
     await _shot(t, '03k_progress', st, const ProgressScreen());
-    await _shot(t, '03l_adhkar', st, const AdhkarScreen(initial: 0), height: 1100);
+    await _shot(t, '03l_adhkar', st, const DailyAdhkarScreen(initial: 0), height: 1100);
   });
 
   testWidgets('03b واجهة النور', (t) async {

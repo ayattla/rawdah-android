@@ -35,14 +35,14 @@ const kAdhkar = <(String, IconData, Color, List<AdhkarItem>)>[
   ]),
 ];
 
-class AdhkarScreen extends StatefulWidget {
+class DailyAdhkarScreen extends StatefulWidget {
   final int initial;
-  const AdhkarScreen({super.key, this.initial = -1});
+  const DailyAdhkarScreen({super.key, this.initial = -1});
   @override
-  State<AdhkarScreen> createState() => _AdhkarScreenState();
+  State<DailyAdhkarScreen> createState() => _DailyAdhkarScreenState();
 }
 
-class _AdhkarScreenState extends State<AdhkarScreen> {
+class _DailyAdhkarScreenState extends State<DailyAdhkarScreen> {
   late int _tab = widget.initial >= 0 ? widget.initial : (DateTime.now().hour < 12 ? 0 : (DateTime.now().hour < 21 ? 1 : 2));
   final Map<String, int> _n = {};
 
