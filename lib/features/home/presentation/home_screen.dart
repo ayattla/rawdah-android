@@ -109,9 +109,8 @@ class HomeMapScreen extends StatelessWidget {
     ('الإيمان', [
       _Place('المدرسة', 'قرآن وأذكار ودروس', Icons.school_rounded, RC.sea, (_) => const SchoolScreen(), SceneTheme.school),
       _Place('ركن المسلم', 'السيرة والأذكار ورتب', Icons.mosque_rounded, const Color(0xFF1F5E4A), (_) => const IslamicHubScreen(), SceneTheme.islamic),
-      _Place('نعمي اليوم', 'اشكر الله على ثلاث نعم كل يوم', Icons.favorite_rounded, const Color(0xFF16A34A), (_) => const GratitudeScreen(), SceneTheme.garden),
       _Place('أذكاري', 'أذكار الصباح والمساء والنوم', Icons.wb_twilight_rounded, const Color(0xFFF59E0B), (_) => const DailyAdhkarScreen(), SceneTheme.islamic),
-      _Place('خط الزمن', 'رتب الأنبياء وأحداث السيرة', Icons.timeline_rounded, const Color(0xFF7C3AED), (_) => const TimelineHubScreen(), SceneTheme.islamic),
+      _Place('نعمي اليوم', 'اشكر الله على ثلاث نعم كل يوم', Icons.favorite_rounded, const Color(0xFF16A34A), (_) => const GratitudeScreen(), SceneTheme.garden),
       _Place('كنوز الكلمات', 'معاني كلمات قصار السور', Icons.diamond_rounded, const Color(0xFF0D9488), (_) => const WordsScreen(), SceneTheme.quran),
       _Place('بيت القصص', 'قصص نتعلم منها', Icons.auto_stories_rounded, RC.coral, (_) => const StoriesScreen(), SceneTheme.stories),
       _Place('موسوعة فانوسي', '72 معلومة دينية وثقافية', Icons.local_library_rounded, const Color(0xFFFF9F1C), (_) => const EncyclopediaScreen(), SceneTheme.stories),
@@ -127,12 +126,13 @@ class HomeMapScreen extends StatelessWidget {
       _Place('حروفي وأرقامي', 'حروف وكلمات وعد وقراءة', Icons.abc_rounded, const Color(0xFF1F2A44), (_) => const LearnHubScreen(), SceneTheme.learn),
       _Place('المبرمج الصغير', 'أوامر توصل الصاروخ', Icons.code_rounded, const Color(0xFF0EA5E9), (_) => const CodingScreen(), SceneTheme.workshop),
       _Place('صحتي', 'الماء والطبق الصحي', Icons.favorite_rounded, const Color(0xFF10B981), (_) => const HealthScreen(), SceneTheme.garden),
-      _Place('وش تسوي لو؟', 'مواقف وقرارات', Icons.alt_route_rounded, const Color(0xFFEF4444), (_) => const ChoicesScreen(), SceneTheme.journey),
       _Place('إتقاني', 'أتقن كل الأسئلة', Icons.psychology_rounded, const Color(0xFF10B981), (_) => const MasteryScreen(), SceneTheme.journey),
     ]),
     ('ألعب', [
       _Place('ساحة الألعاب', 'نلعب ونتعلم', Icons.extension_rounded, RC.plum, (_) => const GamesHubScreen(), SceneTheme.play),
       _Place('برج الألغاز', 'ألغاز لا تنتهي', Icons.extension_rounded, const Color(0xFF8B5CF6), (_) => const TowerScreen(), SceneTheme.play),
+      _Place('خط الزمن', 'رتب الأنبياء وأحداث السيرة', Icons.timeline_rounded, const Color(0xFF7C3AED), (_) => const TimelineHubScreen(), SceneTheme.islamic),
+      _Place('وش تسوي لو؟', 'مواقف وقرارات', Icons.alt_route_rounded, const Color(0xFFEF4444), (_) => const ChoicesScreen(), SceneTheme.journey),
       _Place('المسابقات', 'أجب واجمع النجوم', Icons.emoji_events_rounded, RC.goldDark, (_) => const QuizHubScreen(), SceneTheme.quiz),
       _Place('سلم المعرفة', '١٠ درجات ونجوم أكثر', Icons.stairs_rounded, const Color(0xFF14B8A6), (_) => const LadderScreen(), SceneTheme.quiz),
       _Place('ميدان الحساب', 'تحدي الدقيقة وجدول الضرب', Icons.calculate_rounded, const Color(0xFFEF4444), (_) => const SpeedHubScreen(), SceneTheme.school),
@@ -142,10 +142,12 @@ class HomeMapScreen extends StatelessWidget {
       _Place('سباق اليوم أونلاين', 'تسابق مع أبناء فئتك من كل مكان', Icons.public_rounded, const Color(0xFFEF4444), (_) => const DailyRaceScreen(), SceneTheme.quiz),
       _Place('ميدان المنافسة', 'نافس واصعد', Icons.leaderboard_rounded, RC.green, (_) => const CompetitionScreen(), SceneTheme.quiz),
       _Place('بطولة الجمعة', 'كل جمعة جوائز كبيرة', Icons.emoji_events_rounded, const Color(0xFFFFC23F), (_) => const FridayScreen(), SceneTheme.quiz),
-      _Place('أسئلة السمرة', 'بطاقات حوار لجلسة العائلة', Icons.style_rounded, const Color(0xFFF97316), (_) => const TalkCardsScreen(), SceneTheme.stories),
+    ]),
+    ('عائلتي', [
       _Place('تحدي العائلة', 'نشاط يومي تسوونه مع بعض', Icons.cottage_rounded, const Color(0xFFDB2777), (_) => const FamilyDayScreen(), SceneTheme.garden),
-      _Place('دوري العائلة', 'بطولة البيت الشهرية', Icons.emoji_events_rounded, const Color(0xFFFF5D8F), (_) => const FamilyLeagueScreen(), SceneTheme.quiz),
+      _Place('أسئلة السمرة', 'بطاقات حوار لجلسة العائلة', Icons.style_rounded, const Color(0xFFF97316), (_) => const TalkCardsScreen(), SceneTheme.stories),
       _Place('مجلس العائلة', 'مسابقة مع أهلي', Icons.chair_rounded, RC.rose, (_) => const FamilyQuizScreen(), SceneTheme.stories),
+      _Place('دوري العائلة', 'بطولة البيت الشهرية', Icons.emoji_events_rounded, const Color(0xFFFF5D8F), (_) => const FamilyLeagueScreen(), SceneTheme.quiz),
     ]),
     ('عالمي', [
       _Place('حديقتي', 'نخلتي وعادات الخير', Icons.park_rounded, RC.garden, (_) => const GardenScreen(), SceneTheme.garden),
@@ -163,6 +165,7 @@ class HomeMapScreen extends StatelessWidget {
     (Icons.lightbulb_rounded, Color(0xFF0EA5E9)),
     (Icons.sports_esports_rounded, Color(0xFF8B5CF6)),
     (Icons.emoji_events_rounded, Color(0xFFEF4444)),
+    (Icons.cottage_rounded, Color(0xFFEC4899)),
     (Icons.home_rounded, Color(0xFFF59E0B)),
   ];
 
