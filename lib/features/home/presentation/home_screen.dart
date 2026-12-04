@@ -1250,7 +1250,7 @@ class _MissionsCard extends StatelessWidget {
         ]),
         const SizedBox(height: 12),
         SizedBox(
-          height: 108,
+          height: 108 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6),
           child: Stack(children: [
             // سكة المغامرة خلف المحطات
             Positioned(
