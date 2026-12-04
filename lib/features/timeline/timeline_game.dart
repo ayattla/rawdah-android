@@ -120,10 +120,10 @@ class _TimelineGameState extends State<TimelineGame> {
     return ChildShell(
       theme: SceneTheme.islamic,
       child: Column(children: [
-        KidBar(title: '${t.$1} ${_round + 1} / $_rounds'),
+        KidBar(title: t.$1),
         Expanded(
           child: ListView(padding: const EdgeInsets.all(16), children: [
-            Text(t.$2, textAlign: TextAlign.center, style: RT.display(17, color: const Color(0xFFFFE48A))),
+            Text('${t.$2} • الجولة ${_round + 1} من $_rounds', textAlign: TextAlign.center, style: RT.display(17, color: const Color(0xFFFFE48A))),
             const SizedBox(height: 12),
             // الخط المرتب
             Container(
@@ -134,7 +134,7 @@ class _TimelineGameState extends State<TimelineGame> {
                   ? Center(child: Text('ابدأ بالأقدم', style: RT.body(15, color: RC.onDarkSoft, weight: FontWeight.w600)))
                   : Wrap(spacing: 6, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
                       for (var k = 0; k < _placed.length; k++) ...[
-                        if (k > 0) const Icon(Icons.arrow_back_rounded, color: Colors.white54, size: 18),
+                        if (k > 0) const Icon(Icons.arrow_forward_rounded, color: Colors.white54, size: 18),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                           decoration: BoxDecoration(color: t.$4, borderRadius: BorderRadius.circular(12)),
