@@ -1736,7 +1736,7 @@ class _TodayDeckState extends State<_TodayDeck> {
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4);
     return Column(children: [
       SizedBox(
-        height: 268 * scale,
+        height: 256 * scale,
         child: PageView(
           controller: _ctl,
           onPageChanged: (i) {

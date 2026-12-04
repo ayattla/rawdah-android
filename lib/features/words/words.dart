@@ -106,6 +106,14 @@ class WordsScreen extends StatelessWidget {
                   },
                 ),
               ),
+            BigTile(
+              title: 'لعبة التوصيل',
+              subtitle: 'وصل كل كلمة بمعناها بأسرع وقت',
+              icon: Icons.cable_rounded,
+              color: const Color(0xFFF59E0B),
+              onTap: () => Navigator.of(context).push(ChannelRoute<void>(builder: (_) => const WordMatchScreen())),
+            ),
+            const SizedBox(height: 12),
             Text('المعاني مختصرة من التفسير الميسر، والمحتوى بانتظار اعتماد اللجنة الشرعية', textAlign: TextAlign.center, style: RT.body(13, color: RC.onDarkSoft)),
           ]),
         ),
@@ -202,4 +210,127 @@ class _WordCardsScreenState extends State<WordCardsScreen> {
       ]),
     );
   }
+}
+
+/// لعبة التوصيل: خمس كلمات وخمسة معان، تختار كلمة ثم معناها.
+class WordMatchScreen extends StatefulWidget {
+  const WordMatchScreen({super.key});
+  @override
+  State<WordMatchScreen> createState() => _WordMatchScreenState();
+}
+
+class _WordMatchScreenState extends State<WordMatchScreen> {
+  late List<QWord> _set;
+  late List<int> _meanOrder;
+  final Set<int> _done = {};
+  int? _pick;
+  int? _wrong;
+  int _mistakes = 0;
+  final _clock = Stopwatch();
+
+  @override
+  void initState() {
+    super.initState();
+    _new();
+  }
+
+  void _new() {
+    final c = AppScope.read(context).current;
+    final open = [
+      for (var l = 0; l < kWordLevels.length; l++)
+        if (l == 0 || (c?.completed.contains(wordLevelId(l - 1)) ?? false)) ...kWordLevels[l].$2,
+    ]..shuffle();
+    _set = open.take(5).toList();
+    _meanOrder = List.generate(_set.length, (i) => i)..shuffle();
+    _done.clear();
+    _pick = null;
+    _wrong = null;
+    _mistakes = 0;
+    _clock
+      ..reset()
+      ..start();
+  }
+
+  Future<void> _tapMeaning(int i) async {
+    if (_pick == null || _done.contains(i)) return;
+    if (_pick == i) {
+      Haptics.success();
+      setState(() {
+        _done.add(i);
+        _pick = null;
+      });
+      if (_done.length == _set.length) {
+        _clock.stop();
+        final st = AppScope.read(context);
+        st.bump('games');
+        final first = st.complete('wmatch_${todayKey()}', stars: 3);
+        await showReward(context, stars: first ? 3 : 0, title: 'خلصت في ${_clock.elapsed.inSeconds} ثانية، وأخطاؤك $_mistakes');
+        if (mounted) setState(_new);
+      }
+    } else {
+      Haptics.tap();
+      setState(() {
+        _wrong = i;
+        _mistakes++;
+      });
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+      if (mounted) setState(() => _wrong = null);
+    }
+  }
+
+  Widget _chip(String text, {required bool done, required bool active, required bool wrong, required VoidCallback onTap, required double size}) {
+    final color = done ? const Color(0xFF10B981) : (wrong ? const Color(0xFFEF4444) : (active ? const Color(0xFFF59E0B) : const Color(0xFF312E81)));
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Chunky(
+        color: color,
+        radius: 18,
+        depth: done ? 1 : 5,
+        semanticLabel: text,
+        onTap: done ? null : onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 64),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          child: Text(text, textAlign: TextAlign.center, style: RT.display(size, color: Colors.white)),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => ChildShell(
+        theme: SceneTheme.quran,
+        child: Column(children: [
+          const KidBar(title: 'لعبة التوصيل'),
+          Expanded(
+            child: ListView(padding: const EdgeInsets.all(14), children: [
+              Text(_pick == null ? 'اختر كلمة من اليمين' : 'الحين اختر معناها من اليسار', textAlign: TextAlign.center, style: RT.display(17, color: const Color(0xFFFFE48A))),
+              const SizedBox(height: 12),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(
+                  flex: 4,
+                  child: Column(children: [
+                    for (var i = 0; i < _set.length; i++)
+                      _chip(_set[i].$1, done: _done.contains(i), active: _pick == i, wrong: false, size: 18, onTap: () {
+                        Haptics.tap();
+                        setState(() => _pick = i);
+                      }),
+                  ]),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  flex: 6,
+                  child: Column(children: [
+                    for (final m in _meanOrder)
+                      _chip(_set[m].$2, done: _done.contains(m), active: false, wrong: _wrong == m, size: 14, onTap: () => _tapMeaning(m)),
+                  ]),
+                ),
+              ]),
+              const SizedBox(height: 6),
+              Text('الأخطاء: $_mistakes', textAlign: TextAlign.center, style: RT.body(14, color: RC.onDarkSoft, weight: FontWeight.w600)),
+            ]),
+          ),
+        ]),
+      );
 }
