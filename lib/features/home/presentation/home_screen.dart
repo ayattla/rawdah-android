@@ -39,6 +39,7 @@ import 'package:rawdah/features/account/cloud_account.dart';
 import 'package:rawdah/features/family/family_league.dart';
 import 'package:rawdah/features/adhkar/adhkar.dart';
 import 'package:rawdah/features/atlas/atlas.dart';
+import 'package:rawdah/features/talk/talk_cards.dart';
 import 'package:rawdah/features/lab/home_lab.dart';
 import 'package:rawdah/features/timeline/timeline_game.dart';
 import 'package:rawdah/features/gratitude/gratitude.dart';
@@ -141,6 +142,7 @@ class HomeMapScreen extends StatelessWidget {
       _Place('سباق اليوم أونلاين', 'تسابق مع أبناء فئتك من كل مكان', Icons.public_rounded, const Color(0xFFEF4444), (_) => const DailyRaceScreen(), SceneTheme.quiz),
       _Place('ميدان المنافسة', 'نافس واصعد', Icons.leaderboard_rounded, RC.green, (_) => const CompetitionScreen(), SceneTheme.quiz),
       _Place('بطولة الجمعة', 'كل جمعة جوائز كبيرة', Icons.emoji_events_rounded, const Color(0xFFFFC23F), (_) => const FridayScreen(), SceneTheme.quiz),
+      _Place('أسئلة السمرة', 'بطاقات حوار لجلسة العائلة', Icons.style_rounded, const Color(0xFFF97316), (_) => const TalkCardsScreen(), SceneTheme.stories),
       _Place('تحدي العائلة', 'نشاط يومي تسوونه مع بعض', Icons.cottage_rounded, const Color(0xFFDB2777), (_) => const FamilyDayScreen(), SceneTheme.garden),
       _Place('دوري العائلة', 'بطولة البيت الشهرية', Icons.emoji_events_rounded, const Color(0xFFFF5D8F), (_) => const FamilyLeagueScreen(), SceneTheme.quiz),
       _Place('مجلس العائلة', 'مسابقة مع أهلي', Icons.chair_rounded, RC.rose, (_) => const FamilyQuizScreen(), SceneTheme.stories),
