@@ -55,6 +55,20 @@ const kWordLevels = <(String, List<QWord>)>[
     ('عائلا', 'فقيرا', 'الضحى'),
     ('فانصب', 'اجتهد في العبادة', 'الشرح'),
   ]),
+  ('المستوى الرابع', [
+    ('كورت', 'لفت وذهب ضوؤها', 'التكوير'),
+    ('انكدرت', 'تساقطت وتناثرت', 'التكوير'),
+    ('سجرت', 'أوقدت فصارت نارا', 'التكوير'),
+    ('انفطرت', 'انشقت', 'الانفطار'),
+    ('بعثرت', 'قلب ترابها وأخرج من فيها', 'الانفطار'),
+    ('سفرة', 'الملائكة الكتبة', 'عبس'),
+    ('الصاخة', 'صيحة القيامة التي تصم الآذان', 'عبس'),
+    ('مهادا', 'ممهدة مذللة للعيش عليها', 'النبأ'),
+    ('سباتا', 'راحة لأبدانكم', 'النبأ'),
+    ('غثاء أحوى', 'يابسا متغيرا إلى السواد', 'الأعلى'),
+    ('النمارق', 'الوسائد', 'الغاشية'),
+    ('زرابي مبثوثة', 'البسط الفاخرة المفروشة', 'الغاشية'),
+  ]),
 ];
 
 String wordLevelId(int l) => 'words_lvl_$l';
@@ -79,7 +93,7 @@ class WordsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context).current!;
-    const colors = [Color(0xFF10B981), Color(0xFF0EA5E9), Color(0xFF8B5CF6)];
+    const colors = [Color(0xFF10B981), Color(0xFF0EA5E9), Color(0xFF8B5CF6), Color(0xFFEA580C)];
     return ChildShell(
       theme: SceneTheme.quran,
       child: Column(children: [

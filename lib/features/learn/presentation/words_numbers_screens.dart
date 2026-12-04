@@ -430,7 +430,7 @@ class _CountGameScreenState extends State<CountGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final size = _r.count > 20 ? 34.0 : (_r.count > 10 ? 40.0 : 50.0);
+    final size = _r.count > 20 ? 40.0 : (_r.count > 10 ? 50.0 : 64.0);
     return ChildShell(
       theme: SceneTheme.learn,
       child: Column(children: [
@@ -441,13 +441,17 @@ class _CountGameScreenState extends State<CountGameScreen> {
         ),
         const SizedBox(height: 10),
         Expanded(
-          child: Container(
+          child: Center(
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 20),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(34),
             decoration: BoxDecoration(
               color: const Color(0xFFF4E7CF),
-              borderRadius: BorderRadius.circular(200),
-              border: Border.all(color: const Color(0xFFD9BE8C), width: 6),
+              shape: BoxShape.circle,
+              border: Border.all(color: const Color(0xFFD9BE8C), width: 8),
+              boxShadow: const [BoxShadow(color: Color(0x66000000), offset: Offset(0, 8))],
             ),
             child: Center(
               child: SingleChildScrollView(
@@ -460,6 +464,8 @@ class _CountGameScreenState extends State<CountGameScreen> {
                     ),
                 ]),
               ),
+            ),
+          ),
             ),
           ),
         ),
