@@ -57,6 +57,7 @@ import 'package:rawdah/features/words/words.dart';
 import 'package:rawdah/features/atlas/atlas.dart';
 import 'package:rawdah/features/adhkar/adhkar.dart';
 import 'package:rawdah/features/gratitude/gratitude.dart';
+import 'package:rawdah/features/timeline/timeline_game.dart';
 import 'package:rawdah/features/progress/progress_screen.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
@@ -177,6 +178,7 @@ void main() {
     await _shot(t, '03k_progress', st, const ProgressScreen());
     await _shot(t, '03l_adhkar', st, const DailyAdhkarScreen(initial: 0), height: 1100);
     await _shot(t, '03m_gratitude', st, const GratitudeScreen());
+    await _shot(t, '03n_timeline', st, const TimelineGame(set: 1));
   });
 
   testWidgets('03b واجهة النور', (t) async {

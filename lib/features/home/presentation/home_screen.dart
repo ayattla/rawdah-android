@@ -39,6 +39,7 @@ import 'package:rawdah/features/account/cloud_account.dart';
 import 'package:rawdah/features/family/family_league.dart';
 import 'package:rawdah/features/adhkar/adhkar.dart';
 import 'package:rawdah/features/atlas/atlas.dart';
+import 'package:rawdah/features/timeline/timeline_game.dart';
 import 'package:rawdah/features/gratitude/gratitude.dart';
 import 'package:rawdah/features/progress/progress_screen.dart';
 import 'package:rawdah/features/family_day/family_day.dart';
@@ -108,6 +109,7 @@ class HomeMapScreen extends StatelessWidget {
       _Place('ركن المسلم', 'السيرة والأذكار ورتب', Icons.mosque_rounded, const Color(0xFF1F5E4A), (_) => const IslamicHubScreen(), SceneTheme.islamic),
       _Place('نعمي اليوم', 'اشكر الله على ثلاث نعم كل يوم', Icons.favorite_rounded, const Color(0xFF16A34A), (_) => const GratitudeScreen(), SceneTheme.garden),
       _Place('أذكاري', 'أذكار الصباح والمساء والنوم', Icons.wb_twilight_rounded, const Color(0xFFF59E0B), (_) => const DailyAdhkarScreen(), SceneTheme.islamic),
+      _Place('خط الزمن', 'رتب الأنبياء وأحداث السيرة', Icons.timeline_rounded, const Color(0xFF7C3AED), (_) => const TimelineHubScreen(), SceneTheme.islamic),
       _Place('كنوز الكلمات', 'معاني كلمات قصار السور', Icons.diamond_rounded, const Color(0xFF0D9488), (_) => const WordsScreen(), SceneTheme.quran),
       _Place('بيت القصص', 'قصص نتعلم منها', Icons.auto_stories_rounded, RC.coral, (_) => const StoriesScreen(), SceneTheme.stories),
       _Place('موسوعة فانوسي', '72 معلومة دينية وثقافية', Icons.local_library_rounded, const Color(0xFFFF9F1C), (_) => const EncyclopediaScreen(), SceneTheme.stories),
