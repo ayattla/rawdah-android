@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:rawdah/core/design_system/design_system.dart';
+import 'package:rawdah/core/services/remote_content.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/adhkar/adhkar.dart';
@@ -16,7 +17,10 @@ import 'package:rawdah/features/home/presentation/home_screen.dart';
 class HomeEntry extends StatelessWidget {
   const HomeEntry({super.key});
   @override
-  Widget build(BuildContext context) => AppScope.of(context).homeStyle == 1 ? const LightHome() : const HomeMapScreen();
+  Widget build(BuildContext context) {
+    if (!LiveScene.inTest) RemoteContent.instance.refresh();
+    return AppScope.of(context).homeStyle == 1 ? const LightHome() : const HomeMapScreen();
+  }
 }
 
 const _ink = Color(0xFF12332A);

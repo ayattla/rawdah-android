@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:rawdah/core/design_system/design_system.dart';
+import 'package:rawdah/core/services/remote_content.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/hifz/domain/hifz_schedule.dart' show dayNumber;
@@ -30,7 +31,10 @@ const kFamilyActivities = <(String, String, IconData)>[
   ('زيارة قريب', 'زوروا قريب أو جار كبير بالسن، ولو زيارة قصيرة.', Icons.home_rounded),
 ];
 
-(String, String, IconData) familyActivityOf(DateTime d) => kFamilyActivities[dayNumber(d) % kFamilyActivities.length];
+(String, String, IconData) familyActivityOf(DateTime d) {
+  final all = [...kFamilyActivities, for (final f in RemoteContent.instance.family) (f.$1, f.$2, Icons.cottage_rounded)];
+  return all[dayNumber(d) % all.length];
+}
 
 String familyDoneId(DateTime d) => 'family_${todayKey(d)}';
 

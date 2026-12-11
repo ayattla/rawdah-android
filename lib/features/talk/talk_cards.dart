@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'package:rawdah/core/design_system/design_system.dart';
+import 'package:rawdah/core/services/remote_content.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
 
@@ -64,8 +65,15 @@ class TalkCardsScreen extends StatefulWidget {
   State<TalkCardsScreen> createState() => _TalkCardsScreenState();
 }
 
+/// المجموعات الثابتة ومعها مجموعة «جديد» إذا وصل محتوى معتمد من الخادم.
+List<(String, IconData, Color, List<String>)> talkDecks() => [
+      ...kTalkDecks,
+      if (RemoteContent.instance.talk.isNotEmpty) ('جديد', Icons.fiber_new_rounded, const Color(0xFFEF4444), RemoteContent.instance.talk),
+    ];
+
 class _TalkCardsScreenState extends State<TalkCardsScreen> {
   final _r = Random();
+  late final kTalkDecks = talkDecks();
   int _deck = 0;
   int _card = 0;
   int _drawn = 0;
