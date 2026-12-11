@@ -55,10 +55,10 @@ class GrowHubScreen extends StatelessWidget {
               child: Column(children: [
                 Text(kAgeBandNames[c.ageBand], style: RT.display(16, color: const Color(0xFFFFE48A))),
                 const SizedBox(height: 6),
-                Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                  _Stat('$focusToday', 'دقيقة تركيز'),
-                  _Stat('$habitsToday/${kHabits.length}', 'عادات اليوم'),
-                  _Stat('$done/$total', 'مراحل'),
+                Row(children: [
+                  Expanded(child: _Stat('$focusToday', 'دقيقة تركيز')),
+                  Expanded(child: _Stat('$habitsToday/${kHabits.length}', 'عادات اليوم')),
+                  Expanded(child: _Stat('$done/$total', 'مراحل')),
                 ]),
               ]),
             ),
@@ -185,10 +185,13 @@ class _Stat extends StatelessWidget {
   final String label;
   const _Stat(this.value, this.label);
   @override
-  Widget build(BuildContext context) => Column(children: [
-        Text(value, style: RT.display(24, color: Colors.white)),
-        Text(label, style: RT.body(13, color: RC.onDarkSoft, weight: FontWeight.w600)),
-      ]);
+  Widget build(BuildContext context) => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(children: [
+          Text(value, style: RT.display(24, color: Colors.white)),
+          Text(label, style: RT.body(13, color: RC.onDarkSoft, weight: FontWeight.w600)),
+        ]),
+      );
 }
 
 /// مسار واحد: ثلاث مراحل، كل مرحلة بطاقات معلومات ثم اختبار قصير.

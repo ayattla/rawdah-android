@@ -63,8 +63,12 @@ void main() {
     for (final (title, builder) in HomeMapScreen.sectionBuilders) {
       testWidgets('يفتح «$title» للفئة $band', (t) async {
         final st = await _state(band);
+        final errs = <String>[];
+        final old = FlutterError.onError;
+        FlutterError.onError = (d) => errs.add(d.toString());
         await _open(t, st, Builder(builder: builder));
-        expect(t.takeException(), isNull, reason: title);
+        FlutterError.onError = old;
+        expect(errs, isEmpty, reason: '$title\n${errs.join('\n')}');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 1));
       });

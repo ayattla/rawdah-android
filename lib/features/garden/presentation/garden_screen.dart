@@ -105,7 +105,7 @@ class GardenScreen extends StatelessWidget {
               crossAxisCount: 3,
               mainAxisSpacing: 10,
               crossAxisSpacing: 10,
-              childAspectRatio: 0.82,
+              childAspectRatio: 0.74,
               children: [
                 for (final it in kShop)
                   Container(
