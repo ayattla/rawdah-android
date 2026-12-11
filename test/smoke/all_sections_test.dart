@@ -12,6 +12,7 @@ import 'package:rawdah/core/storage/local_store.dart';
 import 'package:rawdah/core/storage/parental_store.dart';
 import 'package:rawdah/features/home/presentation/home_light.dart';
 import 'package:rawdah/features/home/presentation/home_screen.dart';
+import 'package:rawdah/features/path/learning_path.dart';
 import 'package:rawdah/features/recitation/presentation/recitation_controller.dart';
 
 import '../features/recitation/recitation_fakes.dart';
@@ -54,6 +55,21 @@ Future<void> _open(WidgetTester t, AppState st, Widget home) async {
 }
 
 void main() {
+  testWidgets('مراحل التعليم: استلام شهادة المرحلة يعطي 20 نجمة مرة واحدة', (t) async {
+    final st = await _state(1);
+    for (final e in kLearningPath.first.$4) {
+      st.current!.completed.add(e.$2);
+    }
+    await _open(t, st, const LearningPathScreen());
+    await t.tap(find.text('استلم شهادة المرحلة و20 نجمة'));
+    for (var i = 0; i < 12; i++) {
+      await t.pump(const Duration(seconds: 1));
+    }
+    expect(st.current!.completed, contains('path_stage_0'));
+    expect(st.current!.stars, 70);
+    expect(st.complete('path_stage_0', stars: 20), isFalse);
+  });
+
   setUpAll(() {
     Voice.instance.enabled = false;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('flutter_tts'), (_) async => null);

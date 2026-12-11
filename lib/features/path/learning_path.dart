@@ -109,9 +109,10 @@ class LearningPathScreen extends StatelessWidget {
             Text('أنجزت $done من $total خطوة', textAlign: TextAlign.center, style: RT.display(18, color: const Color(0xFFFFE48A))),
             const SizedBox(height: 8),
             CandyProgress(value: done / total, color: const Color(0xFF10B981)),
+            if (done == total) Padding(padding: const EdgeInsets.only(top: 10), child: Text('أتممت الطريق كله، بارك الله في علمك', textAlign: TextAlign.center, style: RT.display(18, color: Colors.white))),
             for (var s = 0; s < kLearningPath.length; s++) ...[
               SectionRibbon('المرحلة ${s + 1}: ${kLearningPath[s].$1}', color: kLearningPath[s].$3),
-              Text(s == 0 || stageDone(s - 1) ? kLearningPath[s].$2 : 'تفتح بعد إتمام المرحلة السابقة', textAlign: TextAlign.center, style: RT.body(14, color: RC.onDarkSoft, weight: FontWeight.w600)),
+              Text(s == 0 || stageDone(s - 1) ? '${kLearningPath[s].$2} (${kLearningPath[s].$4.where((e) => c.completed.contains(e.$2)).length} من ${kLearningPath[s].$4.length})' : 'تفتح بعد إتمام المرحلة السابقة', textAlign: TextAlign.center, style: RT.body(14, color: RC.onDarkSoft, weight: FontWeight.w600)),
               const SizedBox(height: 8),
               for (final step in kLearningPath[s].$4)
                 Builder(builder: (context) {
