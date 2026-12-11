@@ -5,6 +5,7 @@ import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/features/atlas/atlas.dart';
 import 'package:rawdah/features/grow/grow_hub.dart';
 import 'package:rawdah/features/grow/tracks.dart';
+import 'package:rawdah/features/names/names.dart';
 import 'package:rawdah/features/words/words.dart';
 
 /// تقدمي: نسبة الإنجاز في كل مجال، وأرقام العمر كله.
@@ -18,6 +19,7 @@ class ProgressScreen extends StatelessWidget {
     int doneOf(int n, String Function(int) id) => [for (var i = 0; i < n; i++) if (c.completed.contains(id(i))) i].length;
     final areas = <(String, IconData, Color, int, int)>[
       ('كنوز الكلمات', Icons.diamond_rounded, const Color(0xFF0D9488), doneOf(kWordLevels.length, wordLevelId), kWordLevels.length),
+      ('أسماء الله الحسنى', Icons.auto_awesome_rounded, const Color(0xFF0F766E), doneOf(kNameLevels.length, nameLevelId), kNameLevels.length),
       ('أطلس المعالم', Icons.travel_explore_rounded, const Color(0xFF0284C7), doneOf(kAtlas.length, atlasId), kAtlas.length),
       ('مسارات التعلم', Icons.school_rounded, const Color(0xFF14B8A6), GrowHubScreen.doneStages(st), tracksFor(c.ageBand).length * 3),
     ];

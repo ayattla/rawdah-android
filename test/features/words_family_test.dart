@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:rawdah/features/atlas/atlas.dart';
 import 'package:rawdah/features/family_day/family_day.dart';
+import 'package:rawdah/features/names/names.dart';
 import 'package:rawdah/features/words/words.dart';
 
 void main() {
@@ -11,6 +12,16 @@ void main() {
       expect(qs.length, kWordLevels[l].$2.length);
       for (var i = 0; i < qs.length; i++) {
         expect(qs[i].options[qs[i].answer], kWordLevels[l].$2[i].$2);
+        expect(qs[i].options.toSet().length, 3);
+      }
+    }
+  });
+
+  test('أسماء الله الحسنى: الإجابة الصحيحة هي الاسم نفسه', () {
+    for (var l = 0; l < kNameLevels.length; l++) {
+      final qs = nameQuiz(l);
+      for (var i = 0; i < qs.length; i++) {
+        expect(qs[i].options[qs[i].answer], kNameLevels[l][i].$1);
         expect(qs[i].options.toSet().length, 3);
       }
     }
