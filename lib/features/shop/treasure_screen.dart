@@ -116,7 +116,7 @@ class _TreasureScreenState extends State<TreasureScreen> {
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           const Icon(Icons.star_rounded, color: Color(0xFFFFC23F), size: 34),
           const SizedBox(width: 8),
-          Text('رصيدك $b نجمة', style: RT.display(22, color: Colors.white)),
+          Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text('رصيدك $b نجمة', style: RT.display(22, color: Colors.white)))),
         ]),
       );
 

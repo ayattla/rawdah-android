@@ -148,7 +148,7 @@ class _HubCard extends StatelessWidget {
                     Text(line, style: RT.body(15, color: Colors.white70)),
                   ]),
                 ),
-                Text(big, style: const TextStyle(fontFamily: 'Baloo', fontSize: 46, color: Colors.white, fontWeight: FontWeight.w800, height: 1.2)),
+                Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(big, style: const TextStyle(fontFamily: 'Baloo', fontSize: 46, color: Colors.white, fontWeight: FontWeight.w800, height: 1.2)))),
               ]),
       ),
     );
