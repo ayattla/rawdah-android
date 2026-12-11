@@ -39,6 +39,7 @@ import 'package:rawdah/features/account/cloud_account.dart';
 import 'package:rawdah/features/family/family_league.dart';
 import 'package:rawdah/features/adhkar/adhkar.dart';
 import 'package:rawdah/features/atlas/atlas.dart';
+import 'package:rawdah/features/path/learning_path.dart';
 import 'package:rawdah/features/names/names.dart';
 import 'package:rawdah/features/season/season.dart';
 import 'package:rawdah/features/talk/talk_cards.dart';
@@ -123,6 +124,7 @@ class HomeMapScreen extends StatelessWidget {
       _Place('رمضان', 'فانوس لكل يوم', Icons.nightlight_round, RC.night, (_) => const RamadanScreen(), SceneTheme.islamic),
     ]),
     ('أتعلم', [
+      _Place('مراحل التعليم', 'طريق مرتب من التأسيس إلى التمكن', Icons.stairs_rounded, const Color(0xFF16A34A), (_) => const LearningPathScreen(), SceneTheme.journey),
       _Place('منصة الإنجاز', 'تركيز وعادات ومسارات تعلم', Icons.bolt_rounded, const Color(0xFF14B8A6), (_) => const GrowHubScreen(), SceneTheme.workshop),
       _Place('حلقة اليوم', 'حلقة جديدة كل يوم', Icons.live_tv_rounded, const Color(0xFFFF5D8F), (_) => const EpisodesScreen(), SceneTheme.quiz),
       _Place('عالم العلوم', 'الفضاء والماء وبلادي', Icons.science_rounded, RC.night, (_) => const ScienceHubScreen(), SceneTheme.science),

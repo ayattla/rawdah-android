@@ -1,0 +1,104 @@
+import 'package:flutter/material.dart';
+
+import 'package:rawdah/core/design_system/design_system.dart';
+import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/atlas/atlas.dart';
+import 'package:rawdah/features/grow/tracks.dart';
+import 'package:rawdah/features/home/presentation/home_screen.dart';
+import 'package:rawdah/features/lab/home_lab.dart';
+import 'package:rawdah/features/names/names.dart';
+import 'package:rawdah/features/words/words.dart';
+
+/// خطوة في مراحل التعليم: العنوان، معرف الإنجاز، القسم الذي تنجز فيه.
+typedef PathStep = (String, String, String);
+
+/// ثلاث مراحل مرتبة تجمع أقسام التعلم في طريق واحد واضح.
+final kLearningPath = <(String, String, Color, List<PathStep>)>[
+  ('التأسيس', 'أول خطواتك في العلم', const Color(0xFF10B981), [
+    ('كنوز الكلمات: المستوى الأول', wordLevelId(0), 'كنوز الكلمات'),
+    ('أسماء الله الحسنى: المجموعة 1', nameLevelId(0), 'أسماء الله الحسنى'),
+    ('أطلس المعالم: الحرمان والسيرة', atlasId(0), 'أطلس المعالم'),
+    ('مختبر البيت: البيضة الطافية', labId(0), 'مختبر البيت'),
+    ('مختبر البيت: القلم المكسور', labId(1), 'مختبر البيت'),
+  ]),
+  ('البناء', 'توسع في معارفك', const Color(0xFF0EA5E9), [
+    ('كنوز الكلمات: المستوى الثاني', wordLevelId(1), 'كنوز الكلمات'),
+    ('أسماء الله الحسنى: المجموعة 2', nameLevelId(1), 'أسماء الله الحسنى'),
+    ('أطلس المعالم: معالم بلادي', atlasId(1), 'أطلس المعالم'),
+    ('فقه العبادات: المرحلة الأولى', stageId(kGrowTracks.first, 0), 'منصة الإنجاز'),
+    ('مختبر البيت: برج السوائل', labId(3), 'مختبر البيت'),
+  ]),
+  ('التمكن', 'أتقن وصر قدوة', const Color(0xFF8B5CF6), [
+    ('كنوز الكلمات: المستوى الثالث', wordLevelId(2), 'كنوز الكلمات'),
+    ('كنوز الكلمات: المستوى الرابع', wordLevelId(3), 'كنوز الكلمات'),
+    ('أسماء الله الحسنى: المجموعة 3', nameLevelId(2), 'أسماء الله الحسنى'),
+    ('أطلس المعالم: حضارة المسلمين', atlasId(2), 'أطلس المعالم'),
+    ('فقه العبادات: المرحلة الثانية', stageId(kGrowTracks.first, 1), 'منصة الإنجاز'),
+  ]),
+];
+
+class LearningPathScreen extends StatelessWidget {
+  const LearningPathScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final c = st.current!;
+    bool stageDone(int s) => kLearningPath[s].$4.every((e) => c.completed.contains(e.$2));
+    final total = kLearningPath.fold(0, (n, s) => n + s.$4.length);
+    final done = kLearningPath.fold(0, (n, s) => n + s.$4.where((e) => c.completed.contains(e.$2)).length);
+    return ChildShell(
+      theme: SceneTheme.journey,
+      child: Column(children: [
+        const KidBar(title: 'مراحل التعليم'),
+        Expanded(
+          child: ListView(padding: const EdgeInsets.all(16), children: [
+            Text('أنجزت $done من $total خطوة', textAlign: TextAlign.center, style: RT.display(18, color: const Color(0xFFFFE48A))),
+            const SizedBox(height: 8),
+            CandyProgress(value: done / total, color: const Color(0xFF10B981)),
+            for (var s = 0; s < kLearningPath.length; s++) ...[
+              SectionRibbon('المرحلة ${s + 1}: ${kLearningPath[s].$1}', color: kLearningPath[s].$3),
+              Text(s == 0 || stageDone(s - 1) ? kLearningPath[s].$2 : 'تفتح بعد إتمام المرحلة السابقة', textAlign: TextAlign.center, style: RT.body(14, color: RC.onDarkSoft, weight: FontWeight.w600)),
+              const SizedBox(height: 8),
+              for (final step in kLearningPath[s].$4)
+                Builder(builder: (context) {
+                  final open = s == 0 || stageDone(s - 1);
+                  final ok = c.completed.contains(step.$2);
+                  final locked = !HomeMapScreen.isOpen(st, step.$3);
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Chunky(
+                      color: ok ? const Color(0xFF10B981) : (open ? const Color(0xFF312E81) : const Color(0xFF334155)),
+                      radius: 18,
+                      depth: ok ? 1 : 5,
+                      semanticLabel: step.$1,
+                      onTap: !open || ok || locked ? null : () => HomeMapScreen.openByTitle(context, step.$3),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                        child: Row(children: [
+                          Icon(ok ? Icons.check_circle_rounded : (open && !locked ? Icons.play_circle_rounded : Icons.lock_rounded), color: Colors.white),
+                          const SizedBox(width: 10),
+                          Expanded(child: Text(step.$1, style: RT.display(16, color: Colors.white))),
+                        ]),
+                      ),
+                    ),
+                  );
+                }),
+              if (stageDone(s))
+                PrimaryButton(
+                  label: c.completed.contains('path_stage_$s') ? 'استلمت شهادة ${kLearningPath[s].$1}' : 'استلم شهادة المرحلة و20 نجمة',
+                  icon: Icons.workspace_premium_rounded,
+                  color: const Color(0xFFF59E0B),
+                  onTap: c.completed.contains('path_stage_$s')
+                      ? null
+                      : () {
+                          if (st.complete('path_stage_$s', stars: 20)) showReward(context, stars: 20, title: 'أتممت مرحلة ${kLearningPath[s].$1}');
+                        },
+                ),
+            ],
+          ]),
+        ),
+      ]),
+    );
+  }
+}
