@@ -12,6 +12,7 @@ import 'package:rawdah/features/grow/grow_hub.dart';
 import 'package:rawdah/features/grow/reminders_screen.dart';
 import 'package:rawdah/features/grow/review.dart';
 import 'package:rawdah/features/home/presentation/home_screen.dart';
+import 'package:rawdah/features/season/season.dart';
 
 /// مدخل الواجهة الرئيسية: يختار الشكل حسب إعداد المستخدم.
 class HomeEntry extends StatelessWidget {
@@ -554,7 +555,7 @@ class _ProfileTab extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(c.name, style: _t(24)),
-          Text(kAgeBandNames[c.ageBand], style: _t(14, color: _soft, weight: FontWeight.w600)),
+          Text('${kAgeBandNames[c.ageBand]} • ${levelTitle(c.level)}', style: _t(14, color: _soft, weight: FontWeight.w600)),
           const SizedBox(height: 10),
           Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
             for (final s in [('${c.stars}', 'نجمة'), ('${c.level}', 'المستوى'), ('${c.streak}', 'يوم متتالي')])
@@ -566,6 +567,7 @@ class _ProfileTab extends StatelessWidget {
       if (HomeMapScreen.isOpen(st, 'أوسمتي')) row(Icons.military_tech_rounded, const Color(0xFFF59E0B), 'أوسمتي', 'برونزي وفضي وذهبي وماسي', () => _go(context, 'أوسمتي')),
       if (HomeMapScreen.isOpen(st, 'متجر فانوسي')) row(Icons.storefront_rounded, const Color(0xFFEA580C), 'المتجر', 'ألوان وألقاب بنجومك', () => _go(context, 'متجر فانوسي')),
       if (HomeMapScreen.isOpen(st, 'كنز النجوم')) row(Icons.diamond_rounded, const Color(0xFF8B5CF6), 'مهامي ومكافآتي', 'مكافآت يومية وتحديات الأسبوع', () => _go(context, 'كنز النجوم')),
+      if (HomeMapScreen.isOpen(st, 'موسم الشهر')) row(Icons.emoji_events_rounded, const Color(0xFFCA8A04), seasonName(DateTime.now()), 'ثلاثة أهداف شهرية وجائزة كبيرة', () => _go(context, 'موسم الشهر')),
       if (HomeMapScreen.isOpen(st, 'تقدمي')) row(Icons.insights_rounded, const Color(0xFF22C55E), 'تقدمي', 'نسبة إنجازك في كل مجال', () => _go(context, 'تقدمي')),
       row(Icons.workspace_premium_rounded, const Color(0xFF0EA5E9), 'بطاقة إنجازي', 'صورة تشاركها مع أهلك', () => _push(context, const AchievementCardScreen())),
       const _Title('شكل الواجهة'),

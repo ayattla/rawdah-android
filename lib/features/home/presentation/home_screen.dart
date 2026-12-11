@@ -39,6 +39,7 @@ import 'package:rawdah/features/account/cloud_account.dart';
 import 'package:rawdah/features/family/family_league.dart';
 import 'package:rawdah/features/adhkar/adhkar.dart';
 import 'package:rawdah/features/atlas/atlas.dart';
+import 'package:rawdah/features/season/season.dart';
 import 'package:rawdah/features/talk/talk_cards.dart';
 import 'package:rawdah/features/lab/home_lab.dart';
 import 'package:rawdah/features/timeline/timeline_game.dart';
@@ -156,6 +157,7 @@ class HomeMapScreen extends StatelessWidget {
       _Place('حديقتي', 'نخلتي وعادات الخير', Icons.park_rounded, RC.garden, (_) => const GardenScreen(), SceneTheme.garden),
       _Place('مدينتي', 'ابن مدينتك بنجومك', Icons.location_city_rounded, const Color(0xFF10B981), (_) => const CityScreen(), SceneTheme.garden),
       _Place('أوسمتي', 'برونزي وفضي وذهبي وماسي', Icons.military_tech_rounded, const Color(0xFFFFC23F), (_) => const BadgesScreen(), SceneTheme.quiz),
+      _Place('موسم الشهر', 'ثلاثة أهداف شهرية وجائزة كبيرة', Icons.emoji_events_rounded, const Color(0xFFCA8A04), (_) => const SeasonScreen(), SceneTheme.quiz),
       _Place('تقدمي', 'نسبة إنجازك في كل مجال', Icons.insights_rounded, const Color(0xFF22C55E), (_) => const ProgressScreen(), SceneTheme.quiz),
       _Place('كنز النجوم', 'مكافآت يومية وتحديات الأسبوع', Icons.diamond_rounded, const Color(0xFF8B5CF6), (_) => const TreasureScreen(), SceneTheme.play),
       _Place('متجر فانوسي', 'ألوان وألقاب بنجومك', Icons.storefront_rounded, const Color(0xFFF59E0B), (_) => const ShopScreen(), SceneTheme.play),

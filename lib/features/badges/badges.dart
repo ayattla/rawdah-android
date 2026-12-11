@@ -41,6 +41,7 @@ final kBadgeTracks = <BadgeTrack>[
   BadgeTrack('محقق الأهداف', 'هدف محقق', Icons.flag_circle_rounded, const Color(0xFF14B8A6), [1, 5, 15, 40], (c) => c.counters['total_goals'] ?? 0),
   BadgeTrack('عائلة متعاونة', 'تحدي عائلي', Icons.cottage_rounded, const Color(0xFFDB2777), [3, 10, 30, 90], (c) => c.counters['total_family'] ?? 0),
   BadgeTrack('الشاكر', 'يوم شكر', Icons.favorite_rounded, const Color(0xFF16A34A), [3, 15, 40, 100], (c) => c.counters['total_grat'] ?? 0),
+  BadgeTrack('بطل المواسم', 'موسم مكتمل', Icons.emoji_events_rounded, const Color(0xFFCA8A04), [1, 3, 6, 12], (c) => c.counters['total_seasons'] ?? 0),
   BadgeTrack('الذاكر', 'ذكر', Icons.touch_app_rounded, const Color(0xFF7C3AED), [100, 1000, 5000, 20000], (c) => _t(c, 'tasbeeh')),
   BadgeTrack('ختمات القرآن', 'ختمة', Icons.auto_stories_rounded, const Color(0xFF059669), [1, 3, 6, 12], (c) => c.counters['khatmat'] ?? 0),
   BadgeTrack('متسلق السلم', 'قمة سلم المعرفة', Icons.stairs_rounded, const Color(0xFF14B8A6), [1, 5, 20, 50], (c) => c.counters['ladder_top'] ?? 0),
