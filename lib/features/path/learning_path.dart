@@ -78,7 +78,7 @@ final kKidPath = <(String, String, Color, List<PathStep>)>[
 
 /// الطريق المناسب للفئة العمرية، ومعرف شهادة كل مرحلة فيه.
 List<(String, String, Color, List<PathStep>)> pathFor(int band) => band <= 2 ? kKidPath : kLearningPath;
-String pathCertId(int band, int s) => band <= 2 ? 'kpath_stage_$s' : pathCertId(c.ageBand, s);
+String pathCertId(int band, int s) => band <= 2 ? 'kpath_stage_$s' : 'path_stage_$s';
 
 /// أول خطوة لم تنجز بترتيب المراحل، أو null إذا اكتمل الطريق.
 PathStep? nextPathStep(Set<String> completed, [List<(String, String, Color, List<PathStep>)>? path]) {
