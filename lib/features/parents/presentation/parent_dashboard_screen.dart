@@ -54,6 +54,7 @@ class ParentDashboard extends StatelessWidget {
         const SizedBox(height: 18),
         const _CloudPanel(),
         const _ProtectionPanel(),
+        const _WeekReportPanel(),
         const _LocksPanel(),
         const _AboutPanel(),
         _Panel(title: 'شكل الواجهة الرئيسية', children: [
@@ -856,6 +857,19 @@ class _AboutPanel extends StatelessWidget {
           subtitle: Text('بلا إعلانات، بلا موسيقى، بلا صور لذوات الأرواح، ولا محادثات بين المستخدمين. الآيات من نص المصحف، والأحاديث صحيحة مع تخريجها، والمحتوى الديني بانتظار اعتماد اللجنة الشرعية.'),
         ),
         ListTile(
+          leading: const Icon(Icons.privacy_tip_rounded),
+          title: const Text('سياسة الخصوصية'),
+          subtitle: const Text('وش نحفظ ووش ما نحفظ'),
+          onTap: () => showDialog<void>(
+            context: context,
+            builder: (ctx) => AlertDialog(
+              title: const Text('سياسة الخصوصية'),
+              content: const SingleChildScrollView(child: Text(kPrivacyText)),
+              actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('تمام'))],
+            ),
+          ),
+        ),
+        ListTile(
           leading: const Icon(Icons.ios_share_rounded),
           title: const Text('شارك فانوسي'),
           subtitle: const Text('أرسل رابط التطبيق لأهلك وأصحابك'),
@@ -864,4 +878,41 @@ class _AboutPanel extends StatelessWidget {
           )),
         ),
       ]);
+}
+
+const kPrivacyText = '''
+• بدون إعلانات ولا مشتريات ولا أدوات تتبع.
+• التقدم والنقاط والأسماء والأهداف محفوظة داخل الجهاز، وتنحذف بحذف التطبيق.
+• ما فيه محادثة بين المستخدمين، واللقب من قائمة جاهزة.
+• المنافسة أون لاين اختيارية: يرسل اللقب والرمز والنقاط والفئة العمرية فقط، بدخول مجهول.
+• النسخ الاحتياطي بحساب Google اختياري: نحفظ نسخة من التقدم مربوطة بالبريد لاسترجاعها فقط.
+• التنبيهات تجدول داخل الجهاز ولا ترسل لأي خادم.
+• ما نطلب الكاميرا ولا الموقع ولا جهات الاتصال ولا الميكروفون.
+• ما نجمع من الأطفال اسما حقيقيا ولا صورة ولا بريدا.
+
+للتواصل وطلب حذف البيانات: Foox510@gmail.com''';
+
+/// تقرير الأسبوع لولي الأمر: نشاط كل شخص في آخر 7 أيام.
+class _WeekReportPanel extends StatelessWidget {
+  const _WeekReportPanel();
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final now = DateTime.now();
+    final days = [for (var i = 0; i < 7; i++) todayKey(now.subtract(Duration(days: i)))];
+    return _Panel(title: 'تقرير الأسبوع', children: [
+      for (final c in st.children)
+        Builder(builder: (context) {
+          int sum(String k) => days.fold(0, (n, d) => n + (c.counters['dq_${d}_$k'] ?? 0));
+          final active = days.where(c.activeDays.contains).length;
+          return ListTile(
+            leading: const Icon(Icons.insights_rounded),
+            title: Text(c.name),
+            subtitle: Text('نشط $active من 7 أيام • ${sum('correct')} إجابة صحيحة • ${sum('learn')} درس وقصة • ${sum('games')} لعبة • ${sum('focus')} دقيقة تركيز'),
+          );
+        }),
+      if (st.children.isEmpty) const ListTile(title: Text('ما فيه أشخاص مضافين')),
+    ]);
+  }
 }
