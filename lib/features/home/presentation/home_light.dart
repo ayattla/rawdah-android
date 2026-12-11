@@ -4,6 +4,7 @@ import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/services/remote_content.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/path/learning_path.dart';
 import 'package:rawdah/features/adhkar/adhkar.dart';
 import 'package:rawdah/features/family_day/family_day.dart';
 import 'package:rawdah/features/gratitude/gratitude.dart';
@@ -271,6 +272,8 @@ class _HomeTab extends StatelessWidget {
       ],
       const _Title('مهام اليوم'),
       const _Missions(),
+      const SizedBox(height: 12),
+      const PathNextCard(),
       if (HomeMapScreen.isOpen(st, 'تحدي العائلة')) ...[const SizedBox(height: 12), const FamilyDayCard()],
       if (HomeMapScreen.isOpen(st, 'رحلاتي')) ...[
         const SizedBox(height: 12),

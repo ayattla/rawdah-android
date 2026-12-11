@@ -35,7 +35,60 @@ final kLearningPath = <(String, String, Color, List<PathStep>)>[
     ('أطلس المعالم: حضارة المسلمين', atlasId(2), 'أطلس المعالم'),
     ('فقه العبادات: المرحلة الثانية', stageId(kGrowTracks.first, 1), 'منصة الإنجاز'),
   ]),
+  ('الريادة', 'جرب بيدك وأكمل فقهك', const Color(0xFFF59E0B), [
+    ('مختبر البيت: حبة الفول تكبر', labId(4), 'مختبر البيت'),
+    ('مختبر البيت: ساعة الظل', labId(5), 'مختبر البيت'),
+    ('مختبر البيت: المغناطيس الصياد', labId(6), 'مختبر البيت'),
+    ('مختبر البيت: فقاعة البركان', labId(7), 'مختبر البيت'),
+    ('فقه العبادات: المرحلة الثالثة', stageId(kGrowTracks.first, 2), 'منصة الإنجاز'),
+  ]),
 ];
+
+/// أول خطوة لم تنجز بترتيب المراحل، أو null إذا اكتمل الطريق.
+PathStep? nextPathStep(Set<String> completed) {
+  for (final s in kLearningPath) {
+    for (final e in s.$4) {
+      if (!completed.contains(e.$2)) return e;
+    }
+  }
+  return null;
+}
+
+/// بطاقة في الرئيسية تدل على الخطوة التالية.
+class PathNextCard extends StatelessWidget {
+  const PathNextCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final c = st.current;
+    if (c == null || !HomeMapScreen.isOpen(st, 'مراحل التعليم')) return const SizedBox.shrink();
+    final next = nextPathStep(c.completed.toSet());
+    if (next == null) return const SizedBox.shrink();
+    final total = kLearningPath.fold(0, (n, s) => n + s.$4.length);
+    final done = kLearningPath.fold(0, (n, s) => n + s.$4.where((e) => c.completed.contains(e.$2)).length);
+    return Chunky(
+      color: const Color(0xFF166534),
+      radius: 22,
+      semanticLabel: 'خطوتك التالية: ${next.$1}',
+      onTap: () => HomeMapScreen.openByTitle(context, 'مراحل التعليم'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(children: [
+          const Icon(Icons.stairs_rounded, color: Colors.white, size: 34),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('خطوتك التالية ($done من $total)', style: RT.display(13, color: const Color(0xFFBBF7D0))),
+              Text(next.$1, style: RT.display(17, color: Colors.white)),
+            ]),
+          ),
+          const Icon(Icons.chevron_left_rounded, color: Colors.white),
+        ]),
+      ),
+    );
+  }
+}
 
 class LearningPathScreen extends StatelessWidget {
   const LearningPathScreen({super.key});

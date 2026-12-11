@@ -274,6 +274,7 @@ class HomeMapScreen extends StatelessWidget {
               _TodayWindow(child: c, onOpen: (p) => _open(context, p), places: allPlaces),
             ]),
           ),
+          const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.fromLTRB(16, 4, 16, 8), child: PathNextCard())),
           if (st.hifzDue().isNotEmpty) SliverToBoxAdapter(child: _ReviewBanner(count: st.hifzDue().length)),
           const SliverToBoxAdapter(child: _Heading('طريقي', Icons.route_rounded, Color(0xFF22D3EE))),
           SliverPadding(
