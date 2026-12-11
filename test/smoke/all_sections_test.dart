@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:rawdah/core/di/providers.dart';
+import 'package:rawdah/core/services/voice.dart';
+import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/core/storage/local_store.dart';
+import 'package:rawdah/core/storage/parental_store.dart';
+import 'package:rawdah/features/home/presentation/home_light.dart';
+import 'package:rawdah/features/home/presentation/home_screen.dart';
+import 'package:rawdah/features/recitation/presentation/recitation_controller.dart';
+
+import '../features/recitation/recitation_fakes.dart';
+
+/// يفتح كل قسم في التطبيق بفئة صغيرة وفئة كبيرة ويتأكد أنه ما يطيح ولا يفيض.
+Future<AppState> _state(int band) async {
+  SharedPreferences.setMockInitialValues({});
+  final st = AppState(parental: MemoryParentalStore(), local: MemoryLocalStore());
+  await st.load();
+  final c = st.addChild('اختبار', 'moon', band);
+  c.stars = 50;
+  st.enterChild(c.id);
+  st.pauseClock();
+  return st;
+}
+
+Future<void> _open(WidgetTester t, AppState st, Widget home) async {
+  t.view.physicalSize = const Size(360 * 2, 740 * 2);
+  t.view.devicePixelRatio = 2;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(ProviderScope(
+    overrides: [
+      appStateProvider.overrideWithValue(st),
+      ayahCacheProvider.overrideWithValue(FakeCache()),
+      ayahPlayerFactoryProvider.overrideWithValue(() => FakePlayer(auto: false)),
+    ],
+    child: AppScope(
+      state: st,
+      child: MaterialApp(
+        locale: const Locale('ar'),
+        supportedLocales: const [Locale('ar')],
+        localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+        home: home,
+      ),
+    ),
+  ));
+  for (var i = 0; i < 4; i++) {
+    await t.pump(const Duration(milliseconds: 250));
+  }
+}
+
+void main() {
+  setUpAll(() {
+    Voice.instance.enabled = false;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('flutter_tts'), (_) async => null);
+  });
+
+  for (final band in [1, 4]) {
+    for (final (title, builder) in HomeMapScreen.sectionBuilders) {
+      testWidgets('يفتح «$title» للفئة $band', (t) async {
+        final st = await _state(band);
+        await _open(t, st, Builder(builder: builder));
+        expect(t.takeException(), isNull, reason: title);
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 1));
+      });
+    }
+    testWidgets('الواجهتان للفئة $band', (t) async {
+      final st = await _state(band);
+      await _open(t, st, const HomeMapScreen());
+      expect(t.takeException(), isNull);
+      for (var tab = 0; tab < 4; tab++) {
+        await _open(t, st, LightHome(initialTab: tab));
+        expect(t.takeException(), isNull, reason: 'تبويب $tab');
+      }
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+    });
+  }
+}

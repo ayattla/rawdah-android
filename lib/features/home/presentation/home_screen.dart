@@ -85,6 +85,9 @@ class HomeMapScreen extends StatelessWidget {
   /// عناوين كل الأقسام، لقائمة القفل في الإعدادات.
   static List<String> get placeTitles => [for (final p in _everyPlace) p.title];
 
+  /// كل الأقسام مع منشئها، لاختبار الفتح الآلي.
+  static List<(String, WidgetBuilder)> get sectionBuilders => [for (final p in [..._everyPlace, _journeys]) (p.title, p.builder)];
+
   /// الأقسام الظاهرة بعد استبعاد ما أقفله ولي الأمر.
   /// أقسام صممت للصغار فقط، تختفي عند الكبار (13 فأكبر).
   static const _kidOnly = {'حروفي وأرقامي', 'ميدان الحساب', 'بيت القصص', 'المبرمج الصغير'};
