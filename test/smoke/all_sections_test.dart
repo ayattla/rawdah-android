@@ -57,7 +57,7 @@ Future<void> _open(WidgetTester t, AppState st, Widget home) async {
 void main() {
   testWidgets('مراحل التعليم: استلام شهادة المرحلة يعطي 20 نجمة مرة واحدة', (t) async {
     final st = await _state(1);
-    for (final e in kLearningPath.first.$4) {
+    for (final e in pathFor(1).first.$4) {
       st.current!.completed.add(e.$2);
     }
     await _open(t, st, const LearningPathScreen());
@@ -65,9 +65,9 @@ void main() {
     for (var i = 0; i < 12; i++) {
       await t.pump(const Duration(seconds: 1));
     }
-    expect(st.current!.completed, contains('path_stage_0'));
+    expect(st.current!.completed, contains('kpath_stage_0'));
     expect(st.current!.stars, 70);
-    expect(st.complete('path_stage_0', stars: 20), isFalse);
+    expect(st.complete('kpath_stage_0', stars: 20), isFalse);
   });
 
   setUpAll(() {
