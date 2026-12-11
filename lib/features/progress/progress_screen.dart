@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/state/app_state.dart';
+import 'package:rawdah/features/path/learning_path.dart';
 import 'package:rawdah/features/atlas/atlas.dart';
 import 'package:rawdah/features/grow/grow_hub.dart';
 import 'package:rawdah/features/grow/tracks.dart';
@@ -17,7 +18,9 @@ class ProgressScreen extends StatelessWidget {
     final st = AppScope.of(context);
     final c = st.current!;
     int doneOf(int n, String Function(int) id) => [for (var i = 0; i < n; i++) if (c.completed.contains(id(i))) i].length;
+    final path = pathFor(c.ageBand);
     final areas = <(String, IconData, Color, int, int)>[
+      ('مراحل التعليم', Icons.stairs_rounded, const Color(0xFF16A34A), [for (final g in path) ...g.$4].where((e) => c.completed.contains(e.$2)).length, path.fold(0, (n, g) => n + g.$4.length)),
       ('كنوز الكلمات', Icons.diamond_rounded, const Color(0xFF0D9488), doneOf(kWordLevels.length, wordLevelId), kWordLevels.length),
       ('أسماء الله الحسنى', Icons.auto_awesome_rounded, const Color(0xFF0F766E), doneOf(kNameLevels.length, nameLevelId), kNameLevels.length),
       ('أطلس المعالم', Icons.travel_explore_rounded, const Color(0xFF0284C7), doneOf(kAtlas.length, atlasId), kAtlas.length),

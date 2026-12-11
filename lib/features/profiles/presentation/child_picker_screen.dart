@@ -5,7 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/design_system/design_system.dart';
-import 'package:rawdah/features/home/presentation/home_screen.dart';
 import 'package:rawdah/features/parents/presentation/parent_dashboard_screen.dart';
 import 'package:rawdah/features/parents/presentation/parent_gate.dart';
 
