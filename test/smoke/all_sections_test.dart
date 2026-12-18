@@ -107,6 +107,22 @@ void main() {
     }
   });
 
+  for (final (band, path) in [(1, kKidPath), (4, kLearningPath)]) {
+    for (final step in [for (final g in path) ...g.$4]) {
+      final screen = stepScreen(step.$2);
+      if (screen == null) continue;
+      testWidgets('خطوة «${step.$1}» تفتح درسها مباشرة للفئة $band', (t) async {
+        final st = await _state(band);
+        final errs = <String>[];
+        final old = FlutterError.onError;
+        FlutterError.onError = (d) => errs.add(d.toString());
+        await _open(t, st, screen);
+        FlutterError.onError = old;
+        expect(errs, isEmpty);
+      });
+    }
+  }
+
   setUpAll(() {
     Voice.instance.enabled = false;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('flutter_tts'), (_) async => null);

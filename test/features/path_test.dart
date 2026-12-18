@@ -10,6 +10,12 @@ import 'package:rawdah/features/home/presentation/home_screen.dart';
 import 'package:rawdah/features/path/learning_path.dart';
 
 void main() {
+  test('أغلب الخطوات تفتح درسها مباشرة، والباقي يفتح قسمه', () {
+    int direct(List<(String, String, dynamic, List<PathStep>)> p) => [for (final g in p) ...g.$4].where((e) => stepScreen(e.$2) != null).length;
+    expect(direct(kKidPath), 14);
+    expect(direct(kLearningPath), 17);
+  });
+
   test('اختبار المرحلة: كل مرحلة في الطريقين لها أسئلة سليمة', () {
     for (final g in [...kLearningPath, ...kKidPath]) {
       final e = stageExam(g.$4, Random(1))!;

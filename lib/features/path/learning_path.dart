@@ -10,7 +10,10 @@ import 'package:share_plus/share_plus.dart';
 
 import 'package:rawdah/core/content/content.dart';
 import 'package:rawdah/core/content/quran_data.dart';
+import 'package:rawdah/features/encyclopedia/encyclopedia.dart';
 import 'package:rawdah/features/learn/domain/letters.dart';
+import 'package:rawdah/features/learn/presentation/letters_screens.dart';
+import 'package:rawdah/features/stories/presentation/stories_screen.dart';
 import 'package:rawdah/features/quizzes/presentation/quizzes_screen.dart';
 
 import 'package:rawdah/core/design_system/design_system.dart';
@@ -125,6 +128,34 @@ List<Question>? stageExam(List<PathStep> steps, [Random? r]) {
 /// عدد الإجابات المطلوبة للنجاح: الثلثان.
 int examPass(int n) => (n * 2 / 3).ceil();
 
+/// شاشة الدرس نفسه إن أمكن فتحها مباشرة، وإلا null فيفتح القسم.
+Widget? stepScreen(String id) {
+  for (final f in kLetterFamilies) {
+    for (final l in f.letters) {
+      if (id == l.id) return LetterLessonScreen(letter: l, family: f);
+    }
+  }
+  for (final t in kStories) {
+    if (id == t.id) return StoryReader(story: t);
+  }
+  for (final h in kEncShelves) {
+    if (id == 'enc_${h.id}') return EncShelfScreen(shelf: h);
+  }
+  for (var i = 0; i < kExperiments.length; i++) {
+    if (id == labId(i)) return ExperimentScreen(index: i);
+  }
+  for (var i = 0; i < kWordLevels.length; i++) {
+    if (id == wordLevelId(i)) return WordCardsScreen(level: i);
+  }
+  for (var i = 0; i < kNameLevels.length; i++) {
+    if (id == nameLevelId(i)) return NameCardsScreen(level: i);
+  }
+  for (var i = 0; i < kAtlas.length; i++) {
+    if (id == atlasId(i)) return AtlasCardsScreen(level: i);
+  }
+  return null;
+}
+
 /// أول خطوة لم تنجز بترتيب المراحل، أو null إذا اكتمل الطريق.
 PathStep? nextPathStep(Set<String> completed, [List<(String, String, Color, List<PathStep>)>? path]) {
   for (final s in path ?? kLearningPath) {
@@ -209,7 +240,16 @@ class LearningPathScreen extends StatelessWidget {
                       radius: 18,
                       depth: ok ? 1 : 5,
                       semanticLabel: step.$1,
-                      onTap: !open || ok || locked ? null : () => HomeMapScreen.openByTitle(context, step.$3),
+                      onTap: !open || ok || locked
+                          ? null
+                          : () {
+                              final direct = stepScreen(step.$2);
+                              if (direct == null) {
+                                HomeMapScreen.openByTitle(context, step.$3);
+                              } else {
+                                Navigator.of(context).push(ChannelRoute<void>(builder: (_) => direct));
+                              }
+                            },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
                         child: Row(children: [
