@@ -185,6 +185,7 @@ void main() {
     await _shot(t, '03o_lab', st, const ExperimentScreen(index: 7), height: 1100);
     await _shot(t, '03p_talk', st, const TalkCardsScreen());
     await _shot(t, '03q_path', st, const LearningPathScreen(), height: 1200);
+    await _shot(t, '03r_cert', st, const StageCertScreen(stage: 0));
   });
 
   testWidgets('03b واجهة النور', (t) async {

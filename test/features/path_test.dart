@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:rawdah/core/content/content.dart';
@@ -8,6 +10,21 @@ import 'package:rawdah/features/home/presentation/home_screen.dart';
 import 'package:rawdah/features/path/learning_path.dart';
 
 void main() {
+  test('اختبار المرحلة: أسئلة سليمة للمراحل التي لها اختبارات، ولا اختبار لغيرها', () {
+    for (final g in kLearningPath) {
+      final e = stageExam(g.$4, Random(1))!;
+      expect(e.length, inInclusiveRange(4, 6));
+      expect({for (final q in e) q.id}.length, e.length);
+      for (final q in e) {
+        expect(q.answer, inInclusiveRange(0, q.options.length - 1));
+      }
+    }
+    expect(stageExam(kKidPath[0].$4), isNull);
+    expect(stageExam(kKidPath[1].$4), isNull);
+    expect(stageExam(kKidPath[2].$4), isNotNull);
+    expect(examPass(6), 4);
+  });
+
   test('طريق الصغار يشير لمحتوى موجود فعلا', () {
     final ids = {for (final l in kLetters) l.id, for (final s in kStories) if (s.minBand == 0) s.id, for (final s in kSurahs) 'surah_${s.number}', for (final s in kEncShelves) 'enc_${s.id}'};
     for (final e in [for (final s in kKidPath) ...s.$4]) {

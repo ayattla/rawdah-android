@@ -1,4 +1,15 @@
+import 'dart:io';
+import 'dart:math';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+
+import 'package:rawdah/core/content/content.dart';
+import 'package:rawdah/features/quizzes/presentation/quizzes_screen.dart';
 
 import 'package:rawdah/core/design_system/design_system.dart';
 import 'package:rawdah/core/state/app_state.dart';
@@ -79,6 +90,23 @@ final kKidPath = <(String, String, Color, List<PathStep>)>[
 /// الطريق المناسب للفئة العمرية، ومعرف شهادة كل مرحلة فيه.
 List<(String, String, Color, List<PathStep>)> pathFor(int band) => band <= 2 ? kKidPath : kLearningPath;
 String pathCertId(int band, int s) => band <= 2 ? 'kpath_stage_$s' : 'path_stage_$s';
+
+/// اختبار المرحلة: أسئلة مخلوطة من اختبارات خطواتها. null إذا خطواتها بلا أسئلة كافية.
+List<Question>? stageExam(List<PathStep> steps, [Random? r]) {
+  final pool = <Question>[
+    for (final e in steps)
+      for (var i = 0; i < 4; i++) ...[
+        if (e.$2 == wordLevelId(i)) ...wordQuiz(i),
+        if (i < kNameLevels.length && e.$2 == nameLevelId(i)) ...nameQuiz(i),
+        if (i < kAtlas.length && e.$2 == atlasId(i)) ...atlasQuiz(i),
+        if (i < 3 && e.$2 == stageId(kGrowTracks.first, i)) ...stageQuiz(kGrowTracks.first, i),
+      ],
+  ]..shuffle(r ?? Random());
+  return pool.length < 4 ? null : pool.take(6).toList();
+}
+
+/// عدد الإجابات المطلوبة للنجاح: الثلثان.
+int examPass(int n) => (n * 2 / 3).ceil();
 
 /// أول خطوة لم تنجز بترتيب المراحل، أو null إذا اكتمل الطريق.
 PathStep? nextPathStep(Set<String> completed, [List<(String, String, Color, List<PathStep>)>? path]) {
@@ -176,18 +204,121 @@ class LearningPathScreen extends StatelessWidget {
                     ),
                   );
                 }),
-              if (stageDone(s))
+              if (stageDone(s) && !c.completed.contains(pathCertId(c.ageBand, s)))
+                Builder(builder: (context) {
+                  final exam = stageExam(path[s].$4);
+                  void grant(BuildContext ctx) {
+                    if (st.complete(pathCertId(c.ageBand, s), stars: 20)) showReward(ctx, stars: 20, title: 'أتممت مرحلة ${path[s].$1}');
+                  }
+
+                  return PrimaryButton(
+                    label: exam == null ? 'استلم شهادة المرحلة و20 نجمة' : 'ادخل اختبار المرحلة وخذ الشهادة',
+                    icon: Icons.workspace_premium_rounded,
+                    color: const Color(0xFFF59E0B),
+                    onTap: exam == null
+                        ? () => grant(context)
+                        : () => Navigator.of(context).push(MaterialPageRoute<void>(
+                              builder: (ctx) => QuizRunner(
+                                title: 'اختبار مرحلة ${path[s].$1}',
+                                questions: exam,
+                                onFinish: (right) async {
+                                  if (right >= examPass(exam.length)) {
+                                    st.complete(pathCertId(c.ageBand, s), stars: 20);
+                                    await showReward(ctx, stars: 20, title: 'نجحت في مرحلة ${path[s].$1}: $right من ${exam.length}');
+                                  } else {
+                                    await showReward(ctx, stars: 0, title: '$right من ${exam.length}، تحتاج ${examPass(exam.length)}. راجع وحاول مرة ثانية');
+                                  }
+                                },
+                              ),
+                            )),
+                  );
+                }),
+              if (c.completed.contains(pathCertId(c.ageBand, s)))
                 PrimaryButton(
-                  label: c.completed.contains(pathCertId(c.ageBand, s)) ? 'استلمت شهادة ${path[s].$1}' : 'استلم شهادة المرحلة و20 نجمة',
-                  icon: Icons.workspace_premium_rounded,
-                  color: const Color(0xFFF59E0B),
-                  onTap: c.completed.contains(pathCertId(c.ageBand, s))
-                      ? null
-                      : () {
-                          if (st.complete(pathCertId(c.ageBand, s), stars: 20)) showReward(context, stars: 20, title: 'أتممت مرحلة ${path[s].$1}');
-                        },
+                  label: 'شهادة مرحلة ${path[s].$1}',
+                  icon: Icons.ios_share_rounded,
+                  color: const Color(0xFF0F6B4F),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => StageCertScreen(stage: s))),
                 ),
             ],
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+/// شهادة مرحلة قابلة للمشاركة كصورة: الاسم والمرحلة وما أنجزه فيها.
+class StageCertScreen extends StatefulWidget {
+  final int stage;
+  const StageCertScreen({super.key, required this.stage});
+  @override
+  State<StageCertScreen> createState() => _StageCertScreenState();
+}
+
+class _StageCertScreenState extends State<StageCertScreen> {
+  final _key = GlobalKey();
+  bool _busy = false;
+
+  Future<void> _share() async {
+    setState(() => _busy = true);
+    try {
+      final b = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      final img = await b.toImage(pixelRatio: 3);
+      final data = await img.toByteData(format: ui.ImageByteFormat.png);
+      final dir = await getTemporaryDirectory();
+      final f = File('${dir.path}/fanoosi_cert.png');
+      await f.writeAsBytes(data!.buffer.asUint8List());
+      await SharePlus.instance.share(ShareParams(files: [XFile(f.path)], text: 'شهادتي في تطبيق فانوسي'));
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تعذرت المشاركة، حاول مرة ثانية')));
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context).current!;
+    final g = pathFor(c.ageBand)[widget.stage];
+    return ChildShell(
+      theme: SceneTheme.journey,
+      child: Column(children: [
+        const KidBar(title: 'شهادة المرحلة'),
+        Expanded(
+          child: ListView(padding: const EdgeInsets.all(16), children: [
+            RepaintBoundary(
+              key: _key,
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0F6B4F),
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(color: const Color(0xFFFFE48A), width: 3),
+                ),
+                child: Column(children: [
+                  SvgPicture.asset('assets/brand/fanoos_mark.svg', width: 64, height: 64, excludeFromSemantics: true),
+                  const SizedBox(height: 8),
+                  Text('شهادة إتمام', style: RT.body(15, color: const Color(0xFFFFE48A), weight: FontWeight.w700)),
+                  Text('مرحلة ${g.$1}', style: RT.display(28, color: Colors.white)),
+                  const SizedBox(height: 10),
+                  Text(c.name, textAlign: TextAlign.center, style: RT.display(24, color: const Color(0xFFFFE48A))),
+                  const SizedBox(height: 12),
+                  for (final e in g.$4)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 3),
+                      child: Row(children: [
+                        const Icon(Icons.check_circle_rounded, color: Color(0xFFBBF7D0), size: 20),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(e.$1, style: RT.body(14, color: Colors.white, weight: FontWeight.w600))),
+                      ]),
+                    ),
+                  const SizedBox(height: 10),
+                  Text('تطبيق فانوسي', style: RT.body(13, color: const Color(0xFFBBF7D0), weight: FontWeight.w700)),
+                ]),
+              ),
+            ),
+            const SizedBox(height: 16),
+            PrimaryButton(label: _busy ? 'لحظة...' : 'شارك الشهادة', icon: Icons.ios_share_rounded, color: const Color(0xFFF59E0B), onTap: _busy ? null : _share),
           ]),
         ),
       ]),

@@ -70,6 +70,19 @@ void main() {
     expect(st.complete('kpath_stage_0', stars: 20), isFalse);
   });
 
+  testWidgets('شهادة المرحلة تفتح للصغار والكبار بلا فيضان', (t) async {
+    for (final band in [1, 4]) {
+      final st = await _state(band);
+      final errs = <String>[];
+      final old = FlutterError.onError;
+      FlutterError.onError = (d) => errs.add(d.toString());
+      await _open(t, st, const StageCertScreen(stage: 3));
+      FlutterError.onError = old;
+      expect(errs, isEmpty);
+      expect(find.text('مرحلة الريادة'), findsOneWidget);
+    }
+  });
+
   setUpAll(() {
     Voice.instance.enabled = false;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('flutter_tts'), (_) async => null);
