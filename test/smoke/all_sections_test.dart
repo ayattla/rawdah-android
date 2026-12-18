@@ -12,6 +12,13 @@ import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/storage/local_store.dart';
 import 'package:rawdah/core/storage/parental_store.dart';
+import 'package:rawdah/features/atlas/atlas.dart';
+import 'package:rawdah/features/encyclopedia/encyclopedia.dart';
+import 'package:rawdah/features/lab/home_lab.dart';
+import 'package:rawdah/features/learn/presentation/letters_screens.dart';
+import 'package:rawdah/features/names/names.dart';
+import 'package:rawdah/features/stories/presentation/stories_screen.dart';
+import 'package:rawdah/features/words/words.dart';
 import 'package:rawdah/features/home/presentation/home_light.dart';
 import 'package:rawdah/features/home/presentation/home_screen.dart';
 import 'package:rawdah/features/path/learning_path.dart';
@@ -119,6 +126,54 @@ void main() {
         await _open(t, st, screen);
         FlutterError.onError = old;
         expect(errs, isEmpty);
+      });
+    }
+  }
+
+  // كل الدروس الداخلية على شاشة صغيرة: حروف وقصص ورفوف وتجارب
+  final lessons = <(String, Widget)>[
+    for (final f in kLetterFamilies)
+      for (final l in f.letters) ('حرف ${l.name}', LetterLessonScreen(letter: l, family: f)),
+    for (final x in kStories) ('قصة ${x.title}', StoryReader(story: x)),
+    for (final h in kEncShelves) ('رف ${h.id}', EncShelfScreen(shelf: h)),
+    for (var i = 0; i < kExperiments.length; i++) ('تجربة $i', ExperimentScreen(index: i)),
+  ];
+  for (final (name, screen) in lessons) {
+    testWidgets('درس «$name» يفتح بلا فيضان', (t) async {
+      final st = await _state(2);
+      final errs = <String>[];
+      final old = FlutterError.onError;
+      FlutterError.onError = (d) => errs.add(d.toString().split('\n').take(2).join(' '));
+      await _open(t, st, screen);
+      FlutterError.onError = old;
+      expect(errs, isEmpty);
+    });
+  }
+
+  // كل بطاقة في كنوز الكلمات وأسماء الله الحسنى وأطلس المعالم
+  final decks = <(String, int, Widget Function(int))>[
+    ('كنوز الكلمات', kWordLevels.length, (l) => WordCardsScreen(level: l)),
+    ('أسماء الله الحسنى', kNameLevels.length, (l) => NameCardsScreen(level: l)),
+    ('أطلس المعالم', kAtlas.length, (l) => AtlasCardsScreen(level: l)),
+  ];
+  for (final (name, levels, build) in decks) {
+    for (var l = 0; l < levels; l++) {
+      testWidgets('بطاقات «$name» المستوى $l كلها بلا فيضان', (t) async {
+        final st = await _state(2);
+        final errs = <String>[];
+        final old = FlutterError.onError;
+        FlutterError.onError = (d) => errs.add(d.toString().split('\n').take(2).join(' '));
+        await _open(t, st, build(l));
+        var seen = 1;
+        while (find.text('التالي').evaluate().isNotEmpty && seen < 40) {
+          await t.tap(find.text('التالي'), warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 400));
+          seen++;
+        }
+        FlutterError.onError = old;
+        expect(errs, isEmpty);
+        expect(seen, greaterThan(3));
+        expect(find.text('ابدأ الاختبار'), findsOneWidget);
       });
     }
   }
