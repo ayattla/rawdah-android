@@ -63,6 +63,8 @@ void main() {
       st.current!.completed.add(e.$2);
     }
     await _open(t, st, const LearningPathScreen());
+    t.view.physicalSize = const Size(360 * 2, 2000 * 2); // شاشة طويلة حتى تبنى كل عناصر السؤال
+    await t.pump();
     await t.tap(find.text('ادخل اختبار المرحلة وخذ الشهادة'));
     for (var i = 0; i < 4; i++) {
       await t.pump(const Duration(milliseconds: 400));
@@ -78,13 +80,9 @@ void main() {
     for (var n = 0; n < 4; n++) {
       final key = answers.keys.firstWhere((k) => find.textContaining(k).evaluate().isNotEmpty);
       final opt = find.text(answers[key]!);
-      await t.ensureVisible(opt);
-      await t.pump();
       await t.tap(opt);
       await t.pump(const Duration(milliseconds: 400));
       final next = find.text(n == 3 ? 'النتيجة' : 'التالي');
-      await t.ensureVisible(next);
-      await t.pump();
       await t.tap(next);
       await t.pump(const Duration(milliseconds: 400));
     }
