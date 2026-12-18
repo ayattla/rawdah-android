@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:rawdah/core/content/content.dart';
 import 'package:rawdah/core/di/providers.dart';
+import 'package:rawdah/features/learn/domain/letters.dart';
 import 'package:rawdah/core/services/voice.dart';
 import 'package:rawdah/core/state/app_state.dart';
 import 'package:rawdah/core/storage/local_store.dart';
@@ -67,7 +69,29 @@ void main() {
     }
     expect(find.text('اختبار مرحلة التأسيس'), findsOneWidget);
     expect(st.current!.completed, isNot(contains('kpath_stage_0')));
-    expect(st.complete('kpath_stage_0', stars: 20), isTrue);
+    // يحل الاختبار كاملا بإجابات صحيحة ويتأكد أن الشهادة تمنح
+    final answers = {
+      for (final l in kLetters) '«${l.char}»': l.name,
+      for (final x in kStories) '«${x.title}»': x.moral,
+      'سورة الفاتحة': '7',
+    };
+    for (var n = 0; n < 4; n++) {
+      final key = answers.keys.firstWhere((k) => find.textContaining(k).evaluate().isNotEmpty);
+      final opt = find.text(answers[key]!);
+      await t.ensureVisible(opt);
+      await t.pump();
+      await t.tap(opt);
+      await t.pump(const Duration(milliseconds: 400));
+      final next = find.text(n == 3 ? 'النتيجة' : 'التالي');
+      await t.ensureVisible(next);
+      await t.pump();
+      await t.tap(next);
+      await t.pump(const Duration(milliseconds: 400));
+    }
+    for (var i = 0; i < 12; i++) {
+      await t.pump(const Duration(seconds: 1));
+    }
+    expect(st.current!.completed, contains('kpath_stage_0'));
     expect(st.current!.stars, 70);
     expect(st.complete('kpath_stage_0', stars: 20), isFalse);
   });
