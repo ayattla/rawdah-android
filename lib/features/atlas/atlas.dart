@@ -149,7 +149,7 @@ class _AtlasCardsScreenState extends State<AtlasCardsScreen> {
                   Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                     const Icon(Icons.place_rounded, color: Color(0xFFFFE48A), size: 18),
                     const SizedBox(width: 4),
-                    Text(m.$2, style: RT.display(15, color: const Color(0xFFFFE48A))),
+                    Flexible(child: Text(m.$2, textAlign: TextAlign.center, style: RT.display(15, color: const Color(0xFFFFE48A)))),
                   ]),
                   const SizedBox(height: 10),
                   Text(m.$3, textAlign: TextAlign.center, style: RT.display(18, color: Colors.white, weight: FontWeight.w700)),

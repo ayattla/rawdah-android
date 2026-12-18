@@ -154,8 +154,8 @@ class _NameCardsScreenState extends State<NameCardsScreen> {
                 key: ValueKey(_i),
                 body: const Color(0xFF0D9488),
                 screen: const Color(0xFF062E24),
-                child: SizedBox(
-                  height: 210,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 210),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Text(n.$1, style: RT.display(44, color: const Color(0xFFFFE48A))),
                     const SizedBox(height: 12),
