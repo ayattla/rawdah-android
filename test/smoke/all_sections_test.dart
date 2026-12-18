@@ -165,8 +165,9 @@ void main() {
         FlutterError.onError = (d) => errs.add(d.toString().split('\n').take(2).join(' '));
         await _open(t, st, build(l));
         var seen = 1;
-        while (find.text('التالي').evaluate().isNotEmpty && seen < 40) {
-          await t.tap(find.text('التالي'), warnIfMissed: false);
+        final next = find.byWidgetPredicate((w) => w is Text && (w.data == 'التالي' || w.data == 'التالية'));
+        while (next.evaluate().isNotEmpty && seen < 40) {
+          await t.tap(next, warnIfMissed: false);
           await t.pump(const Duration(milliseconds: 400));
           seen++;
         }
