@@ -10,18 +10,19 @@ import 'package:rawdah/features/home/presentation/home_screen.dart';
 import 'package:rawdah/features/path/learning_path.dart';
 
 void main() {
-  test('اختبار المرحلة: أسئلة سليمة للمراحل التي لها اختبارات، ولا اختبار لغيرها', () {
-    for (final g in kLearningPath) {
+  test('اختبار المرحلة: كل مرحلة في الطريقين لها أسئلة سليمة', () {
+    for (final g in [...kLearningPath, ...kKidPath]) {
       final e = stageExam(g.$4, Random(1))!;
+      for (final q in e) {
+        expect(q.options.toSet().length, q.options.length);
+      }
       expect(e.length, inInclusiveRange(4, 6));
       expect({for (final q in e) q.id}.length, e.length);
       for (final q in e) {
         expect(q.answer, inInclusiveRange(0, q.options.length - 1));
       }
     }
-    expect(stageExam(kKidPath[0].$4), isNull);
-    expect(stageExam(kKidPath[1].$4), isNull);
-    expect(stageExam(kKidPath[2].$4), isNotNull);
+    expect({for (final u in kSurahs) if ([1, 112, 113, 114].contains(u.number)) u.number: u.ayat.length}, {1: 7, 112: 4, 113: 5, 114: 6});
     expect(examPass(6), 4);
   });
 

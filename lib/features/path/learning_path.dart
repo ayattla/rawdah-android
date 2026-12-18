@@ -9,6 +9,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'package:rawdah/core/content/content.dart';
+import 'package:rawdah/core/content/quran_data.dart';
+import 'package:rawdah/features/learn/domain/letters.dart';
 import 'package:rawdah/features/quizzes/presentation/quizzes_screen.dart';
 
 import 'package:rawdah/core/design_system/design_system.dart';
@@ -92,8 +94,23 @@ List<(String, String, Color, List<PathStep>)> pathFor(int band) => band <= 2 ? k
 String pathCertId(int band, int s) => band <= 2 ? 'kpath_stage_$s' : 'path_stage_$s';
 
 /// اختبار المرحلة: أسئلة مخلوطة من اختبارات خطواتها. null إذا خطواتها بلا أسئلة كافية.
+Question _mc(String id, String text, String right, Iterable<String> wrong, Random r) {
+  final opts = [right, ...(wrong.where((w) => w != right).toSet().toList()..shuffle(r)).take(2)]..shuffle(r);
+  return Question(id, 0, text, opts, opts.indexOf(right), right);
+}
+
 List<Question>? stageExam(List<PathStep> steps, [Random? r]) {
+  r ??= Random();
   final pool = <Question>[
+    for (final e in steps) ...[
+      for (final l in kLetters)
+        if (e.$2 == l.id) _mc('lt_${l.char}', 'وش اسم هذا الحرف: «${l.char}»؟', l.name, [for (final x in kLetters) x.name], r),
+      for (final t in kStories)
+        if (e.$2 == t.id) _mc('st_${t.id}', 'وش نتعلم من قصة «${t.title}»؟', t.moral, [for (final x in kStories) x.moral], r),
+      for (final u in kSurahs)
+        if (e.$2 == 'surah_${u.number}')
+          _mc('su_${u.number}', 'كم عدد آيات سورة ${u.name}؟', '${u.ayat.length}', ['${u.ayat.length + 1}', '${u.ayat.length - 1}', '${u.ayat.length + 2}'], r),
+    ],
     for (final e in steps)
       for (var i = 0; i < 4; i++) ...[
         if (e.$2 == wordLevelId(i)) ...wordQuiz(i),
@@ -101,7 +118,7 @@ List<Question>? stageExam(List<PathStep> steps, [Random? r]) {
         if (i < kAtlas.length && e.$2 == atlasId(i)) ...atlasQuiz(i),
         if (i < 3 && e.$2 == stageId(kGrowTracks.first, i)) ...stageQuiz(kGrowTracks.first, i),
       ],
-  ]..shuffle(r ?? Random());
+  ]..shuffle(r);
   return pool.length < 4 ? null : pool.take(6).toList();
 }
 
